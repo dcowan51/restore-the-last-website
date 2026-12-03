@@ -1,0 +1,251 @@
+---
+// Ugly Sweater Slam bracket: the schedule players open on their phones.
+// The schedule comes from src/data/pickleballBracket.json, written by the bracket
+// generator (social/events/ugly-sweater-slam/build_bracket.py). Re-run it and
+// commit the JSON after any team moves divisions.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { event } from '../../data/pickleballEvent.js';
+import bracket from '../../data/pickleballBracket.json';
+
+// When change requests close. Shown at the top of the page and on the form.
+const CHANGE_DEADLINE = 'tonight (Thursday, Dec 3) by 9 PM';
+
+const divColor = { adv: '#4A19DF', int: '#0F7B5F', fun: '#C0306A' };
+const divTint = { adv: '#ECE6FF', int: '#E3F4EE', fun: '#FBE4EE' };
+const divName = Object.fromEntries(bracket.divisions.map((d) => [d.key, d.name]));
+const allTeams = bracket.divisions.flatMap((d) => d.teams.map((t) => ({ ...t, div: d.key })));
+
+const inputClass =
+  'w-full px-4 py-3 rounded-xl border border-primary/20 bg-white focus:outline-none focus:border-primary transition-colors';
+const labelClass = 'label text-dark block mb-2';
+
+const timeline = [
+  ...bracket.rounds.slice(0, 3).map((r) => ({ kind: 'round', ...r })),
+  { kind: 'break', time: '2:00', label: 'Best-dressed winners announced' },
+  ...bracket.rounds.slice(3).map((r) => ({ kind: 'round', ...r })),
+];
+const medalDivs = ['adv', 'int', 'fun'];
+const medalName = { adv: 'Advanced', int: 'Intermediate', fun: 'Cookie Cup' };
+---
+
+<BaseLayout
+  title="Ugly Sweater Slam Bracket"
+  description="Divisions, court schedule, and your games for the Ugly Sweater Slam."
+  socialTitle="Ugly Sweater Slam: bracket and schedule"
+  noindex
+>
+  <section class="bg-white border-b border-primary/10 px-5 pt-10 pb-8">
+    <div class="max-w-2xl mx-auto">
+      <p class="label text-primary mb-3">Ugly Sweater Slam · Bracket</p>
+      <h1 class="text-dark text-3xl md:text-5xl font-serif font-bold leading-tight">Your games, courts, and times</h1>
+      <p class="text-body mt-4">{event.date} · {event.venue}<br />Warm-up at noon · Check-in 12:45 · First serve 1:00 · Awards 4:25</p>
+      <div class="mt-5 rounded-xl p-4 text-sm" style="background:#FFF7E0;border:1px solid #F0D58A">
+        <strong class="text-dark">Need a change?</strong> Want to move divisions, rename your team, or can't make it?
+        <a href="#change" class="text-primary font-bold underline">Tell us {CHANGE_DEADLINE}.</a>
+        This is a draft: courts and times may shift if teams move.
+      </div>
+    </div>
+  </section>
+
+  <!-- Find your team -->
+  <section class="px-5 py-8 bg-primary/5">
+    <div class="max-w-2xl mx-auto">
+      <label for="team-pick" class="label text-dark block mb-2">Find your team</label>
+      <select id="team-pick" class={inputClass}>
+        <option value="">Choose your team…</option>
+        {bracket.divisions.map((d) => (
+          <optgroup label={d.name}>
+            {d.teams.map((t) => <option value={t.name}>{t.name}</option>)}
+          </optgroup>
+        ))}
+      </select>
+      <div id="my-games" class="mt-5 hidden" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section class="px-5 py-10 bg-white" id="schedule">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-2">Full schedule</h2>
+      <p class="text-body text-sm mb-4">Every game has a hard 20-minute cap. Colors show the division.</p>
+      <div class="flex flex-wrap gap-3 text-xs mb-6">
+        {medalDivs.map((k) => (
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full inline-block" style={`background:${divColor[k]}`}></span>{divName[k]}</span>
+        ))}
+      </div>
+      <div class="space-y-5">
+        {timeline.map((item) =>
+          item.kind === 'break' ? (
+            <div class="rounded-xl px-4 py-3 text-center font-bold text-primary bg-primary/10">🎄 {item.time} · {item.label}</div>
+          ) : (
+            <div class="rounded-2xl border border-primary/10 overflow-hidden" id={`r${item.round}`}>
+              <div class="bg-dark text-white px-4 py-2 flex justify-between text-sm font-bold">
+                <span>{item.time}</span><span class="opacity-75">Round {item.round}</span>
+              </div>
+              <ul class="divide-y divide-primary/10">
+                {item.games.map((g) => (
+                  <li class="px-4 py-2.5 flex gap-3 items-start text-sm" data-a={g.a} data-b={g.b} style={`border-left:4px solid ${divColor[g.div]}`}>
+                    <span class="font-bold text-dark w-16 shrink-0">Court {g.court}</span>
+                    <span class="text-body"><span class="team">{g.a}</span> <span class="opacity-60">vs</span> <span class="team">{g.b}</span></span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        )}
+        <div class="rounded-2xl border border-primary/10 overflow-hidden">
+          <div class="bg-dark text-white px-4 py-2 flex justify-between text-sm font-bold"><span>{bracket.medal.semis.time}</span><span class="opacity-75">Medal semifinals</span></div>
+          <ul class="divide-y divide-primary/10">
+            {medalDivs.map((k) => bracket.medal.semis.courts[k].map((c, i) => (
+              <li class="px-4 py-2.5 flex gap-3 text-sm" style={`border-left:4px solid ${divColor[k]}`}>
+                <span class="font-bold text-dark w-16 shrink-0">Court {c}</span>
+                <span class="text-body">{medalName[k]} semi: {i === 0 ? '1st vs 4th' : '2nd vs 3rd'}</span>
+              </li>
+            )))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-primary/10 overflow-hidden">
+          <div class="bg-dark text-white px-4 py-2 flex justify-between text-sm font-bold"><span>{bracket.medal.finals.time}</span><span class="opacity-75">Finals</span></div>
+          <ul class="divide-y divide-primary/10">
+            {medalDivs.map((k) => bracket.medal.finals.courts[k].map((c, i) => (
+              <li class="px-4 py-2.5 flex gap-3 text-sm" style={`border-left:4px solid ${divColor[k]}`}>
+                <span class="font-bold text-dark w-16 shrink-0">Court {c}</span>
+                <span class="text-body">{i === 0 ? `🥇 ${medalName[k]} final` : `🥉 ${medalName[k]} 3rd place`}</span>
+              </li>
+            )))}
+          </ul>
+        </div>
+        <div class="rounded-xl px-4 py-3 text-center font-bold text-primary bg-primary/10">🏆 {bracket.awards} · Awards: medals, Cookie Cup, best team name</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divisions -->
+  <section class="px-5 py-10 bg-primary/5">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-6">Divisions</h2>
+      <div class="space-y-5">
+        {bracket.divisions.map((d) => (
+          <div class="bg-white rounded-2xl p-5" style={`border:2px solid ${divColor[d.key]}`}>
+            <h3 class="font-bold text-lg" style={`color:${divColor[d.key]}`}>{d.name} · {d.teams.length} teams</h3>
+            <p class="text-body text-sm mb-3">
+              {d.key === 'adv' && '6 round-robin games (every team but one). Top 4 play for medals.'}
+              {d.key === 'int' && '5 round-robin games: you play every team. Top 4 play for medals.'}
+              {d.key === 'fun' && '6 round-robin games. Top 4 play for the Cookie Cup.'}
+            </p>
+            <ol class="list-decimal pl-5 space-y-1 text-sm">
+              {d.teams.map((t) => <li><strong class="text-dark">{t.name}</strong> <span class="text-body">· {t.players}</span></li>)}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section class="px-5 py-10 bg-white">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-5">How it works</h2>
+      <ul class="space-y-3 text-body">
+        <li><strong class="text-dark">Games:</strong> one game to 11, win by 2. <strong class="text-dark">Hard 20-minute cap:</strong> when the horn sounds, whoever is ahead wins. Tied? Play one more point.</li>
+        <li><strong class="text-dark">Standings:</strong> most wins, then head-to-head, then point difference.</li>
+        <li><strong class="text-dark">Medal rounds:</strong> top 4 in each division. 3:45 semis (1st vs 4th, 2nd vs 3rd), 4:05 final and 3rd-place game.</li>
+        <li><strong class="text-dark">Report your score</strong> at the scorer's table right after each game. Winner reports.</li>
+        <li><strong class="text-dark">Best dressed</strong> is judged in the first three rounds and announced at 2:00.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Change request -->
+  <section class="px-5 py-10 bg-primary/5" id="change">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-2">Request a change</h2>
+      <p class="text-body mb-6">Send it {CHANGE_DEADLINE}. We'll confirm by email or text and post the updated bracket here.</p>
+      <form name="pickleball-bracket-change" method="POST" action="/pickleball/bracket-thanks" data-netlify="true" netlify-honeypot="bot-field" class="bg-white rounded-2xl p-6 border border-primary/10 space-y-5">
+        <input type="hidden" name="form-name" value="pickleball-bracket-change" />
+        <p class="hidden" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div>
+          <label for="chg-team" class={labelClass}>Your team</label>
+          <select id="chg-team" name="team" required class={inputClass}>
+            <option value="">Choose your team…</option>
+            {allTeams.map((t) => <option value={t.name}>{t.name} ({divName[t.div]})</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="chg-name" class={labelClass}>Your name</label>
+          <input id="chg-name" name="name" required autocomplete="name" class={inputClass} />
+        </div>
+        <div>
+          <label for="chg-contact" class={labelClass}>Email or phone (so we can confirm)</label>
+          <input id="chg-contact" name="contact" required class={inputClass} />
+        </div>
+        <div>
+          <label for="chg-type" class={labelClass}>What do you need?</label>
+          <select id="chg-type" name="request" required class={inputClass}>
+            <option value="">Choose one…</option>
+            <option>Move to Advanced</option>
+            <option>Move to Intermediate</option>
+            <option>Move to Just for Fun</option>
+            <option>Change our team name</option>
+            <option>Change a player</option>
+            <option>We can't make it</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div>
+          <label for="chg-notes" class={labelClass}>Details</label>
+          <textarea id="chg-notes" name="notes" rows="3" class={inputClass} placeholder="New team name, new partner, or anything we should know"></textarea>
+        </div>
+        <button type="submit" class="btn-gold w-full text-center">Send request</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ bracket, divColor, divTint, divName }}>
+  const pick = document.getElementById('team-pick');
+  const box = document.getElementById('my-games');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const divOf = {};
+  bracket.divisions.forEach((d) => d.teams.forEach((t) => (divOf[t.name] = d.key)));
+
+  function show(team) {
+    document.querySelectorAll('[data-a]').forEach((li) => {
+      const mine = team && (li.dataset.a === team || li.dataset.b === team);
+      li.style.background = mine ? divTint[divOf[team]] : '';
+      li.style.fontWeight = mine ? '700' : '';
+    });
+    if (!team) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    const k = divOf[team];
+    const games = bracket.rounds.flatMap((r) => r.games.filter((g) => g.a === team || g.b === team).map((g) => ({ ...g, time: r.time, round: r.round })));
+    const rows = games.map((g) => `
+      <li class="flex items-center gap-3 px-4 py-3">
+        <span class="font-bold text-dark w-12 shrink-0">${esc(g.time)}</span>
+        <span class="text-xs font-bold px-2 py-1 rounded-lg text-white shrink-0" style="background:${divColor[k]}">Court ${g.court}</span>
+        <span class="text-body text-sm">vs <strong class="text-dark">${esc(g.a === team ? g.b : g.a)}</strong></span>
+      </li>`).join('');
+    box.innerHTML = `
+      <div class="bg-white rounded-2xl overflow-hidden" style="border:2px solid ${divColor[k]}">
+        <div class="px-4 py-3" style="background:${divTint[k]}">
+          <p class="font-bold text-dark">${esc(team)}</p>
+          <p class="text-sm text-body">${esc(divName[k])} · ${games.length} round-robin games</p>
+        </div>
+        <ul class="divide-y divide-primary/10">${rows}</ul>
+        <p class="px-4 py-3 text-sm text-body" style="background:#fafafa">Top 4 play semis at 3:45 and finals at 4:05. Awards at 4:25.</p>
+      </div>`;
+    box.classList.remove('hidden');
+  }
+
+  pick.addEventListener('change', () => {
+    const t = pick.value;
+    try { t ? localStorage.setItem('uss-team', t) : localStorage.removeItem('uss-team'); } catch (e) {}
+    const u = new URL(location.href);
+    t ? u.searchParams.set('team', t) : u.searchParams.delete('team');
+    history.replaceState(null, '', u);
+    show(t);
+  });
+
+  let start = new URL(location.href).searchParams.get('team');
+  if (!start) { try { start = localStorage.getItem('uss-team'); } catch (e) {} }
+  if (start && divOf[start]) { pick.value = start; show(start); }
+</script>
