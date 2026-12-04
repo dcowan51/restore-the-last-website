@@ -37,18 +37,91 @@ const medalName = { adv: 'Advanced', int: 'Intermediate', fun: 'Cookie Cup' };
   <section class="bg-white border-b border-primary/10 px-5 pt-10 pb-8">
     <div class="max-w-2xl mx-auto">
       <p class="label text-primary mb-3">Ugly Sweater Slam · Bracket</p>
-      <h1 class="text-dark text-3xl md:text-5xl font-serif font-bold leading-tight">Your games, courts, and times</h1>
+      <h1 class="text-dark text-3xl md:text-5xl font-serif font-bold leading-tight">Your division, your games, your courts</h1>
       <p class="text-body mt-4">{event.date} · {event.venue}<br />Warm-up at noon · Check-in 12:45 · First serve 1:00 · Awards 4:25</p>
       <div class="mt-5 rounded-xl p-4 text-sm" style="background:#FFF7E0;border:1px solid #F0D58A">
         <strong class="text-dark">Need a change?</strong> Want to move divisions, rename your team, or can't make it?
         <a href="#change" class="text-primary font-bold underline">Tell us {CHANGE_DEADLINE}.</a>
         This is a draft: courts and times may shift if teams move.
       </div>
+      <nav class="mt-5 flex flex-wrap gap-2 text-sm font-bold" aria-label="On this page">
+        <a href="#divisions" class="px-4 py-2 rounded-full bg-primary text-white">1. Your division</a>
+        <a href="#change" class="px-4 py-2 rounded-full bg-primary/10 text-primary">2. Request a change</a>
+        <a href="#games" class="px-4 py-2 rounded-full bg-primary/10 text-primary">3. Your games &amp; schedule</a>
+      </nav>
     </div>
   </section>
 
+  <!-- Divisions -->
+  <section class="px-5 py-10 bg-primary/5" id="divisions">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-2">Divisions</h2>
+      <p class="text-body mb-6">Find your team below to see which group you're in.</p>
+      <div class="space-y-5">
+        {bracket.divisions.map((d) => (
+          <div class="bg-white rounded-2xl p-5" style={`border:2px solid ${divColor[d.key]}`}>
+            <h3 class="font-bold text-lg" style={`color:${divColor[d.key]}`}>{d.name} · {d.teams.length} teams</h3>
+            <p class="text-body text-sm mb-3">
+              {d.key === 'adv' && '6 round-robin games (every team but one). Top 4 play for medals.'}
+              {d.key === 'int' && '5 round-robin games: you play every team. Top 4 play for medals.'}
+              {d.key === 'fun' && '6 round-robin games. Top 4 play for the Cookie Cup.'}
+            </p>
+            <ol class="list-decimal pl-5 space-y-1 text-sm">
+              {d.teams.map((t) => <li><strong class="text-dark">{t.name}</strong> <span class="text-body">· {t.players}</span></li>)}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Change request -->
+  <section class="px-5 py-10 bg-white" id="change">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-2">Request a change</h2>
+      <p class="text-body mb-6">In the wrong group, or want to switch? Send it {CHANGE_DEADLINE}. We'll confirm by email or text and post the updated bracket here.</p>
+      <form name="pickleball-bracket-change" method="POST" action="/pickleball/bracket-thanks" data-netlify="true" netlify-honeypot="bot-field" class="bg-primary/5 rounded-2xl p-6 border border-primary/10 space-y-5">
+        <input type="hidden" name="form-name" value="pickleball-bracket-change" />
+        <p class="hidden" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div>
+          <label for="chg-team" class={labelClass}>Your team</label>
+          <select id="chg-team" name="team" required class={inputClass}>
+            <option value="">Choose your team…</option>
+            {allTeams.map((t) => <option value={t.name}>{t.name} ({divName[t.div]})</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="chg-name" class={labelClass}>Your name</label>
+          <input id="chg-name" name="name" required autocomplete="name" class={inputClass} />
+        </div>
+        <div>
+          <label for="chg-contact" class={labelClass}>Email or phone (so we can confirm)</label>
+          <input id="chg-contact" name="contact" required class={inputClass} />
+        </div>
+        <div>
+          <label for="chg-type" class={labelClass}>What do you need?</label>
+          <select id="chg-type" name="request" required class={inputClass}>
+            <option value="">Choose one…</option>
+            <option>Move to Advanced</option>
+            <option>Move to Intermediate</option>
+            <option>Move to Just for Fun</option>
+            <option>Change our team name</option>
+            <option>Change a player</option>
+            <option>We can't make it</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div>
+          <label for="chg-notes" class={labelClass}>Details</label>
+          <textarea id="chg-notes" name="notes" rows="3" class={inputClass} placeholder="New team name, new partner, or anything we should know"></textarea>
+        </div>
+        <button type="submit" class="btn-gold w-full text-center">Send request</button>
+      </form>
+    </div>
+  </section>
   <!-- Find your team -->
-  <section class="px-5 py-8 bg-primary/5">
+  <section class="px-5 pt-10 pb-6 bg-primary/5" id="games">
+    <div class="max-w-2xl mx-auto"><h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-4">Your games</h2></div>
     <div class="max-w-2xl mx-auto">
       <label for="team-pick" class="label text-dark block mb-2">Find your team</label>
       <select id="team-pick" class={inputClass}>
@@ -120,30 +193,8 @@ const medalName = { adv: 'Advanced', int: 'Intermediate', fun: 'Cookie Cup' };
     </div>
   </section>
 
-  <!-- Divisions -->
-  <section class="px-5 py-10 bg-primary/5">
-    <div class="max-w-2xl mx-auto">
-      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-6">Divisions</h2>
-      <div class="space-y-5">
-        {bracket.divisions.map((d) => (
-          <div class="bg-white rounded-2xl p-5" style={`border:2px solid ${divColor[d.key]}`}>
-            <h3 class="font-bold text-lg" style={`color:${divColor[d.key]}`}>{d.name} · {d.teams.length} teams</h3>
-            <p class="text-body text-sm mb-3">
-              {d.key === 'adv' && '6 round-robin games (every team but one). Top 4 play for medals.'}
-              {d.key === 'int' && '5 round-robin games: you play every team. Top 4 play for medals.'}
-              {d.key === 'fun' && '6 round-robin games. Top 4 play for the Cookie Cup.'}
-            </p>
-            <ol class="list-decimal pl-5 space-y-1 text-sm">
-              {d.teams.map((t) => <li><strong class="text-dark">{t.name}</strong> <span class="text-body">· {t.players}</span></li>)}
-            </ol>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- Rules -->
-  <section class="px-5 py-10 bg-white">
+  <section class="px-5 py-10 bg-primary/5">
     <div class="max-w-2xl mx-auto">
       <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-5">How it works</h2>
       <ul class="space-y-3 text-body">
@@ -156,50 +207,6 @@ const medalName = { adv: 'Advanced', int: 'Intermediate', fun: 'Cookie Cup' };
     </div>
   </section>
 
-  <!-- Change request -->
-  <section class="px-5 py-10 bg-primary/5" id="change">
-    <div class="max-w-2xl mx-auto">
-      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-2">Request a change</h2>
-      <p class="text-body mb-6">Send it {CHANGE_DEADLINE}. We'll confirm by email or text and post the updated bracket here.</p>
-      <form name="pickleball-bracket-change" method="POST" action="/pickleball/bracket-thanks" data-netlify="true" netlify-honeypot="bot-field" class="bg-white rounded-2xl p-6 border border-primary/10 space-y-5">
-        <input type="hidden" name="form-name" value="pickleball-bracket-change" />
-        <p class="hidden" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-        <div>
-          <label for="chg-team" class={labelClass}>Your team</label>
-          <select id="chg-team" name="team" required class={inputClass}>
-            <option value="">Choose your team…</option>
-            {allTeams.map((t) => <option value={t.name}>{t.name} ({divName[t.div]})</option>)}
-          </select>
-        </div>
-        <div>
-          <label for="chg-name" class={labelClass}>Your name</label>
-          <input id="chg-name" name="name" required autocomplete="name" class={inputClass} />
-        </div>
-        <div>
-          <label for="chg-contact" class={labelClass}>Email or phone (so we can confirm)</label>
-          <input id="chg-contact" name="contact" required class={inputClass} />
-        </div>
-        <div>
-          <label for="chg-type" class={labelClass}>What do you need?</label>
-          <select id="chg-type" name="request" required class={inputClass}>
-            <option value="">Choose one…</option>
-            <option>Move to Advanced</option>
-            <option>Move to Intermediate</option>
-            <option>Move to Just for Fun</option>
-            <option>Change our team name</option>
-            <option>Change a player</option>
-            <option>We can't make it</option>
-            <option>Something else</option>
-          </select>
-        </div>
-        <div>
-          <label for="chg-notes" class={labelClass}>Details</label>
-          <textarea id="chg-notes" name="notes" rows="3" class={inputClass} placeholder="New team name, new partner, or anything we should know"></textarea>
-        </div>
-        <button type="submit" class="btn-gold w-full text-center">Send request</button>
-      </form>
-    </div>
-  </section>
 </BaseLayout>
 
 <script define:vars={{ bracket, divColor, divTint, divName }}>
