@@ -26,6 +26,14 @@ const timeline = [
 ];
 const medalDivs = ['adv', 'int', 'fun'];
 const medalName = { adv: 'Advanced', int: 'Intermediate', fun: 'Cookie Cup' };
+const howItWorks = [
+  { big: '11', title: 'One game to 11', line: 'Win by 2. Every game, every round.' },
+  { big: '20 min', title: 'Hard time cap', line: "When the horn sounds, whoever is ahead wins. Tied? Play one more point." },
+  { big: 'W · H2H · +/−', title: 'Standings', line: 'Most wins, then head-to-head, then point difference.' },
+  { big: 'Top 4', title: 'Medal rounds', line: 'Top 4 in each division. 3:45 semis (1st vs 4th, 2nd vs 3rd), then the 4:05 final and 3rd-place game.' },
+  { big: 'Winner', title: 'Reports the score', line: "Head to the scorer's table right after each game." },
+  { big: '2:00', title: 'Best dressed', line: 'Judged during the first three rounds and announced at 2:00.' },
+];
 ---
 
 <BaseLayout
@@ -118,6 +126,23 @@ const medalName = { adv: 'Advanced', int: 'Intermediate', fun: 'Cookie Cup' };
       </form>
     </div>
   </section>
+  <!-- How it works -->
+  <section class="px-5 py-12 bg-deep text-white" id="how">
+    <div class="max-w-2xl mx-auto">
+      <p class="label text-gold mb-2">Before you play</p>
+      <h2 class="text-white text-2xl md:text-3xl font-serif font-bold mb-6">How it works</h2>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {howItWorks.map((h) => (
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-5">
+            <p class="font-serif font-bold text-gold text-3xl leading-none">{h.big}</p>
+            <h3 class="font-bold text-white text-lg mt-3">{h.title}</h3>
+            <p class="text-white/80 text-sm mt-1 leading-relaxed">{h.line}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Find your team -->
   <section class="px-5 pt-10 pb-6 bg-primary/5" id="games">
     <div class="max-w-2xl mx-auto"><h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-4">Your games</h2></div>
@@ -192,19 +217,6 @@ const medalName = { adv: 'Advanced', int: 'Intermediate', fun: 'Cookie Cup' };
     </div>
   </section>
 
-  <!-- Rules -->
-  <section class="px-5 py-10 bg-primary/5">
-    <div class="max-w-2xl mx-auto">
-      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-5">How it works</h2>
-      <ul class="space-y-3 text-body">
-        <li><strong class="text-dark">Games:</strong> one game to 11, win by 2. <strong class="text-dark">Hard 20-minute cap:</strong> when the horn sounds, whoever is ahead wins. Tied? Play one more point.</li>
-        <li><strong class="text-dark">Standings:</strong> most wins, then head-to-head, then point difference.</li>
-        <li><strong class="text-dark">Medal rounds:</strong> top 4 in each division. 3:45 semis (1st vs 4th, 2nd vs 3rd), 4:05 final and 3rd-place game.</li>
-        <li><strong class="text-dark">Report your score</strong> at the scorer's table right after each game. Winner reports.</li>
-        <li><strong class="text-dark">Best dressed</strong> is judged in the first three rounds and announced at 2:00.</li>
-      </ul>
-    </div>
-  </section>
 
 </BaseLayout>
 
