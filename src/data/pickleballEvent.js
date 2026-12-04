@@ -6,7 +6,7 @@ export const event = {
   name: 'Ugly Sweater Slam',
   date: 'Saturday, December 5, 2026',
   warmup: '12:00 PM',
-  checkIn: '12:45 PM',
+  checkIn: '12:30 PM',
   time: '1:00–4:00 PM',
   // Teams must be signed up and paid by this date.
   deadline: 'Tuesday, December 1',
@@ -27,7 +27,7 @@ export const event = {
 // Calendar timestamps in UTC, the form both Google Calendar and .ics files take.
 const utc = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
-const details = `Christmas pickleball fundraiser for Restore the Last. Courts open at noon for warm-up, check-in is at 12:45, and games run 1–4 PM. Wear your ugliest Christmas sweater (or tee if it's warm). Details: ${event.url}`;
+const details = `Christmas pickleball fundraiser for Restore the Last. Courts open at noon for warm-up, check-in is at 12:30, and games run 1–4 PM. Wear your ugliest Christmas sweater (or tee if it's warm). Details: ${event.url}`;
 
 export const googleCalendarUrl =
   'https://calendar.google.com/calendar/render?' +
