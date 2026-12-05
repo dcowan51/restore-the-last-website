@@ -161,7 +161,7 @@
      "games": 5
     },
     {
-     "name": "The Three Wise Men",
+     "name": "The Two Wise Men",
      "players": "Adrian M. & Albert L.",
      "teen": true,
      "games": 5
@@ -309,7 +309,7 @@
      "id": "g18",
      "court": 8,
      "div": "fun",
-     "a": "The Three Wise Men",
+     "a": "The Two Wise Men",
      "b": "Oy to the World!"
     },
     {
@@ -393,7 +393,7 @@
      "court": 9,
      "div": "fun",
      "a": "Pickles & Milk",
-     "b": "The Three Wise Men"
+     "b": "The Two Wise Men"
     },
     {
      "id": "g30",
@@ -454,7 +454,7 @@
      "id": "g37",
      "court": 7,
      "div": "fun",
-     "a": "The Three Wise Men",
+     "a": "The Two Wise Men",
      "b": "Team 2"
     },
     {
@@ -607,7 +607,7 @@
      "court": 7,
      "div": "fun",
      "a": "The Dinkerbells",
-     "b": "The Three Wise Men"
+     "b": "The Two Wise Men"
     },
     {
      "id": "g58",
@@ -676,7 +676,7 @@
      "court": 6,
      "div": "fun",
      "a": "Avengers: Dinksday",
-     "b": "The Three Wise Men"
+     "b": "The Two Wise Men"
     }
    ]
   }
