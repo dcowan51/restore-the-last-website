@@ -48,6 +48,6 @@ export const PICKLEBALL_TEAM_PAY_URL = 'https://collect.crowded.me/collection/da
 export const PICKLEBALL_SOLO_PAY_URL = 'https://collect.crowded.me/collection/da8df732-c403-4f30-9ee7-e28ee2cf68b4';
 
 // Instagram profile. Shown in the homepage "Stay connected" band, the pickleball
-// page, and the footer. CONFIRM the handle before deploying.
+// page, and the footer. Handle confirmed by Dallas 2026-12-04.
 export const INSTAGRAM_HANDLE = 'restorethelast';
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
