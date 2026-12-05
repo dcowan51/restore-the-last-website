@@ -10,8 +10,8 @@ import bracket from '../../data/pickleballBracket.json';
 // When change requests close. Shown at the top of the page and on the form.
 const CHANGE_DEADLINE = 'by noon on Friday, Dec 4';
 
-const divColor = { adv: '#4A19DF', int: '#0F7B5F', fun: '#C0306A' };
-const divTint = { adv: '#ECE6FF', int: '#E3F4EE', fun: '#FBE4EE' };
+const divColor = { adv: '#4A19DF', int: '#0F7B5F', fun: '#C0306A', champ: '#A84018' };
+const divTint = { adv: '#ECE6FF', int: '#E3F4EE', fun: '#FBE4EE', champ: '#FBEBDD' };
 const divName = Object.fromEntries(bracket.divisions.map((d) => [d.key, d.name]));
 const allTeams = bracket.divisions.flatMap((d) => d.teams.map((t) => ({ ...t, div: d.key })));
 
@@ -25,12 +25,14 @@ const timeline = [
   ...bracket.rounds.slice(3).map((r) => ({ kind: 'round', ...r })),
 ];
 const medalDivs = ['adv', 'int', 'fun'];
-const medalName = { adv: 'Advanced', int: 'Intermediate', fun: 'Cookie Cup' };
+const medalTimes = [...new Set(bracket.medal.map((m) => m.time))];
+const medalTitle = { '3:25': 'Semifinals, all 3 groups', '3:45': 'Group finals + 3rd place', '4:05': 'Advanced final + Championship' };
 const howItWorks = [
   { big: '11', title: 'One game to 11', line: 'Win by 2. Every game, every round.' },
   { big: '20 min', title: 'Hard time cap', line: "When the horn sounds, whoever is ahead wins. Tied? Play one more point." },
   { big: 'W · H2H · +/−', title: 'Standings', line: 'Most wins, then head-to-head, then point difference.' },
-  { big: 'Top 4', title: 'Medal rounds', line: 'Top 4 in each division. 3:45 semis (1st vs 4th, 2nd vs 3rd), then the 4:05 final and 3rd-place game.' },
+  { big: 'Top 4', title: 'Playoffs', line: 'Top 4 in each group. 3:25 semis (1st vs 4th, 2nd vs 3rd). 3:45 group finals. Advanced final at 4:05.' },
+  { big: '🏆', title: 'Championship', line: 'At 4:05 the North Pole winner plays the Gingerbread winner for the Championship.' },
   { big: 'Winner', title: 'Reports the score', line: "Head to the scorer's table right after each game." },
   { big: '2:00', title: 'Best dressed', line: 'Judged during the first three rounds and announced at 2:00.' },
 ];
@@ -38,22 +40,22 @@ const howItWorks = [
 
 <BaseLayout
   title="Ugly Sweater Slam Bracket"
-  description="Divisions, court schedule, and your games for the Ugly Sweater Slam."
+  description="Groups, court schedule, and your games for the Ugly Sweater Slam."
   socialTitle="Ugly Sweater Slam: bracket and schedule"
   noindex
 >
   <section class="bg-white border-b border-primary/10 px-5 pt-10 pb-8">
     <div class="max-w-2xl mx-auto">
       <p class="label text-primary mb-3">Ugly Sweater Slam · Bracket</p>
-      <h1 class="text-dark text-3xl md:text-5xl font-serif font-bold leading-tight">Your division, your games, your courts</h1>
+      <h1 class="text-dark text-3xl md:text-5xl font-serif font-bold leading-tight">Your group, your games, your courts</h1>
       <p class="text-body mt-4">{event.date} · {event.venue}<br />Warm-up at noon · Check-in 12:30 · First serve 1:00 · Awards 4:25</p>
       <div class="mt-5 rounded-xl p-4 text-sm" style="background:#FFF7E0;border:1px solid #F0D58A">
-        <strong class="text-dark">Need a change?</strong> Want to move divisions, rename your team, or can't make it?
+        <strong class="text-dark">Need a change?</strong> Want to move up to Advanced, rename your team, or can't make it?
         <a href="#change" class="text-primary font-bold underline">Tell us {CHANGE_DEADLINE}.</a>
         This is a draft: courts and times may shift if teams move.
       </div>
       <nav class="mt-5 flex flex-wrap gap-2 text-sm font-bold" aria-label="On this page">
-        <a href="#divisions" class="px-4 py-2 rounded-full bg-primary text-white">1. Your division</a>
+        <a href="#divisions" class="px-4 py-2 rounded-full bg-primary text-white">1. Your group</a>
         <a href="#change" class="px-4 py-2 rounded-full bg-primary/10 text-primary">2. Request a change</a>
         <a href="#games" class="px-4 py-2 rounded-full bg-primary/10 text-primary">3. Your games &amp; schedule</a>
       </nav>
@@ -63,16 +65,16 @@ const howItWorks = [
   <!-- Divisions -->
   <section class="px-5 py-10 bg-primary/5" id="divisions">
     <div class="max-w-2xl mx-auto">
-      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-2">Divisions</h2>
-      <p class="text-body mb-6">Find your team below to see which group you're in.</p>
+      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-2">Groups</h2>
+      <p class="text-body mb-6">Find your team below to see which group you're in. North Pole and Gingerbread were drawn at random, with 4 Teen Challenge teams in each.</p>
       <div class="space-y-5">
         {bracket.divisions.map((d) => (
           <div class="bg-white rounded-2xl p-5" style={`border:2px solid ${divColor[d.key]}`}>
             <h3 class="font-bold text-lg" style={`color:${divColor[d.key]}`}>{d.name} · {d.teams.length} teams</h3>
             <p class="text-body text-sm mb-3">
               {d.key === 'adv' && '6 round-robin games (every team but one). Top 4 play for medals.'}
-              {d.key === 'int' && '5 round-robin games: you play every team. Top 4 play for medals.'}
-              {d.key === 'fun' && '6 round-robin games. Top 4 play for the Cookie Cup.'}
+              {d.key === 'int' && '5 round-robin games. Top 4 play the North Pole semis; the winner plays Gingerbread\'s winner for the Championship.'}
+              {d.key === 'fun' && '5 round-robin games. Top 4 play the Gingerbread semis; the winner plays North Pole\'s winner for the Championship.'}
             </p>
             <ol class="list-decimal pl-5 space-y-1 text-sm">
               {d.teams.map((t) => <li><strong class="text-dark">{t.name}</strong> <span class="text-body">· {t.players}</span></li>)}
@@ -111,8 +113,6 @@ const howItWorks = [
           <select id="chg-type" name="request" required class={inputClass}>
             <option value="">Choose one…</option>
             <option>Move to Advanced</option>
-            <option>Move to Intermediate</option>
-            <option>Move to Just for Fun</option>
             <option>Change our team name</option>
             <option>We can't make it</option>
             <option>Something else</option>
@@ -164,7 +164,7 @@ const howItWorks = [
   <section class="px-5 py-10 bg-white" id="schedule">
     <div class="max-w-2xl mx-auto">
       <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-2">Full schedule</h2>
-      <p class="text-body text-sm mb-4">Every game has a hard 20-minute cap. Colors show the division.</p>
+      <p class="text-body text-sm mb-4">Every game has a hard 20-minute cap. Colors show the group.</p>
       <div class="flex flex-wrap gap-3 text-xs mb-6">
         {medalDivs.map((k) => (
           <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full inline-block" style={`background:${divColor[k]}`}></span>{divName[k]}</span>
@@ -190,29 +190,20 @@ const howItWorks = [
             </div>
           )
         )}
-        <div class="rounded-2xl border border-primary/10 overflow-hidden">
-          <div class="bg-dark text-white px-4 py-2 flex justify-between text-sm font-bold"><span>{bracket.medal.semis.time}</span><span class="opacity-75">Medal semifinals</span></div>
-          <ul class="divide-y divide-primary/10">
-            {medalDivs.map((k) => bracket.medal.semis.courts[k].map((c, i) => (
-              <li class="px-4 py-2.5 flex gap-3 text-sm" style={`border-left:4px solid ${divColor[k]}`}>
-                <span class="font-bold text-dark w-16 shrink-0">Court {c}</span>
-                <span class="text-body">{medalName[k]} semi: {i === 0 ? '1st vs 4th' : '2nd vs 3rd'}</span>
-              </li>
-            )))}
-          </ul>
-        </div>
-        <div class="rounded-2xl border border-primary/10 overflow-hidden">
-          <div class="bg-dark text-white px-4 py-2 flex justify-between text-sm font-bold"><span>{bracket.medal.finals.time}</span><span class="opacity-75">Finals</span></div>
-          <ul class="divide-y divide-primary/10">
-            {medalDivs.map((k) => bracket.medal.finals.courts[k].map((c, i) => (
-              <li class="px-4 py-2.5 flex gap-3 text-sm" style={`border-left:4px solid ${divColor[k]}`}>
-                <span class="font-bold text-dark w-16 shrink-0">Court {c}</span>
-                <span class="text-body">{i === 0 ? `🥇 ${medalName[k]} final` : `🥉 ${medalName[k]} 3rd place`}</span>
-              </li>
-            )))}
-          </ul>
-        </div>
-        <div class="rounded-xl px-4 py-3 text-center font-bold text-primary bg-primary/10">🏆 {bracket.awards} · Awards: medals, Cookie Cup, best team name</div>
+        {medalTimes.map((t) => (
+          <div class="rounded-2xl border border-primary/10 overflow-hidden">
+            <div class="bg-dark text-white px-4 py-2 flex justify-between text-sm font-bold"><span>{t}</span><span class="opacity-75">{medalTitle[t]}</span></div>
+            <ul class="divide-y divide-primary/10">
+              {bracket.medal.filter((m) => m.time === t).map((m) => (
+                <li class="px-4 py-2.5 flex gap-3 text-sm" style={`border-left:4px solid ${divColor[m.div]}${m.div === 'champ' ? ';background:' + divTint.champ : ''}`}>
+                  <span class="font-bold text-dark w-16 shrink-0">Court {m.court}</span>
+                  <span class="text-body"><strong class="text-dark">{m.label}</strong><br /><span class="text-xs">{m.a_text} vs {m.b_text}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div class="rounded-xl px-4 py-3 text-center font-bold text-primary bg-primary/10">🏆 {bracket.awards} · Awards: Advanced medals, Championship, best team name</div>
       </div>
     </div>
   </section>
@@ -249,7 +240,7 @@ const howItWorks = [
           <p class="text-sm text-body">${esc(divName[k])} · ${games.length} round-robin games</p>
         </div>
         <ul class="divide-y divide-primary/10">${rows}</ul>
-        <p class="px-4 py-3 text-sm text-body" style="background:#fafafa">Top 4 play semis at 3:45 and finals at 4:05. Awards at 4:25.</p>
+        <p class="px-4 py-3 text-sm text-body" style="background:#fafafa">Top 4 play semis at 3:25, group finals at 3:45. Championship and Advanced final at 4:05. Awards at 4:25.</p>
       </div>`;
     box.classList.remove('hidden');
   }
