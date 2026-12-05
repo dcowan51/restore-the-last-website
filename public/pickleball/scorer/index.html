@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slam Scorer</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Slam Scorer">
+<meta name="theme-color" content="#4A19DF">
+<style>
+/* VOICE: a scorer's clipboard at a busy courtside table: fast, legible, calm.
+   IDEA: the paper score sheet: rounds down the side, a box per game, standings tallied for you.
+   PICTURE: the working sheet itself: big score boxes per court, colored by division.
+   COLOUR and TYPE: Restore the Last violet #4A19DF on white, green and rose for the other divisions; Lora titles, Lato body.
+   LAYOUT: one column, sticky tabs, round chips, thumb-sized inputs. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121016);--card:light-dark(#fff,#1c1922);--line:light-dark(#e7e3f3,#2e2a38);--ink:light-dark(#1C1C1C,#f2f0f7);--soft:light-dark(#5d5a66,#a9a4b6);--v:#4A19DF;--vt:light-dark(#EBE5FD,#2a2146);
+--adv:#4A19DF;--int:#0F7B5F;--fun:#C0306A;--champ:#A84018;--advt:light-dark(#ECE6FF,#251c45);--intt:light-dark(#E3F4EE,#123128);--funt:light-dark(#FBE4EE,#3a1726)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--v);color:#fff;padding:12px max(4vw,14px) 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font:700 20px/1.1 Lora,Georgia,serif;margin:0}
+.sync{font-size:13px;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;white-space:nowrap}
+nav{display:flex;gap:4px;margin-top:10px}
+nav a{flex:1;text-align:center;color:#fff;text-decoration:none;font-weight:700;padding:10px 4px 12px;border-bottom:3px solid transparent;opacity:.8;min-height:44px}
+nav a.on{border-color:#fff;opacity:1}
+main{padding:16px max(4vw,14px) 60px;max-width:720px;margin:0 auto}
+.note{background:light-dark(#FFF7E0,#3a3214);border:1px solid light-dark(#F0D58A,#6b5a1d);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;font:700 15px Lato,sans-serif;min-height:44px;cursor:pointer}
+.chip small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.chip.on{background:var(--v);border-color:var(--v);color:#fff}.chip.on small{color:#e7defe}
+.chip.done{border-color:var(--int)}
+.g{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.gh{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:6px}
+.gh b{color:var(--c)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;align-items:center;margin:4px 0}
+.row .t{font-weight:700;line-height:1.2}
+.row.win .t::after{content:" ✓";color:var(--int)}
+input[type=number]{width:72px;height:48px;font:900 22px Lato,sans-serif;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #9975EF;outline-offset:2px}
+.act{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--soft)}
+button.save{background:var(--v);color:#fff;border:0;border-radius:10px;font:700 15px Lato,sans-serif;padding:0 18px;min-height:44px;cursor:pointer}
+button.save:disabled{opacity:.4}
+button.ghost{background:transparent;color:var(--v);border:1px solid var(--line);border-radius:10px;font:700 14px Lato,sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
+.err{color:#c0306a;font-weight:700}
+.ok{color:var(--int);font-weight:700}
+h2{font:700 22px/1.15 Lora,Georgia,serif;margin:22px 0 4px}
+h2 .d{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px}
+.sub{color:var(--soft);font-size:14px;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;color:var(--soft);font-weight:700;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:9px 4px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.top4 td{background:var(--tt)}
+tr.cut td{border-bottom:3px solid var(--c)}
+.seed{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:900;margin-right:6px}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.mbox h3{margin:0 0 6px;font-size:15px}
+select{font:16px Lato,sans-serif;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.seeds{display:grid;gap:8px;margin-top:8px}
+.tbd{color:var(--soft);font-style:italic}
+pre{white-space:pre-wrap;background:var(--vt);padding:10px;border-radius:10px;font-size:13px}
+</style></head><body>
+<header><div class="top"><h1>Slam Scorer</h1><span class="sync" id="sync">On this phone</span></div>
+<nav><a href="#scores" data-v="scores">Scores</a><a href="#standings" data-v="standings">Standings</a><a href="#medals" data-v="medals">Medals</a><a href="#backup" data-v="backup">Backup</a></nav></header>
+<main id="app"><p class="sub">Loading the score sheet…</p></main>
+<script id="bracket" type="application/json">{"event": "Ugly Sweater Slam", "date": "Sat, Dec 5", "place": "Anthem Pickleball Courts", "divisions": [{"key": "adv", "name": "Advanced", "games": 6, "teams": [{"name": "Candy Cane Crushers", "teen": false}, {"name": "Sleigh All Day!", "teen": false}, {"name": "Third Shot Mafia", "teen": false}, {"name": "Dinkle Balls", "teen": false}, {"name": "Deck the Halls with Pickleballs", "teen": false}, {"name": "Sleigh the Day", "teen": false}, {"name": "Blitzen's Ballers", "teen": false}, {"name": "Santa's Elves", "teen": false}]}, {"key": "int", "name": "North Pole", "games": 5, "teams": [{"name": "Jingle Balls and Dreidels", "teen": false}, {"name": "The Real Dill", "teen": true}, {"name": "Christmas Beavers", "teen": false}, {"name": "Team 1", "teen": true}, {"name": "Bread & Butter", "teen": false}, {"name": "The St. Nicks", "teen": true}, {"name": "Hot Cocoa & Marshmallow", "teen": false}, {"name": "The House Arrestees", "teen": true}]}, {"key": "fun", "name": "Gingerbread", "games": 5, "teams": [{"name": "Oy to the World!", "teen": false}, {"name": "Team 2", "teen": true}, {"name": "Rebels Without a Claus", "teen": false}, {"name": "Pickles & Milk", "teen": true}, {"name": "Gumdrop Crushers", "teen": false}, {"name": "Avengers: Dinksday", "teen": true}, {"name": "The Dinkerbells", "teen": false}, {"name": "The Three Wise Men", "teen": true}]}], "rounds": [{"round": 1, "time": "1:00", "games": [{"id": "g1", "court": 1, "div": "adv", "a": "Dinkle Balls", "b": "Sleigh the Day"}, {"id": "g2", "court": 2, "div": "adv", "a": "Sleigh All Day!", "b": "Deck the Halls with Pickleballs"}, {"id": "g3", "court": 3, "div": "adv", "a": "Blitzen's Ballers", "b": "Santa's Elves"}, {"id": "g4", "court": 4, "div": "adv", "a": "Candy Cane Crushers", "b": "Third Shot Mafia"}, {"id": "g5", "court": 5, "div": "int", "a": "Christmas Beavers", "b": "Hot Cocoa & Marshmallow"}, {"id": "g6", "court": 6, "div": "int", "a": "Team 1", "b": "Bread & Butter"}, {"id": "g7", "court": 7, "div": "fun", "a": "Rebels Without a Claus", "b": "The Dinkerbells"}, {"id": "g8", "court": 8, "div": "fun", "a": "Oy to the World!", "b": "Gumdrop Crushers"}, {"id": "g9", "court": 9, "div": "fun", "a": "Team 2", "b": "Pickles & Milk"}, {"id": "g10", "court": 10, "div": "fun", "a": "Avengers: Dinksday", "b": "The Three Wise Men"}]}, {"round": 2, "time": "1:20", "games": [{"id": "g11", "court": 1, "div": "adv", "a": "Sleigh the Day", "b": "Santa's Elves"}, {"id": "g12", "court": 2, "div": "adv", "a": "Blitzen's Ballers", "b": "Candy Cane Crushers"}, {"id": "g13", "court": 3, "div": "adv", "a": "Third Shot Mafia", "b": "Deck the Halls with Pickleballs"}, {"id": "g14", "court": 4, "div": "adv", "a": "Sleigh All Day!", "b": "Dinkle Balls"}, {"id": "g15", "court": 5, "div": "int", "a": "The St. Nicks", "b": "The House Arrestees"}, {"id": "g16", "court": 6, "div": "int", "a": "Jingle Balls and Dreidels", "b": "The Real Dill"}, {"id": "g17", "court": 7, "div": "int", "a": "Christmas Beavers", "b": "Team 1"}, {"id": "g18", "court": 8, "div": "fun", "a": "Team 2", "b": "Avengers: Dinksday"}, {"id": "g19", "court": 9, "div": "fun", "a": "Oy to the World!", "b": "Rebels Without a Claus"}, {"id": "g20", "court": 10, "div": "fun", "a": "Pickles & Milk", "b": "The Three Wise Men"}]}, {"round": 3, "time": "1:40", "games": [{"id": "g21", "court": 1, "div": "adv", "a": "Candy Cane Crushers", "b": "Sleigh All Day!"}, {"id": "g22", "court": 2, "div": "adv", "a": "Sleigh the Day", "b": "Blitzen's Ballers"}, {"id": "g23", "court": 3, "div": "adv", "a": "Santa's Elves", "b": "Third Shot Mafia"}, {"id": "g24", "court": 4, "div": "adv", "a": "Dinkle Balls", "b": "Deck the Halls with Pickleballs"}, {"id": "g25", "court": 5, "div": "int", "a": "Bread & Butter", "b": "Hot Cocoa & Marshmallow"}, {"id": "g26", "court": 6, "div": "int", "a": "The House Arrestees", "b": "Jingle Balls and Dreidels"}, {"id": "g27", "court": 7, "div": "int", "a": "The Real Dill", "b": "The St. Nicks"}, {"id": "g28", "court": 8, "div": "fun", "a": "Gumdrop Crushers", "b": "The Dinkerbells"}, {"id": "g29", "court": 9, "div": "fun", "a": "The Three Wise Men", "b": "Team 2"}, {"id": "g30", "court": 10, "div": "fun", "a": "Pickles & Milk", "b": "Avengers: Dinksday"}]}, {"round": 4, "time": "2:05", "games": [{"id": "g31", "court": 1, "div": "adv", "a": "Sleigh the Day", "b": "Candy Cane Crushers"}, {"id": "g32", "court": 2, "div": "adv", "a": "Blitzen's Ballers", "b": "Sleigh All Day!"}, {"id": "g33", "court": 3, "div": "adv", "a": "Third Shot Mafia", "b": "Dinkle Balls"}, {"id": "g34", "court": 4, "div": "adv", "a": "Deck the Halls with Pickleballs", "b": "Santa's Elves"}, {"id": "g35", "court": 5, "div": "int", "a": "Christmas Beavers", "b": "Bread & Butter"}, {"id": "g36", "court": 6, "div": "int", "a": "The St. Nicks", "b": "Hot Cocoa & Marshmallow"}, {"id": "g37", "court": 7, "div": "int", "a": "The Real Dill", "b": "Team 1"}, {"id": "g38", "court": 8, "div": "fun", "a": "The Dinkerbells", "b": "Oy to the World!"}, {"id": "g39", "court": 9, "div": "fun", "a": "Rebels Without a Claus", "b": "Gumdrop Crushers"}]}, {"round": 5, "time": "2:25", "games": [{"id": "g40", "court": 1, "div": "adv", "a": "Sleigh All Day!", "b": "Third Shot Mafia"}, {"id": "g41", "court": 2, "div": "adv", "a": "Candy Cane Crushers", "b": "Dinkle Balls"}, {"id": "g42", "court": 3, "div": "adv", "a": "Deck the Halls with Pickleballs", "b": "Sleigh the Day"}, {"id": "g43", "court": 4, "div": "int", "a": "The House Arrestees", "b": "The Real Dill"}, {"id": "g44", "court": 5, "div": "int", "a": "Hot Cocoa & Marshmallow", "b": "Jingle Balls and Dreidels"}, {"id": "g45", "court": 6, "div": "int", "a": "Bread & Butter", "b": "The St. Nicks"}, {"id": "g46", "court": 7, "div": "fun", "a": "Oy to the World!", "b": "Team 2"}, {"id": "g47", "court": 8, "div": "fun", "a": "Rebels Without a Claus", "b": "Pickles & Milk"}, {"id": "g48", "court": 9, "div": "fun", "a": "The Dinkerbells", "b": "The Three Wise Men"}, {"id": "g49", "court": 10, "div": "fun", "a": "Gumdrop Crushers", "b": "Avengers: Dinksday"}]}, {"round": 6, "time": "2:45", "games": [{"id": "g50", "court": 1, "div": "adv", "a": "Dinkle Balls", "b": "Blitzen's Ballers"}, {"id": "g51", "court": 2, "div": "adv", "a": "Santa's Elves", "b": "Sleigh All Day!"}, {"id": "g52", "court": 3, "div": "adv", "a": "Third Shot Mafia", "b": "Sleigh the Day"}, {"id": "g53", "court": 4, "div": "int", "a": "Team 1", "b": "The House Arrestees"}, {"id": "g54", "court": 5, "div": "int", "a": "Jingle Balls and Dreidels", "b": "Christmas Beavers"}, {"id": "g55", "court": 6, "div": "fun", "a": "The Three Wise Men", "b": "Oy to the World!"}, {"id": "g56", "court": 7, "div": "fun", "a": "Pickles & Milk", "b": "Gumdrop Crushers"}, {"id": "g57", "court": 8, "div": "fun", "a": "Avengers: Dinksday", "b": "The Dinkerbells"}, {"id": "g58", "court": 9, "div": "fun", "a": "Team 2", "b": "Rebels Without a Claus"}]}, {"round": 7, "time": "3:05", "games": [{"id": "g59", "court": 1, "div": "adv", "a": "Santa's Elves", "b": "Candy Cane Crushers"}, {"id": "g60", "court": 2, "div": "adv", "a": "Deck the Halls with Pickleballs", "b": "Blitzen's Ballers"}, {"id": "g61", "court": 3, "div": "int", "a": "The Real Dill", "b": "Christmas Beavers"}, {"id": "g62", "court": 4, "div": "int", "a": "Jingle Balls and Dreidels", "b": "Bread & Butter"}, {"id": "g63", "court": 5, "div": "int", "a": "Team 1", "b": "The St. Nicks"}, {"id": "g64", "court": 6, "div": "int", "a": "Hot Cocoa & Marshmallow", "b": "The House Arrestees"}]}], "breaks": [{"time": "2:00", "label": "Best-dressed winners announced", "after": 3}], "medal": [{"id": "adv-s1", "time": "3:25", "court": 1, "div": "adv", "label": "Advanced semi", "a": ["seed", "adv", 1], "b": ["seed", "adv", 4], "a_text": "Advanced #1", "b_text": "Advanced #4"}, {"id": "adv-s2", "time": "3:25", "court": 2, "div": "adv", "label": "Advanced semi", "a": ["seed", "adv", 2], "b": ["seed", "adv", 3], "a_text": "Advanced #2", "b_text": "Advanced #3"}, {"id": "int-s1", "time": "3:25", "court": 3, "div": "int", "label": "North Pole semi", "a": ["seed", "int", 1], "b": ["seed", "int", 4], "a_text": "North Pole #1", "b_text": "North Pole #4"}, {"id": "int-s2", "time": "3:25", "court": 4, "div": "int", "label": "North Pole semi", "a": ["seed", "int", 2], "b": ["seed", "int", 3], "a_text": "North Pole #2", "b_text": "North Pole #3"}, {"id": "fun-s1", "time": "3:25", "court": 5, "div": "fun", "label": "Gingerbread semi", "a": ["seed", "fun", 1], "b": ["seed", "fun", 4], "a_text": "Gingerbread #1", "b_text": "Gingerbread #4"}, {"id": "fun-s2", "time": "3:25", "court": 6, "div": "fun", "label": "Gingerbread semi", "a": ["seed", "fun", 2], "b": ["seed", "fun", 3], "a_text": "Gingerbread #2", "b_text": "Gingerbread #3"}, {"id": "adv-3", "time": "3:45", "court": 1, "div": "adv", "label": "🥉 Advanced 3rd place", "a": ["lose", "adv-s1"], "b": ["lose", "adv-s2"], "a_text": "Loser of Advanced semi", "b_text": "Loser of Advanced semi"}, {"id": "int-f", "time": "3:45", "court": 2, "div": "int", "label": "North Pole final", "a": ["win", "int-s1"], "b": ["win", "int-s2"], "a_text": "Winner of North Pole semi", "b_text": "Winner of North Pole semi"}, {"id": "int-3", "time": "3:45", "court": 3, "div": "int", "label": "North Pole 3rd place", "a": ["lose", "int-s1"], "b": ["lose", "int-s2"], "a_text": "Loser of North Pole semi", "b_text": "Loser of North Pole semi"}, {"id": "fun-f", "time": "3:45", "court": 4, "div": "fun", "label": "Gingerbread final", "a": ["win", "fun-s1"], "b": ["win", "fun-s2"], "a_text": "Winner of Gingerbread semi", "b_text": "Winner of Gingerbread semi"}, {"id": "fun-3", "time": "3:45", "court": 5, "div": "fun", "label": "Gingerbread 3rd place", "a": ["lose", "fun-s1"], "b": ["lose", "fun-s2"], "a_text": "Loser of Gingerbread semi", "b_text": "Loser of Gingerbread semi"}, {"id": "adv-f", "time": "4:05", "court": 1, "div": "adv", "label": "🥇 Advanced final", "a": ["win", "adv-s1"], "b": ["win", "adv-s2"], "a_text": "Winner of Advanced semi", "b_text": "Winner of Advanced semi"}, {"id": "champ", "time": "4:05", "court": 2, "div": "champ", "label": "🏆 Championship", "a": ["win", "int-f"], "b": ["win", "fun-f"], "a_text": "Winner of North Pole final", "b_text": "Winner of Gingerbread final"}], "awards": "4:25"}</script>
+<script>
+{
+const B = JSON.parse(document.getElementById('bracket').textContent);
+const app = document.getElementById('app'), syncEl = document.getElementById('sync');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIV = {}; B.divisions.forEach(d => DIV[d.key] = d);
+const divOf = {}; B.divisions.forEach(d => d.teams.forEach(t => divOf[t.name] = d.key));
+const allGames = B.rounds.flatMap(r => r.games.map(g => ({...g, round: r.round, time: r.time})));
+const MED = {adv: 'Advanced', int: 'North Pole', fun: 'Gingerbread', champ: '🏆 Championship'};
+const KEY = 'uss-scorer-v2';
+let stored = true, scores = {}, seedsDb = {}, db = null, canWrite = true, view = 'scores', round = null, editing = new Set(), drafts = {};
+
+const valid = s => s && Number.isFinite(s.a) && Number.isFinite(s.b) && s.a !== s.b;
+
+function standings(k) {
+  const teams = DIV[k].teams.map(t => t.name);
+  const rec = Object.fromEntries(teams.map(t => [t, {t, w: 0, l: 0, pf: 0, pa: 0, gp: 0}]));
+  const games = allGames.filter(g => g.div === k);
+  const h2h = {};
+  for (const g of games) {
+    const s = scores[g.id]; if (!valid(s)) continue;
+    const A = rec[g.a], Bt = rec[g.b];
+    A.pf += s.a; A.pa += s.b; Bt.pf += s.b; Bt.pa += s.a; A.gp++; Bt.gp++;
+    const [w, l] = s.a > s.b ? [g.a, g.b] : [g.b, g.a];
+    rec[w].w++; rec[l].l++; h2h[w + '|' + l] = (h2h[w + '|' + l] || 0) + 1;
+  }
+  const rows = Object.values(rec);
+  rows.forEach(r => r.pd = r.pf - r.pa);
+  rows.sort((x, y) => y.w - x.w);
+  const out = [];
+  for (let i = 0; i < rows.length;) {
+    let j = i; while (j < rows.length && rows[j].w === rows[i].w) j++;
+    const grp = rows.slice(i, j), names = grp.map(r => r.t);
+    grp.forEach(r => r.hw = names.reduce((n, o) => n + (h2h[r.t + '|' + o] || 0), 0));
+    grp.sort((x, y) => y.hw - x.hw || y.pd - x.pd || y.pf - x.pf || x.t.localeCompare(y.t));
+    out.push(...grp); i = j;
+  }
+  const scored = games.filter(g => valid(scores[g.id])).length;
+  return {rows: out, scored, total: games.length};
+}
+
+function seedsFor(k) {
+  const m = seedsDb[k];
+  if (m && Array.isArray(m.list) && m.list.length === 4 && m.list.every(t => divOf[t] === k)) return {list: m.list, manual: true};
+  return {list: standings(k).rows.slice(0, 4).map(r => r.t), manual: false};
+}
+function allMedal() {
+  // Resolve every playoff game in order: seeds from standings, then winners/losers of earlier games.
+  const out = {}, seeds = {};
+  const pickTeam = src => {
+    if (src[0] === 'seed') { seeds[src[1]] = seeds[src[1]] || seedsFor(src[1]).list; return seeds[src[1]][src[2] - 1] || null; }
+    const g = out[src[1]], r = scores[src[1]];
+    if (!g || !g.a || !g.b || !valid(r)) return null;
+    const aWon = r.a > r.b;
+    return src[0] === 'win' ? (aWon ? g.a : g.b) : (aWon ? g.b : g.a);
+  };
+  for (const m of B.medal) out[m.id] = {id: m.id, div: m.div, a: pickTeam(m.a), b: pickTeam(m.b), label: m.label, court: m.court, time: m.time};
+  return out;
+}
+function medalGames(k) { const all = allMedal(); return B.medal.filter(m => m.div === k).map(m => all[m.id]); }
+
+function gameCard(g, color) {
+  const s = scores[g.id], ready = g.a && g.b, isEdit = editing.has(g.id) || !valid(s);
+  const d = drafts[g.id] || (valid(s) ? {a: s.a, b: s.b} : {a: '', b: ''});
+  const win = valid(s) ? (s.a > s.b ? 'a' : 'b') : '';
+  const team = (side) => g[side] ? esc(g[side]) : '<span class="tbd">To be decided</span>';
+  const box = side => isEdit && ready && canWrite
+    ? `<input type="number" inputmode="numeric" min="0" max="40" aria-label="${esc(g[side] || '')} score" data-id="${g.id}" data-side="${side}" value="${esc(d[side])}">`
+    : `<span style="font:900 22px Lato,system-ui,sans-serif;text-align:center;display:block">${valid(s) ? s[side] : '–'}</span>`;
+  const action = !ready ? '<span>Waiting on earlier games</span><span></span>'
+    : !canWrite ? `<span>${valid(s) ? 'Final' : 'Not scored yet'}</span><span></span>`
+    : isEdit ? `<span id="m-${g.id}"></span><button class="save" data-save="${g.id}">Save</button>`
+    : `<span class="ok">Saved</span><button class="ghost" data-edit="${g.id}">Edit</button>`;
+  return `<div class="g" style="--c:${color}">
+    <div class="gh"><b>${esc(g.label || DIV[g.div].name)}</b><span>Court ${g.court} · ${esc(g.time)}</span></div>
+    <div class="row ${win === 'a' ? 'win' : ''}"><span class="t">${team('a')}</span>${box('a')}</div>
+    <div class="row ${win === 'b' ? 'win' : ''}"><span class="t">${team('b')}</span>${box('b')}</div>
+    <div class="act">${action}</div></div>`;
+}
+const colorOf = k => `var(--${k})`;
+
+function renderScores() {
+  if (round == null) { const r = B.rounds.find(r => r.games.some(g => !valid(scores[g.id]))); round = r ? r.round : B.rounds.length; }
+  const chips = B.rounds.map(r => {
+    const done = r.games.every(g => valid(scores[g.id]));
+    return `<button class="chip ${r.round === round ? 'on' : ''} ${done ? 'done' : ''}" data-round="${r.round}">${done ? '✓ ' : ''}R${r.round}<small>${esc(r.time)}</small></button>`;
+  }).join('');
+  const r = B.rounds.find(x => x.round === round);
+  const n = r.games.filter(g => valid(scores[g.id])).length;
+  return `<div class="chips" role="tablist">${chips}</div>
+    <p class="sub">Round ${r.round} · ${esc(r.time)} · ${n} of ${r.games.length} scored. Ties aren't allowed: at the horn, play one more point.</p>
+    ${allGames.filter(g => g.round === r.round).map(g => gameCard(g, colorOf(g.div))).join('')}`;
+}
+
+function renderStandings() {
+  return B.divisions.map(d => {
+    const st = standings(d.key);
+    const rows = st.rows.map((r, i) => `<tr class="${i < 4 ? 'top4' : ''} ${i === 3 ? 'cut' : ''}"><td>${i < 4 ? `<span class="seed">${i + 1}</span>` : `<span style="display:inline-block;width:30px;color:var(--soft)">${i + 1}</span>`}${esc(r.t)}</td><td class="n">${r.w}–${r.l}</td><td class="n">${r.pd > 0 ? '+' : ''}${r.pd}</td><td class="n">${r.gp}</td></tr>`).join('');
+    return `<section style="--c:${colorOf(d.key)};--tt:var(--${d.key}t)"><h2><span class="d"></span>${esc(d.name)}</h2>
+      <p class="sub">${st.scored} of ${st.total} games scored${st.scored < st.total ? ' · top 4 can still change' : ' · final'}</p>
+      <table><thead><tr><th>Team</th><th class="n">W–L</th><th class="n">+/−</th><th class="n">GP</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+  }).join('') + `<h2>Announce</h2><p class="sub">Copy the top 4 to read out or text.</p><button class="ghost" id="copy">Copy top 4</button> <span id="copied" class="ok"></span><pre id="txt">${esc(top4Text())}</pre>`;
+}
+function top4Text() {
+  return B.divisions.map(d => { const st = standings(d.key); return `${d.name}${st.scored < st.total ? ' (so far)' : ''}: ` + st.rows.slice(0, 4).map((r, i) => `${i + 1}. ${r.t} (${r.w}–${r.l})`).join(', '); }).join('\n');
+}
+
+function renderMedals() {
+  return B.divisions.map(d => {
+    const k = d.key, st = standings(k), sd = seedsFor(k), open = editing.has('seeds-' + k);
+    const opts = sel => d.teams.map(t => `<option ${t.name === sel ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
+    const seedUi = open && canWrite ? `<div class="seeds">${[0, 1, 2, 3].map(i => `<label>Seed ${i + 1}<select data-seed="${k}" data-i="${i}">${opts(sd.list[i])}</select></label>`).join('')}
+      <div class="act"><button class="ghost" data-autoseed="${k}">Use standings</button><button class="save" data-saveseed="${k}">Save seeds</button></div><span id="m-seeds-${k}"></span></div>` : '';
+    return `<section style="--c:${colorOf(k)}"><h2><span class="d"></span>${esc(MED[k])}</h2>
+      <p class="sub">${sd.manual ? 'Seeds set by hand.' : st.scored < st.total ? `Seeds from standings so far (${st.scored} of ${st.total} scored). Check before 3:25.` : 'Seeds from final standings.'}
+      ${canWrite ? ` <button class="ghost" data-seededit="${k}">${open ? 'Close' : 'Change seeds'}</button>` : ''}</p>${seedUi}
+      ${medalGames(k).map(g => gameCard(g, colorOf(k))).join('')}</section>`;
+  }).join('') + `<section style="--c:${colorOf('champ')}"><h2><span class="d"></span>${esc(MED.champ)}</h2>
+      <p class="sub">North Pole winner vs Gingerbread winner. Fills in once both group finals are saved.</p>
+      ${medalGames('champ').map(g => gameCard(g, colorOf('champ'))).join('')}</section>`;
+}
+
+function renderBackup() {
+  const n = Object.keys(scores).length;
+  return `<section><h2>Backup</h2>
+    <p class="sub">Scores are saved on this phone only, and work with no signal. ${n} game${n === 1 ? '' : 's'} saved. Every so often, copy a backup and text it to yourself, so a dead phone doesn't lose the day.</p>
+    <div class="act"><span id="m-bk"></span><button class="save" id="bk-copy">Copy backup</button></div>
+    <pre id="bk-text">${esc(JSON.stringify({scores, seeds: seedsDb}))}</pre>
+    <h2 style="margin-top:20px">Restore from a backup</h2>
+    <p class="sub">To move to another phone: paste a backup here. It replaces the scores on this phone.</p>
+    <textarea id="bk-in" rows="4" style="width:100%;box-sizing:border-box;font:13px monospace;padding:8px;border-radius:10px"></textarea>
+    <div class="act"><span id="m-rs"></span><button class="ghost" id="bk-restore">Restore</button></div></section>`;
+}
+function render() {
+  const keep = document.activeElement && document.activeElement.dataset ? [document.activeElement.dataset.id, document.activeElement.dataset.side] : null;
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === view));
+  const banner = !stored ? '<div class="note"><b>This phone can\'t save.</b> Turn off Private Browsing, then reload.</div>'
+    : !canWrite ? '<div class="note">You can view scores. Ask Dallas for Contributor access to enter them.</div>' : '';
+  app.innerHTML = banner + (view === 'scores' ? renderScores() : view === 'standings' ? renderStandings() : view === 'backup' ? renderBackup() : renderMedals());
+  if (keep && keep[0]) { const el = app.querySelector(`input[data-id="${keep[0]}"][data-side="${keep[1]}"]`); if (el) { el.focus(); const v = el.value; el.value = ''; el.value = v; } }
+}
+
+function route() { const h = location.hash.slice(1); view = ['scores', 'standings', 'medals', 'backup'].includes(h) ? h : 'scores'; render(); }
+window.addEventListener('hashchange', route);
+
+app.addEventListener('input', e => {
+  const el = e.target; if (!el.dataset.id) return;
+  const d = drafts[el.dataset.id] || (valid(scores[el.dataset.id]) ? {...scores[el.dataset.id]} : {a: '', b: ''});
+  d[el.dataset.side] = el.value; drafts[el.dataset.id] = d;
+});
+app.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'bk-copy') { const m = document.getElementById('m-bk'); try { await navigator.clipboard.writeText(JSON.stringify({scores, seeds: seedsDb})); m.textContent = 'Copied'; } catch { m.textContent = 'Press and hold the text below to copy'; } return; }
+  if (t.id === 'bk-restore') {
+    const m = document.getElementById('m-rs');
+    try {
+      const v = JSON.parse(document.getElementById('bk-in').value);
+      if (!v || typeof v.scores !== 'object') throw 0;
+      const ok = {}; for (const [k, x] of Object.entries(v.scores)) if (valid(x)) ok[k] = {a: x.a, b: x.b};
+      if (!confirm(`Replace this phone's scores with ${Object.keys(ok).length} games from the backup?`)) return;
+      scores = ok; seedsDb = v.seeds && typeof v.seeds === 'object' ? v.seeds : {}; persist(); render();
+    } catch { m.innerHTML = '<span class="err">That is not a scorer backup</span>'; }
+    return;
+  }
+  if (t.dataset.round) { round = +t.dataset.round; render(); return; }
+  if (t.dataset.edit) { editing.add(t.dataset.edit); render(); return; }
+  if (t.id === 'copy') { try { await navigator.clipboard.writeText(top4Text()); document.getElementById('copied').textContent = 'Copied'; } catch { document.getElementById('copied').textContent = 'Select the text below to copy'; } return; }
+  if (t.dataset.seededit) { const k = 'seeds-' + t.dataset.seededit; editing.has(k) ? editing.delete(k) : editing.add(k); render(); return; }
+  if (t.dataset.save) {
+    const id = t.dataset.save, msg = document.getElementById('m-' + id);
+    const ins = app.querySelectorAll(`input[data-id="${id}"]`);
+    const a = parseInt(ins[0].value, 10), b = parseInt(ins[1].value, 10);
+    if (!Number.isFinite(a) || !Number.isFinite(b) || a < 0 || b < 0) { msg.innerHTML = '<span class="err">Enter both scores</span>'; return; }
+    if (a === b) { msg.innerHTML = '<span class="err">No ties: play one more point</span>'; return; }
+    t.disabled = true; msg.textContent = 'Saving…';
+    const prev = scores[id]; scores = {...scores, [id]: {a, b}};
+    try {
+      persist();
+      editing.delete(id); delete drafts[id]; render();
+    } catch (err) {
+      scores = {...scores}; if (prev) scores[id] = prev; else delete scores[id];
+      if (err && err.code === 'invalid_argument') canWrite = false;
+      render(); const m = document.getElementById('m-' + id); if (m) m.innerHTML = '<span class="err">Not saved. Try again.</span>';
+    }
+    return;
+  }
+  if (t.dataset.saveseed || t.dataset.autoseed) {
+    const k = t.dataset.saveseed || t.dataset.autoseed, msg = document.getElementById('m-seeds-' + k);
+    const list = t.dataset.saveseed ? [...app.querySelectorAll(`select[data-seed="${k}"]`)].map(s => s.value) : null;
+    if (list && new Set(list).size !== 4) { msg.innerHTML = '<span class="err">Pick 4 different teams</span>'; return; }
+    try {
+      if (list) seedsDb = {...seedsDb, [k]: {list}}; else { seedsDb = {...seedsDb}; delete seedsDb[k]; }
+      persist();
+      editing.delete('seeds-' + k); render();
+    } catch { msg.innerHTML = '<span class="err">Not saved. Try again.</span>'; }
+  }
+});
+
+function persist() {
+  localStorage.setItem(KEY, JSON.stringify({scores, seeds: seedsDb, at: new Date().toISOString()}));
+  syncEl.textContent = 'Saved on this phone ✓';
+}
+function load() {
+  try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) { scores = v.scores || {}; seedsDb = v.seeds || {}; } stored = true; }
+  catch { stored = false; }
+  try { localStorage.setItem(KEY + '-test', '1'); localStorage.removeItem(KEY + '-test'); } catch { stored = false; }
+}
+window.addEventListener('storage', e => { if (e.key === KEY) { load(); render(); } });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+load(); route();
+}
+</script>
+</body></html>
