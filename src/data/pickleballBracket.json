@@ -891,7 +891,7 @@
   {
    "id": "adv-f",
    "time": "4:05",
-   "court": 1,
+   "court": 9,
    "div": "adv",
    "label": "🥇 Advanced final",
    "a": [
@@ -908,7 +908,7 @@
   {
    "id": "champ",
    "time": "4:05",
-   "court": 2,
+   "court": 8,
    "div": "champ",
    "label": "🏆 Championship",
    "a": [
