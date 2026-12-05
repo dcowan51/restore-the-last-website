@@ -68,7 +68,7 @@ const howItWorks = [
               {d.key === 'int' && '5 round-robin games. Top 4 play the North Pole semis; the winner plays Gingerbread\'s winner for the Championship.'}
               {d.key === 'fun' && '5 round-robin games. Top 4 play the Gingerbread semis; the winner plays North Pole\'s winner for the Championship.'}
             </p>
-            {d.teams.some((t) => t.games === 4) && <p class="text-body text-sm mb-3">{d.teams.find((t) => t.games === 4).name} joined late and plays 4 games, so this group ranks by win percentage.</p>}
+            {d.teams.some((t) => t.games === 4) && <p class="text-body text-sm mb-3">{d.teams.filter((t) => t.games === 4).map((t) => t.name).join(", ")} play 4 games (a team joined late), so this group ranks by win percentage.</p>}
             <ol class="list-decimal pl-5 space-y-1 text-sm">
               {d.teams.map((t) => <li><strong class="text-dark">{t.name}</strong> <span class="text-body">· {t.players}</span></li>)}
             </ol>
