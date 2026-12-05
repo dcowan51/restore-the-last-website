@@ -7,8 +7,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { event } from '../../data/pickleballEvent.js';
 import bracket from '../../data/pickleballBracket.json';
 
-// When change requests close. Shown at the top of the page and on the form.
-const CHANGE_DEADLINE = 'by noon on Friday, Dec 4';
 
 const divColor = { adv: '#4A19DF', int: '#0F7B5F', fun: '#C0306A', champ: '#A84018' };
 const divTint = { adv: '#ECE6FF', int: '#E3F4EE', fun: '#FBE4EE', champ: '#FBEBDD' };
@@ -49,15 +47,9 @@ const howItWorks = [
       <p class="label text-primary mb-3">Ugly Sweater Slam · Bracket</p>
       <h1 class="text-dark text-3xl md:text-5xl font-serif font-bold leading-tight">Your group, your games, your courts</h1>
       <p class="text-body mt-4">{event.date} · {event.venue}<br />Warm-up at noon · Check-in 12:30 · First serve 1:00 · Awards 4:25</p>
-      <div class="mt-5 rounded-xl p-4 text-sm" style="background:#FFF7E0;border:1px solid #F0D58A">
-        <strong class="text-dark">Need a change?</strong> Want to move up to Advanced, rename your team, or can't make it?
-        <a href="#change" class="text-primary font-bold underline">Tell us {CHANGE_DEADLINE}.</a>
-        This is a draft: courts and times may shift if teams move.
-      </div>
       <nav class="mt-5 flex flex-wrap gap-2 text-sm font-bold" aria-label="On this page">
         <a href="#divisions" class="px-4 py-2 rounded-full bg-primary text-white">1. Your group</a>
-        <a href="#change" class="px-4 py-2 rounded-full bg-primary/10 text-primary">2. Request a change</a>
-        <a href="#games" class="px-4 py-2 rounded-full bg-primary/10 text-primary">3. Your games &amp; schedule</a>
+        <a href="#games" class="px-4 py-2 rounded-full bg-primary/10 text-primary">2. Your games &amp; schedule</a>
       </nav>
     </div>
   </section>
@@ -87,46 +79,6 @@ const howItWorks = [
   </section>
 
   <!-- Change request -->
-  <section class="px-5 py-10 bg-white" id="change">
-    <div class="max-w-2xl mx-auto">
-      <h2 class="text-dark text-2xl md:text-3xl font-serif font-bold mb-2">Request a change</h2>
-      <p class="text-body mb-6">In the wrong group, or want to switch? Send it {CHANGE_DEADLINE}. We'll confirm by email or text and post the updated bracket here.</p>
-      <form name="pickleball-bracket-change" method="POST" action="/pickleball/bracket-thanks" data-netlify="true" netlify-honeypot="bot-field" class="bg-primary/5 rounded-2xl p-6 border border-primary/10 space-y-5">
-        <input type="hidden" name="form-name" value="pickleball-bracket-change" />
-        <p class="hidden" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-        <div>
-          <label for="chg-team" class={labelClass}>Your team</label>
-          <select id="chg-team" name="team" required class={inputClass}>
-            <option value="">Choose your team…</option>
-            {allTeams.map((t) => <option value={t.name}>{t.name} ({divName[t.div]})</option>)}
-          </select>
-        </div>
-        <div>
-          <label for="chg-name" class={labelClass}>Your name</label>
-          <input id="chg-name" name="name" required autocomplete="name" class={inputClass} />
-        </div>
-        <div>
-          <label for="chg-contact" class={labelClass}>Email or phone (so we can confirm)</label>
-          <input id="chg-contact" name="contact" required class={inputClass} />
-        </div>
-        <div>
-          <label for="chg-type" class={labelClass}>What do you need?</label>
-          <select id="chg-type" name="request" required class={inputClass}>
-            <option value="">Choose one…</option>
-            <option>Move to Advanced</option>
-            <option>Change our team name</option>
-            <option>We can't make it</option>
-            <option>Something else</option>
-          </select>
-        </div>
-        <div>
-          <label for="chg-notes" class={labelClass}>Details</label>
-          <textarea id="chg-notes" name="notes" rows="3" class={inputClass} placeholder="New team name, or anything we should know"></textarea>
-        </div>
-        <button type="submit" class="btn-gold w-full text-center">Send request</button>
-      </form>
-    </div>
-  </section>
   <!-- How it works -->
   <section class="px-5 py-12 bg-deep text-white" id="how">
     <div class="max-w-2xl mx-auto">
