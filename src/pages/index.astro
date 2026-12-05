@@ -1,7 +1,7 @@
 ---
 import es from '../data/el-salvador.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import NewsletterSignup from '../components/NewsletterSignup.astro';
+import StayConnected from '../components/StayConnected.astro';
 import ProjectBrowser from '../components/ProjectBrowser.astro';
 import { getProjects } from '../data/projects.js';
 import { event } from '../data/pickleballEvent.js';
@@ -30,8 +30,8 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
     >
       <div class="container-narrow py-3 text-sm text-center">
         <strong>{event.name}</strong>
-        <span class="text-white/80"> · Christmas pickleball · Sat, Dec 5, 1–4 PM · Anthem</span>
-        <span class="font-bold whitespace-nowrap"> · Register →</span>
+        <span class="text-white/80"> · Christmas pickleball · Sat, Dec 5 · Courts open at noon, first serve 1 PM · Anthem</span>
+        <span class="font-bold whitespace-nowrap"> · Bracket &amp; event info →</span>
       </div>
     </a>
   )}
@@ -87,6 +87,12 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
 
       </div>
     </div>
+  </section>
+
+  <!-- Stay connected: newsletter + Instagram, high on the page so event guests
+       and first-time visitors see it without scrolling to the footer. -->
+  <section class="bg-deep text-white py-12 md:py-16 px-6">
+    <StayConnected formId="home-stay-connected" />
   </section>
 
   <!-- The Problem -->
@@ -354,16 +360,6 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
         You see where your gift goes, who it reaches, and what changes. No black boxes — our founders and board cover the overhead, so donations only ever pay for the work.
       </p>
       <a href="/give" class="btn-gold text-lg">Give now</a>
-
-      <!-- Secondary ask: the low-commitment step for readers who aren't ready to give. -->
-      <div class="mt-12 md:mt-14 pt-10 border-t border-white/10 max-w-lg mx-auto text-left">
-        <NewsletterSignup
-          formId="home-newsletter"
-          variant="dark"
-          heading="Not ready to give? Follow the work."
-          body="Field Notes — the story of every deployment, straight from the facilities. One email a month."
-        />
-      </div>
     </div>
   </section>
 

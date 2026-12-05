@@ -4,6 +4,7 @@ import PickleballArt from '../../components/PickleballArt.astro';
 import Countdown from '../../components/Countdown.astro';
 import ShareButton from '../../components/ShareButton.astro';
 import Snowfall from '../../components/Snowfall.astro';
+import StayConnected from '../../components/StayConnected.astro';
 import { CONTACT_EMAIL } from '../../config';
 import { getProjects } from '../../data/projects.js';
 import { event, googleCalendarUrl, spots } from '../../data/pickleballEvent.js';
@@ -94,6 +95,12 @@ const prizes = [
   { art: 'cookie' as const, title: 'Everyone else', line: 'Playing just for fun? You still go home with cookies and a good story.', prize: 'Cookies, guaranteed' },
 ];
 
+// Sign-ups closed at the deadline. Past it, the page switches to event mode: the hero
+// points to the bracket and counts down to the first serve, and the sign-up and
+// sponsor forms are replaced. Checked at build time (the deadline has passed for any
+// build from Dec 2 on).
+const regClosed = Date.now() > new Date(event.deadlineAt).getTime();
+
 // Spots copy. Below a few left it turns urgent; at the cap the form becomes a waiting list.
 const spotsLine = spots.full
   ? 'Full · join the waiting list'
@@ -134,6 +141,23 @@ const optionClass =
       <p class="text-body text-lg max-w-2xl mt-6 leading-relaxed">
         A December afternoon on the courts to help people who have never been safe enough to rest. Ugly Christmas sweaters encouraged (or an ugly Christmas tee if it's warm out). Every entry fee goes to kids and young adults across Phoenix who've been through foster care and residential care, so they can finally rest, heal, and start again.
       </p>
+      {regClosed ? (
+        <>
+          <div class="bg-light rounded-xl px-5 py-4 mt-8 max-w-2xl">
+            <p class="font-bold text-dark">{event.date} · {event.venue}</p>
+            <p class="text-body text-sm mt-1">Courts open at {event.warmup} to warm up · Check-in {event.checkIn} · First serve 1:00 PM</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 mt-6">
+            <a href="/pickleball/bracket" class="btn-gold text-lg text-center">See the bracket &amp; schedule</a>
+            <a href={event.mapUrl} target="_blank" rel="noopener noreferrer" class="btn-primary text-lg text-center">Get directions</a>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-4 mt-8">
+            <Countdown to={event.firstServe} label="until the first serve" class="bg-light text-primary rounded-xl px-5 py-3" />
+            <a href="#stay-connected" class="text-primary font-bold text-lg underline hover:text-medium transition-colors">Get updates &amp; follow us →</a>
+          </div>
+        </>
+      ) : (
+      <>
       <div class="flex flex-col sm:flex-row gap-3 mt-8">
         <a href="#register" class="btn-gold text-lg text-center">Register to play</a>
         <a href="#sponsor" class="btn-primary text-lg text-center">Can't play? Sponsor a team</a>
@@ -146,6 +170,8 @@ const optionClass =
         </a>
         <ShareButton url={event.url} text={shareText} label="Text a partner →" class="text-primary font-bold text-lg underline hover:text-medium transition-colors" />
       </div>
+      </>
+      )}
      </div>
       <PickleballArt name="net" class="text-dark w-full max-w-md mx-auto xl:max-w-none" />
     </div>
@@ -180,7 +206,7 @@ const optionClass =
           <p class="label text-primary mb-2">Entry</p>
           <p class="font-bold text-dark">$40 a team of two</p>
           <p class="text-body text-sm">$20 a player — come solo and we'll pair you up</p>
-          <p class="text-body text-sm mt-3"><strong class="text-dark">Sign up and pay by {event.deadline}.</strong></p>
+          <p class="text-body text-sm mt-3"><strong class="text-dark">{regClosed ? 'Registration is closed.' : `Sign up and pay by ${event.deadline}.`}</strong></p>
           <p class="text-body text-sm mt-3">Want to give more? You can add a gift when you pay.</p>
           <p class="text-body text-sm mt-3"><strong class="text-dark">Capped at {spots.cap} teams</strong> ({spots.cap * 2} players). Once it fills, there's a waiting list.</p>
         </div>
@@ -243,12 +269,15 @@ const optionClass =
         ))}
       </div>
       <p class="text-white/80 mt-10">
-        Can't make it on December 5? <a href="#sponsor" class="text-white font-bold underline hover:text-white/80">Sponsor a team</a>, or open any story above to give to it directly.
+        {regClosed
+          ? <>Can't make it on December 5? Open any story above to give to it directly.</>
+          : <>Can't make it on December 5? <a href="#sponsor" class="text-white font-bold underline hover:text-white/80">Sponsor a team</a>, or open any story above to give to it directly.</>}
       </p>
     </div>
   </section>
 
-  <!-- Sponsor a team -->
+  <!-- Sponsor a team (sign-up period only) -->
+  {!regClosed && (
   <section id="sponsor" class="bg-light section-padding scroll-mt-20">
     <div class="container-narrow grid lg:grid-cols-[1fr_minmax(0,520px)] gap-10 lg:gap-16 items-start">
       <div class="max-w-xl">
@@ -314,6 +343,7 @@ const optionClass =
       )}
     </div>
   </section>
+  )}
 
   <!-- The courts -->
   <section class="bg-white section-padding">
@@ -429,7 +459,28 @@ const optionClass =
     </div>
   </section>
 
-  <!-- Registration form -->
+  <!-- Registration form (sign-up period only) -->
+  {regClosed ? (
+  <section id="register" class="bg-offwhite section-padding scroll-mt-20">
+    <div class="container-narrow">
+      <div class="max-w-2xl">
+        <p class="label text-primary mb-6">Registration</p>
+        <h2 class="mb-4">Sign-ups are closed. See you on the courts.</h2>
+        <p class="text-body leading-relaxed mb-6">
+          Registration closed on {event.deadline}. Playing? Find your group, your courts, and your game times on the bracket. Coming to watch? Come cheer them on, no ticket needed.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="/pickleball/bracket" class="btn-gold text-lg text-center">See the bracket &amp; schedule</a>
+          <a href="#projects" class="btn-primary text-lg text-center">Give to the kids</a>
+        </div>
+        <p class="text-body text-sm mt-6">
+          Questions? Email
+          <a href={`mailto:${CONTACT_EMAIL}`} class="underline text-primary hover:text-medium transition-colors">{CONTACT_EMAIL}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+  ) : (
   <section id="register" class="bg-offwhite section-padding scroll-mt-20">
     <div class="container-narrow">
       <div class="max-w-2xl">
@@ -659,6 +710,16 @@ const optionClass =
         </form>
       </div>
     </div>
+  </section>
+  )}
+
+  <!-- Stay connected -->
+  <section id="stay-connected" class="bg-deep text-white py-12 md:py-16 px-6 scroll-mt-20">
+    <StayConnected
+      formId="pickleball-stay-connected"
+      heading="Thanks for playing. Stay connected."
+      body="Get updates on the kids and young adults this event serves, and see photos from the courts."
+    />
   </section>
 
 </BaseLayout>
