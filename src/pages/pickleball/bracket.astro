@@ -30,7 +30,7 @@ const medalTitle = { '3:25': 'Semifinals, all 3 groups', '3:45': 'Group finals +
 const howItWorks = [
   { big: '11', title: 'One game to 11', line: 'Win by 2. Every game, every round.' },
   { big: '20 min', title: 'Hard time cap', line: "When the horn sounds, whoever is ahead wins. Tied? Play one more point." },
-  { big: 'W · H2H · +/−', title: 'Standings', line: 'Most wins, then head-to-head, then point difference.' },
+  { big: 'W · H2H · +/−', title: 'Standings', line: 'Best win record, then head-to-head, then point difference.' },
   { big: 'Top 4', title: 'Playoffs', line: 'Top 4 in each group. 3:25 semis (1st vs 4th, 2nd vs 3rd). 3:45 group finals. Advanced final at 4:05.' },
   { big: '🏆', title: 'Championship', line: 'At 4:05 the North Pole winner plays the Gingerbread winner for the Championship.' },
   { big: 'Winner', title: 'Reports the score', line: "Head to the scorer's table right after each game." },
@@ -76,6 +76,7 @@ const howItWorks = [
               {d.key === 'int' && '5 round-robin games. Top 4 play the North Pole semis; the winner plays Gingerbread\'s winner for the Championship.'}
               {d.key === 'fun' && '5 round-robin games. Top 4 play the Gingerbread semis; the winner plays North Pole\'s winner for the Championship.'}
             </p>
+            {d.teams.some((t) => t.games === 4) && <p class="text-body text-sm mb-3">{d.teams.find((t) => t.games === 4).name} joined late and plays 4 games, so this group ranks by win percentage.</p>}
             <ol class="list-decimal pl-5 space-y-1 text-sm">
               {d.teams.map((t) => <li><strong class="text-dark">{t.name}</strong> <span class="text-body">· {t.players}</span></li>)}
             </ol>
