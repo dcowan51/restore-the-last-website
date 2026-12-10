@@ -48,8 +48,21 @@ const photos = await Promise.all(
 
 const teams = bracket.divisions.reduce((n, d) => n + d.teams.length, 0);
 const raised = typeof recap.raised === 'number' && recap.raised > 0 ? recap.raised : null;
+// "$1,200+" when the total is still coming in or was rounded down.
+const raisedText = raised ? `$${raised.toLocaleString('en-US')}${recap.raisedPlus ? '+' : ''}` : '';
+const calmBoxes = typeof recap.calmBoxes === 'number' && recap.calmBoxes > 0 ? recap.calmBoxes : null;
+const boxesText = calmBoxes ? `${calmBoxes} CalmBox${calmBoxes === 1 ? '' : 'es'}` : '';
 const winners = (recap.winners ?? []).filter((w: { team?: string }) => w.team?.trim());
 const message = recap.message?.trim();
+const video = recap.video?.trim();
+
+// The paragraph under the headline: Dallas's own message if set, else this.
+const forWhom = 'kids and young adults across Phoenix who have been through foster care and residential care';
+const intro =
+  message ||
+  (calmBoxes
+    ? `That's ${boxesText} for ${forWhom}. On a December Saturday in Anthem, ${teams * 2} players showed up in their ugliest Christmas sweaters and made it happen.`
+    : `On a December Saturday in Anthem, ${teams * 2} players showed up in their ugliest Christmas sweaters and played for ${forWhom}. Every entry fee goes to helping them rest, heal, and start again.`);
 
 // The three Phoenix-area projects the event raised money for.
 const fundedSlugs = [
@@ -68,14 +81,15 @@ const funded = fundedSlugs
   .filter(Boolean);
 
 const stats = [
-  raised && { value: `$${raised.toLocaleString('en-US')}`, label: 'raised for kids and young adults in Phoenix' },
+  raised && { value: raisedText, label: 'raised for kids and young adults in Phoenix' },
+  calmBoxes && { value: String(calmBoxes), label: `CalmBox${calmBoxes === 1 ? '' : 'es'} funded for our partner homes` },
   { value: String(teams), label: 'teams on the courts' },
   { value: String(teams * 2), label: 'players in ugly sweaters' },
-  { value: String(funded.length), label: 'Phoenix-area homes this helps' },
+  !calmBoxes && { value: String(funded.length), label: 'Phoenix-area homes this helps' },
 ].filter(Boolean) as { value: string; label: string }[];
 
 const description = raised
-  ? `${teams} teams played the ${event.name} and raised $${raised.toLocaleString('en-US')} for kids and young adults in Phoenix. See the photos and where the money goes.`
+  ? `${teams} teams played the ${event.name} and raised ${raisedText}${calmBoxes ? `, enough for ${boxesText},` : ''} for kids and young adults in Phoenix. See the photos and where the money goes.`
   : `${teams} teams played the ${event.name} for kids and young adults in Phoenix. See the photos and where the money goes.`;
 ---
 
@@ -94,15 +108,14 @@ const description = raised
         <div class="gold-line mb-8"></div>
         <h1 class="text-dark text-4xl md:text-5xl font-serif font-bold leading-tight max-w-3xl">
           {raised
-            ? <>You raised <span class="text-primary">${raised.toLocaleString('en-US')}</span> in one afternoon.</>
+            ? <>You raised <span class="text-primary">{raisedText}</span> in one afternoon.</>
             : <>{teams} teams. One afternoon. Thank you.</>}
         </h1>
         <p class="text-body text-lg max-w-2xl mt-6 leading-relaxed">
-          {message ||
-            `On a December Saturday in Anthem, ${teams * 2} players showed up in their ugliest Christmas sweaters and played for kids and young adults across Phoenix who have been through foster care and residential care. Every entry fee goes to helping them rest, heal, and start again.`}
+          {intro}
         </p>
         <div class="flex flex-col sm:flex-row gap-3 mt-8">
-          {photos.length > 0 && <a href="#photos" class="btn-primary text-lg text-center">See the photos</a>}
+          {(photos.length > 0 || video) && <a href={photos.length > 0 ? '#photos' : '#video'} class="btn-primary text-lg text-center">See the photos</a>}
           <a href="/give" class="btn-gold text-lg text-center">Keep it going</a>
         </div>
       </div>
@@ -159,6 +172,32 @@ const description = raised
     </section>
   )}
 
+  <!-- Video: vertical phone footage, so it sits beside a short note rather than
+       stretching full width. preload="none" keeps it from costing anything until
+       someone presses play. -->
+  {video && (
+    <section id="video" class="bg-white section-padding border-t border-primary/10 scroll-mt-20">
+      <div class="container-narrow grid md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] gap-8 md:gap-12 items-center">
+        <div>
+          <p class="label text-primary mb-4">On video</p>
+          <h2 class="mb-4">Before the first serve.</h2>
+          <p class="text-body text-lg leading-relaxed">
+            {recap.videoCaption?.trim() || `A look at the ${event.name}.`}
+          </p>
+        </div>
+        <video
+          src={video}
+          poster={recap.videoPoster || undefined}
+          controls
+          playsinline
+          preload="none"
+          class="w-full max-w-[360px] mx-auto aspect-[9/16] rounded-2xl shadow-md bg-dark object-cover"
+          aria-label={recap.videoCaption?.trim() || `Video from the ${event.name}`}
+        ></video>
+      </div>
+    </section>
+  )}
+
   <!-- Winners -->
   {winners.length > 0 && (
     <section class="bg-white section-padding border-t border-primary/10">
@@ -187,7 +226,9 @@ const description = raised
       <p class="label text-primary mb-4">Where it goes</p>
       <h2 class="mb-4 max-w-3xl">Every serve was for a young person right here in Phoenix.</h2>
       <p class="text-body text-lg max-w-2xl mb-8 md:mb-10 leading-relaxed">
-        The money from the Slam goes to three places in the Phoenix area. Each one gets CalmBoxes: small devices that help a body stuck on high alert settle down and sleep.
+        {calmBoxes
+          ? `The Slam funded ${boxesText} for these projects in the Phoenix area. A CalmBox is a small device that helps a body stuck on high alert settle down and sleep.`
+          : 'The money from the Slam goes to three places in the Phoenix area. Each one gets CalmBoxes: small devices that help a body stuck on high alert settle down and sleep.'}
       </p>
       <div class="grid md:grid-cols-3 gap-5">
         {funded.map((p) => (

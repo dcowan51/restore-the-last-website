@@ -51,7 +51,12 @@ collections:
           Changes appear after the site rebuilds (a couple of minutes).
         fields:
           - { name: raised, label: Amount raised ($), widget: number, value_type: int, min: 0, required: false, hint: 'Whole dollars, no $ sign or commas — e.g. 5100. Leave blank to hide the amount.' }
+          - { name: raisedPlus, label: 'Show a "+" after the amount', widget: boolean, default: false, required: false, hint: 'Turn on while money is still coming in. Shows "$1,200+".' }
+          - { name: calmBoxes, label: CalmBoxes funded, widget: number, value_type: int, min: 0, required: false, hint: 'How many CalmBoxes the event paid for. Leave blank to hide.' }
           - { name: message, label: Thank-you message, widget: text, required: false, hint: 'Optional. Replaces the paragraph under the headline. 2–3 sentences.' }
+          - { name: video, label: Video, widget: file, required: false, hint: 'Optional. An .mp4 under ~10 MB. A vertical phone video works best.' }
+          - { name: videoPoster, label: Video cover image, widget: image, required: false, hint: 'Shown before the video plays.' }
+          - { name: videoCaption, label: Video caption, widget: string, required: false }
           - name: photos
             label: Photos
             label_singular: Photo
