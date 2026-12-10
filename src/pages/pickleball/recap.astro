@@ -1,0 +1,278 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PickleballArt from '../../components/PickleballArt.astro';
+import StayConnected from '../../components/StayConnected.astro';
+import { getProjects } from '../../data/projects.js';
+import { event } from '../../data/pickleballEvent.js';
+import bracket from '../../data/pickleballBracket.json';
+import recap from '../../data/pickleballRecap.json';
+
+// Everything Dallas fills in lives in src/data/pickleballRecap.json, edited from
+// /admin (Site Settings → Ugly Sweater Slam — Recap). Each section below only shows
+// once it has something to show, so the page is safe to publish at any stage.
+
+// Photos live in src/assets/pickleball/ rather than public/, so the build can
+// resize them: a 5 MB phone photo goes out as a ~60 KB thumbnail and a ~250 KB
+// full view. Photos listed in the JSON come first, in that order, with their
+// captions. Any other image dropped in the folder follows, by filename.
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/pickleball/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true }
+);
+const byName = new Map(
+  Object.entries(files).map(([path, mod]) => [path.split('/').pop()!, mod.default])
+);
+const listed = (recap.photos ?? [])
+  .map((p: { image: string; caption?: string }) => ({
+    name: p.image.split('/').pop()!,
+    caption: p.caption?.trim() ?? '',
+  }))
+  .filter((p) => byName.has(p.name));
+const listedNames = new Set(listed.map((p) => p.name));
+const unlisted = [...byName.keys()]
+  .filter((name) => !listedNames.has(name))
+  .sort()
+  .map((name) => ({ name, caption: '' }));
+
+const photos = await Promise.all(
+  [...listed, ...unlisted].map(async (p) => {
+    const src = byName.get(p.name)!;
+    const [thumb, full] = await Promise.all([
+      getImage({ src, width: Math.min(800, src.width), format: 'webp', quality: 72 }),
+      getImage({ src, width: Math.min(1800, src.width), format: 'webp', quality: 80 }),
+    ]);
+    return { ...p, thumb, full, alt: p.caption || `Photo from the ${event.name}` };
+  })
+);
+
+const teams = bracket.divisions.reduce((n, d) => n + d.teams.length, 0);
+const raised = typeof recap.raised === 'number' && recap.raised > 0 ? recap.raised : null;
+const winners = (recap.winners ?? []).filter((w: { team?: string }) => w.team?.trim());
+const message = recap.message?.trim();
+
+// The three Phoenix-area projects the event raised money for.
+const fundedSlugs = [
+  'aged-out-foster-care-facility-thrive',
+  'phoenix-group-home-calm-boxes',
+  'rite-path-calm-boxes',
+];
+const who: Record<string, string> = {
+  'aged-out-foster-care-facility-thrive': 'Young adults who aged out of foster care',
+  'phoenix-group-home-calm-boxes': 'Kids living in a foster care group home',
+  'rite-path-calm-boxes': 'Youth in residential care',
+};
+const projects = await getProjects();
+const funded = fundedSlugs
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter(Boolean);
+
+const stats = [
+  raised && { value: `$${raised.toLocaleString('en-US')}`, label: 'raised for kids and young adults in Phoenix' },
+  { value: String(teams), label: 'teams on the courts' },
+  { value: String(teams * 2), label: 'players in ugly sweaters' },
+  { value: String(funded.length), label: 'Phoenix-area homes this helps' },
+].filter(Boolean) as { value: string; label: string }[];
+
+const description = raised
+  ? `${teams} teams played the ${event.name} and raised $${raised.toLocaleString('en-US')} for kids and young adults in Phoenix. See the photos and where the money goes.`
+  : `${teams} teams played the ${event.name} for kids and young adults in Phoenix. See the photos and where the money goes.`;
+---
+
+<BaseLayout
+  title="Ugly Sweater Slam — Recap"
+  description={description}
+  image="/og/ugly-sweater-slam.png"
+  socialTitle="Ugly Sweater Slam recap — Restore the Last"
+>
+
+  <!-- Hero -->
+  <section class="bg-white pt-10 pb-10 md:pt-16 md:pb-14 border-b border-primary/10">
+    <div class="container-narrow grid xl:grid-cols-[1fr_minmax(0,420px)] gap-10 items-center">
+      <div>
+        <p class="label text-primary mb-4">{event.name} · {event.date}</p>
+        <div class="gold-line mb-8"></div>
+        <h1 class="text-dark text-4xl md:text-5xl font-serif font-bold leading-tight max-w-3xl">
+          {raised
+            ? <>You raised <span class="text-primary">${raised.toLocaleString('en-US')}</span> in one afternoon.</>
+            : <>{teams} teams. One afternoon. Thank you.</>}
+        </h1>
+        <p class="text-body text-lg max-w-2xl mt-6 leading-relaxed">
+          {message ||
+            `On a December Saturday in Anthem, ${teams * 2} players showed up in their ugliest Christmas sweaters and played for kids and young adults across Phoenix who have been through foster care and residential care. Every entry fee goes to helping them rest, heal, and start again.`}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 mt-8">
+          {photos.length > 0 && <a href="#photos" class="btn-primary text-lg text-center">See the photos</a>}
+          <a href="/give" class="btn-gold text-lg text-center">Keep it going</a>
+        </div>
+      </div>
+      <PickleballArt name="trophy" class="hidden xl:block text-dark w-full max-w-[260px] mx-auto" />
+    </div>
+  </section>
+
+  <!-- By the numbers -->
+  <section class="bg-light border-b border-primary/10 py-10 md:py-14">
+    <div class="container-narrow">
+      <dl class:list={['grid gap-6 md:gap-8 grid-cols-2', stats.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
+        {stats.map((s) => (
+          <div class="flex flex-col-reverse">
+            <dt class="text-body text-sm mt-1">{s.label}</dt>
+            <dd class="font-serif text-4xl md:text-5xl font-bold text-primary" style="font-variant-numeric: tabular-nums">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Photos -->
+  {photos.length > 0 && (
+    <section id="photos" class="bg-offwhite section-padding scroll-mt-20">
+      <div class="container-narrow">
+        <p class="label text-primary mb-4">From the courts</p>
+        <h2 class="mb-8 md:mb-10">The afternoon, in photos.</h2>
+        <ul class="columns-2 lg:columns-3 gap-3 md:gap-4">
+          {photos.map((p, i) => (
+            <li class="mb-3 md:mb-4 break-inside-avoid">
+              <figure>
+                <a
+                  href={p.full.src}
+                  class="block rounded-xl overflow-hidden bg-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  data-photo={i}
+                  aria-label={`Open photo ${i + 1} of ${photos.length}${p.caption ? `: ${p.caption}` : ''}`}
+                >
+                  <img
+                    src={p.thumb.src}
+                    width={p.thumb.attributes.width}
+                    height={p.thumb.attributes.height}
+                    alt={p.alt}
+                    loading={i < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    class="w-full h-auto hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none"
+                  />
+                </a>
+                {p.caption && <figcaption class="text-body/80 text-sm mt-2">{p.caption}</figcaption>}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- Winners -->
+  {winners.length > 0 && (
+    <section class="bg-white section-padding border-t border-primary/10">
+      <div class="container-narrow">
+        <p class="label text-primary mb-4">On the podium</p>
+        <h2 class="mb-8 md:mb-10">Who took home the hardware.</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {winners.map((w: { award: string; team: string; players?: string }) => (
+            <div class="bg-offwhite rounded-2xl p-6 border border-primary/10">
+              <p class="label text-gold-deep mb-2">{w.award}</p>
+              <p class="font-serif font-bold text-dark text-xl leading-snug">{w.team}</p>
+              {w.players && <p class="text-body text-sm mt-1">{w.players}</p>}
+            </div>
+          ))}
+        </div>
+        <p class="mt-8">
+          <a href="/pickleball/bracket" class="text-primary font-bold underline hover:text-medium transition-colors inline-block py-3">See the full bracket →</a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  <!-- Where the money goes -->
+  <section class="bg-white section-padding border-t border-primary/10">
+    <div class="container-narrow">
+      <p class="label text-primary mb-4">Where it goes</p>
+      <h2 class="mb-4 max-w-3xl">Every serve was for a young person right here in Phoenix.</h2>
+      <p class="text-body text-lg max-w-2xl mb-8 md:mb-10 leading-relaxed">
+        The money from the Slam goes to three places in the Phoenix area. Each one gets CalmBoxes: small devices that help a body stuck on high alert settle down and sleep.
+      </p>
+      <div class="grid md:grid-cols-3 gap-5">
+        {funded.map((p) => (
+          <a
+            href={`/projects/${p.slug}`}
+            class="group bg-offwhite rounded-2xl p-6 border border-primary/10 hover:border-primary/30 hover:shadow-md transition-all duration-200 flex flex-col"
+          >
+            <p class="label text-gold-deep mb-2">{p.location}</p>
+            <h3 class="text-xl font-serif font-bold mb-2">{who[p.slug]}</h3>
+            <p class="text-body text-sm leading-relaxed mb-5">{p.title}</p>
+            <span class="mt-auto text-primary font-bold text-sm group-hover:text-medium transition-colors">See the project →</span>
+          </a>
+        ))}
+      </div>
+      <p class="text-body text-sm mt-8 max-w-2xl">
+        We'll post an update here and in Field Notes when the CalmBoxes are in each home.
+      </p>
+    </div>
+  </section>
+
+  <!-- Stay connected -->
+  <section id="stay-connected" class="bg-deep text-white py-12 md:py-16 px-6 scroll-mt-20">
+    <StayConnected
+      formId="pickleball-recap-stay-connected"
+      heading="Want to play next year?"
+      body="Sign up and you'll hear first when the next Slam opens, plus updates on the kids and young adults this one serves."
+    />
+  </section>
+
+  <!-- Photo viewer: the grid works as plain links without it; with it, a photo
+       opens over the page and the arrow keys move between photos. -->
+  {photos.length > 0 && (
+    <dialog id="photo-viewer" class="bg-transparent p-0 max-w-none max-h-none w-screen h-screen backdrop:bg-dark/90" aria-label="Photo viewer">
+      <div class="w-full h-full flex items-center justify-center p-4 md:p-10">
+        <figure class="max-w-full max-h-full flex flex-col items-center">
+          <img id="photo-viewer-img" src="" alt="" class="max-w-full max-h-[82vh] rounded-lg object-contain" />
+          <figcaption id="photo-viewer-caption" class="text-white/90 text-sm mt-3 text-center"></figcaption>
+        </figure>
+      </div>
+      <button type="button" data-viewer="prev" aria-label="Previous photo" class="fixed left-2 md:left-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-white/30 text-white text-2xl transition-colors">‹</button>
+      <button type="button" data-viewer="next" aria-label="Next photo" class="fixed right-2 md:right-5 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-white/30 text-white text-2xl transition-colors">›</button>
+      <button type="button" data-viewer="close" aria-label="Close photo" class="fixed right-2 md:right-5 top-2 md:top-5 w-12 h-12 rounded-full bg-white/15 hover:bg-white/30 text-white text-2xl transition-colors">×</button>
+    </dialog>
+  )}
+
+</BaseLayout>
+
+<script>
+  const viewer = document.getElementById('photo-viewer') as HTMLDialogElement | null;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-photo]')];
+  if (viewer && links.length && typeof viewer.showModal === 'function') {
+    const img = document.getElementById('photo-viewer-img') as HTMLImageElement;
+    const caption = document.getElementById('photo-viewer-caption')!;
+    let current = 0;
+
+    const show = (i: number) => {
+      current = (i + links.length) % links.length;
+      const link = links[current];
+      const thumb = link.querySelector('img')!;
+      img.src = link.href;
+      img.alt = thumb.alt;
+      caption.textContent = link.closest('figure')?.querySelector('figcaption')?.textContent ?? '';
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener('click', (e) => {
+        // Let modified clicks (new tab, download) behave like a normal link.
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        show(i);
+        viewer.showModal();
+      })
+    );
+
+    viewer.addEventListener('click', (e) => {
+      const action = (e.target as HTMLElement).closest<HTMLElement>('[data-viewer]')?.dataset.viewer;
+      if (action === 'prev') show(current - 1);
+      else if (action === 'next') show(current + 1);
+      else if (action === 'close' || !(e.target as HTMLElement).closest('img')) viewer.close();
+    });
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    // Put focus back on the photo that was open, so keyboard users keep their place.
+    viewer.addEventListener('close', () => links[current]?.focus());
+  }
+</script>
