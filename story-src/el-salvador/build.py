@@ -50,9 +50,10 @@ def chart():
     g += "".join(f'<text x="{x}" y="216" text-anchor="middle">S{i + 1}</text>' for i, x in enumerate(X)) + "</g>"
     segs = "".join(f'<line class="seg" data-t="{i + 1}" x1="{X[i - 1]}" y1="{Y[i - 1]}" x2="{X[i]}" y2="{Y[i]}" stroke="var(--vi)" stroke-width="3.5" stroke-linecap="round"{" stroke-dasharray=\"6 7\"" if i == 6 else ""}/>' for i in range(1, 7))
     pts = "".join(f'<circle class="pt" data-t="{i + 1}" cx="{x}" cy="{y}" r="6" fill="{"var(--bg)" if i == 6 else "var(--vi)"}" stroke="var(--vi)" stroke-width="3"/>' for i, (x, y) in enumerate(zip(X, Y)))
-    pts += f'<text class="vl" data-t="7" x="{X[6] - 16}" y="{Y[6] + 26}" text-anchor="end" font-size="18" fill="currentColor" opacity=".75">8 people</text>'
     show = {0: "16.74", 1: "8.53", 3: "4.26", 4: "8.42", 6: "1.75"}
-    vls = "".join(f'<text class="vl" data-t="{i + 1}" x="{X[i] + (14 if i == 0 else 0)}" y="{Y[i] - 12}" text-anchor="{"start" if i == 0 else "middle"}" font-size="26" font-weight="700" fill="currentColor">{t}</text>' for i, t in show.items())
+    # label position per point: (dx, dy, anchor), chosen so no label sits on the line
+    pos = {0: (14, 6, "start"), 1: (12, -10, "start"), 3: (0, 32, "middle"), 4: (0, -14, "middle"), 6: (6, -16, "middle")}
+    vls = "".join(f'<text class="vl" data-t="{i + 1}" x="{X[i] + pos[i][0]}" y="{round(Y[i] + pos[i][1], 1)}" text-anchor="{pos[i][2]}" font-size="26" font-weight="700" fill="currentColor">{t}</text>' for i, t in show.items())
     return (f'<div class="rt-chart" style="color:var(--fg)"><svg viewBox="0 0 640 225" role="img" aria-label="Average symptom score by session">{g}{segs}{pts}{vls}</svg>'
             '<p class="rt-cap" style="max-width:none">Average score, 0 to 50 · the 19 who came every time · dashed: the 8 who reached session 7</p></div>')
 
@@ -68,10 +69,10 @@ SCENES = {
     "home": '<div class="rt-stack">' + card("La Casa de mi Padre", "A children’s home in El Salvador", "vi") + '<div class="rt-row3">' + card("3", "houses") + card("~8", "children each") + card("2–17", "years old") + "</div></div>",
     "need": '<p class="rt-big">57%</p><p class="rt-cap">of Salvadoran youth exposed to at least one traumatic event</p><p class="rt-cap" style="color:var(--fg)"><b>~60,000</b> children recently left without primary caregivers</p>',
     "adults": '<div class="rt-row3">' + card("Children", "placed by the courts") + card("House parents", "living alongside them") + card("Teachers", "at ONUVA School") + "</div>",
-    "nights": '<div><div class="rt-nights" aria-hidden="true">' + "<i></i>" * 14 + '</div><p class="rt-cap">Each dot is one night · grey: a wet bed</p></div>',
-    "dry": '<div><div class="rt-nights dry" aria-hidden="true">' + "<i></i>" * 14 + '</div><p class="rt-cap">Each dot is one night · violet: dry, after one session</p></div>',
+    "nights": '<div><div class="rt-nights" aria-hidden="true">' + "<i></i>" * 14 + '</div><p class="rt-cap">Each dot is one night<br>grey: a wet bed</p></div>',
+    "dry": '<div><div class="rt-nights dry" aria-hidden="true">' + "".join(f'<i style="--i:{i}"></i>' for i in range(14)) + '</div><p class="rt-cap">Each dot is one night<br>violet: dry, after one session</p></div>',
     "tiffany": '<div class="rt-stack">' + card("Tiffany Lewis, LMFT", "Licensed marriage and family therapist", "vi") + card("La Casa de mi Padre", "children and house parents") + card("ONUVA School", "teachers and staff") + "</div>",
-    "cal": '<div><div class="rt-cal" aria-hidden="true">' + CAL + '</div><p class="rt-cap">29 Sept – 21 Oct 2022 · up to 7 sessions each</p></div>',
+    "cal": '<div><div class="rt-cal" aria-hidden="true">' + CAL + '</div><p class="rt-cap">29 Sept – 21 Oct 2022<br>up to 7 sessions each</p></div>',
     # regulate
     "order": '<ol class="rt-seq">' + "".join(f'<li><i>{n}</i><b>{t}</b><span>{x}</span></li>' for n, t, x in [(1, "Talk therapy", "retell what happened"), (2, "Medication", "if talking isn’t enough"), (3, "Technology", "last, if at all")]) + "</ol>",
     "flip": '<ol class="rt-seq">' + '<li class="vi"><i>1</i><b>Regulate</b><span>calm the nervous system first</span></li>' + "".join(f'<li><i>{n}</i><b>{t}</b><span>{x}</span></li>' for n, t, x in [(2, "Talk therapy", "where it fits"), (3, "Medication", "where it fits")]) + '</ol><p class="sqa">“Insight is a product of regulation, not a prerequisite for it.” CalmWaves, <em>Regulate First</em></p>',
@@ -84,10 +85,10 @@ SCENES = {
     "chart": chart(),
     "bars": bars([("Insomnia", 88.5, "−88%"), ("Anger", 79.2, "−79%"), ("Depression", 78.7, "−79%"), ("Migraine", 77.1, "−77%"), ("Anxiety", 72.3, "−72%")], "Drop in average rating, first session to last"),
     "hold": bars([("After S1", 28.6, "2 days"), ("After S2", 57.1, "4 days"), ("After S3", 50, "3.5 days"), ("After S4", 85.7, "6 days"), ("After S5", 100, "7 days")], "Median days the effect held · faded bar: the one dip", dim=("After S3",)),
-    "dots": '<div><div class="rt-dots" aria-hidden="true">' + "<i></i>" * 26 + '<i class="same"></i><i class="worse"></i></div><p class="rt-legend"><span>● improved</span><span>● same</span><span>◌ worse</span></p></div>',
+    "dots": '<div><div class="rt-dots" aria-hidden="true">' + "".join(f'<i style="--i:{i}"></i>' for i in range(26)) + '<i class="same"></i><i class="worse"></i></div><p class="rt-legend"><span>● improved</span><span>● same</span><span>◌ worse</span></p></div>',
     # room
-    "alone": '<div class="rt-room"><div class="rt-class">' + "<i></i>" * 15 + '</div><i class="rt-him"></i></div><p class="rt-cap">A classroom · one boy kept at a distance</p>',
-    "joined": '<div class="rt-room"><div class="rt-class">' + "<i></i>" * 15 + '<i class="rt-him in"></i></div></div><p class="rt-cap">The next day · teased, and he laughed</p>',
+    "alone": '<div class="rt-room"><div class="rt-class">' + "<i></i>" * 15 + '</div><i class="rt-him"></i></div><p class="rt-cap">A classroom<br>one boy kept at a distance</p>',
+    "joined": '<div class="rt-room"><div class="rt-class">' + "<i></i>" * 15 + '<i class="rt-him in"></i></div></div><p class="rt-cap">The next day<br>teased, and he laughed</p>',
     "teacher": '<p class="rt-big">2–3</p><p class="rt-cap">grand mal seizures a week, before her first session</p>',
     "halo": '<div><div class="rt-dots rt-halo" aria-hidden="true">' + "<i></i>" * 26 + '<i class="same"></i><i class="worse"></i></div><p class="rt-cap">The same 28 people · the glow is what may have gone unsaid</p></div>',
     "limits": ul(["No control group", "Symptoms were self-reported", "29 people, 23 days", "Sessions unevenly spaced", "One person finished worse"], "rt-list"),
@@ -118,11 +119,17 @@ def handoff(prev, nxt):
     return f'<nav class="handoff" aria-label="The other pages">{nx}{pv}</nav>'
 
 
+MOTIF = ('<svg class="rt-motif" viewBox="0 0 240 40" aria-hidden="true" focusable="false">'
+         '<path class="m-jag" pathLength="1" d="M4 22 L14 8 L24 34 L34 6 L44 30 L54 14 L64 26 L74 18 L84 23 L94 21"/>'
+         '<path class="m-calm" pathLength="1" d="M94 21 C120 17 140 18 160 22 S 206 26 236 21"/></svg>')
+
+
 def hero(p):
     n = len(p["beats"])
     return f"""<section class="phero" id="top" aria-labelledby="h-top">
   <p class="lbl">{e(p['label'])}</p>
   <h1 id="h-top">{e(p['h1'])}</h1>
+  {MOTIF}
   <a class="cue" href="#story">Scroll down <span aria-hidden="true">↓</span></a>
 </section>"""
 
@@ -154,7 +161,7 @@ def frame(fname, title, desc, main):
   <a class="brand rt-wordmark" href="index.html" aria-label="Restore the Last, home"><span class="rt-full">RESTORE THE <span>LAST</span></span><span class="rt-short">RT<span>L</span></span></a>
   <nav class="chainnav" aria-label="Regulate First in El Salvador">{nav}</nav>
   <button class="theme" type="button" data-theme-toggle aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" class="fill"/></svg></button>
-</div></header>
+</div><i class="rt-prog" aria-hidden="true"></i></header>
 <main id="main" class="wrap">
 {main}
 </main>
@@ -250,7 +257,7 @@ room_after = (folds([
     + '<p class="fsm" style="margin-top:var(--s6)">Want to check every number? <a href="record.html">See the full record →</a></p>')
 
 # ── record page ───────────────────────────────────────────────────────────────
-record = ('<section class="phero" id="top" aria-labelledby="h-top"><p class="lbl">The record</p><h1 id="h-top">Every number, the method, and the limits.</h1>'
+record = ('<section class="phero" id="top" aria-labelledby="h-top"><p class="lbl">The record</p><h1 id="h-top">Every number, the method, and the limits.</h1>' + MOTIF +
           f'<p class="hook">{e(M["frame"])}</p></section>'
           + folds([
               ("m-method", "How it was measured", "Method",

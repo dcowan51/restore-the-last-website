@@ -1251,6 +1251,93 @@ body{font-family:var(--sans)}
   .pg-index main > .fh > .fh-art{grid-column:2;grid-row:1 / span 4;align-self:center;width:100%;max-width:440px}
 }
 @media (max-width:600px){.fh-art{margin-top:var(--s4)}}
+
+/* ── Polish pass: calmer stage, one beat per screen, clearer way forward ── */
+.rb h2,.rt-cap,.phero h1,.fh h1,.ho b,.sq,.fp b{text-wrap:balance}
+.rbt,.fc .ftx{text-wrap:pretty}
+
+/* reading progress: a thin violet line under the header that fills as you scroll */
+.rt-prog{display:none}
+@supports (animation-timeline:scroll()){
+  .rt-prog{display:block;position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--vi);transform-origin:0 50%;transform:scaleX(0);animation:rt-prog linear both;animation-timeline:scroll(root)}
+  .pg-index .rt-prog{display:none}
+  @keyframes rt-prog{to{transform:scaleX(1)}}
+}
+
+/* page openers fill the first screen, so the story starts on a clean one */
+.pg main > .phero:has(.cue){min-height:calc(100svh - var(--hh,60px));padding-top:var(--s6);padding-bottom:var(--s8)}
+.phero h1{max-width:14ch}
+.rt-motif{display:block;width:clamp(150px,18vw,220px);height:auto;overflow:visible}
+.rt-motif path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+.rt-motif .m-jag{stroke:var(--dim);opacity:.6}
+.rt-motif .m-calm{stroke:var(--vi);stroke-width:4}
+.pg .cue{margin-top:0;color:var(--dim)}
+.story{margin-top:0}
+
+/* the pinned picture: a soft panel instead of an outlined box */
+.rv-scene{transform:translateY(12px);transition:opacity .5s ease,transform .6s ease,visibility .5s}
+.rv-scene.on{transform:none}
+@media (min-width:900px){
+  .rv{gap:var(--s8)}
+  .rv-stage{background:var(--sf1);border:0;border-radius:28px;padding:var(--s6)}
+  .rv-num{flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:var(--s5);border-top:1px solid var(--line)}
+  .rv-num .lbl{font:600 17px/1.4 var(--sans)!important}
+  .rv-num .big{font-size:clamp(64px,7vw,96px)}
+  .rv-stage .rt-card,.rv-stage .rt-seq li,.rv-stage .rt-steps li,.rv-stage .rt-list li,.rv-stage .rt-blocks span,.rv-stage .rt-cal i{background:var(--bg)}
+  .rv-stage .rt-card.vi,.rv-stage .rt-seq li.vi{background:var(--viSoft)}
+}
+/* phone: each beat is exactly the space under the picture, words centered in it */
+@media (max-width:899px){
+  .rv-beats .rb,.rv-beats .rb:last-child{min-height:calc(58svh - var(--hh,60px));align-items:center;padding-block:var(--s6)}
+  .rv-beats .rb:first-child{padding-top:var(--s7)}
+  .rv-stage{padding-block:var(--s5) var(--s4)}
+}
+.rb .lbl{opacity:.85}
+
+/* pictures that build: dots fill one by one, bars grow */
+@media (prefers-reduced-motion:no-preference){
+  .rv.js .rv-scene .rt-nights.dry i,.rv.js .rv-scene .rt-dots i[style]{background:var(--line2);transition:background .35s calc(var(--i) * 30ms + .2s)}
+  .rv.js .rv-scene.on .rt-nights.dry i,.rv.js .rv-scene.on .rt-dots i[style]{background:var(--vi)}
+  .rv.js .rv-scene .rt-bars i{transform:scaleX(.02);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1) .2s}
+  .rv.js .rv-scene.on .rt-bars i{transform:none}
+  .rt-motif path{stroke-dasharray:1;stroke-dashoffset:1;animation:a-draw 1s .2s ease-out forwards}
+  .rt-motif .m-calm{animation-delay:1s;animation-duration:.8s}
+  .fp .arr,.ho .hgo{transition:transform .2s ease,background .2s ease}
+  .fp:hover .arr{transform:translateX(4px)}
+}
+
+/* after the story: a narrower reading column and one clear next step */
+.xpl,.after{max-width:52rem}
+.xp > summary{min-height:80px}
+.pg .isbox{background:var(--sf1);border:0;padding:var(--s6)}
+.handoff{max-width:none;gap:var(--s4)}
+.pg .ho.next{background:var(--sfv);border:1px solid transparent;border-radius:28px;padding:var(--s7);padding-right:calc(var(--s7) + 72px);gap:var(--s2)}
+.pg .ho.next:hover{border-color:var(--vi)}
+.ho.next b{font-size:clamp(28px,4vw,44px);line-height:1.1}
+.ho.next .dim{font-size:clamp(17px,1.8vw,20px)}
+.ho.next .hgo{top:50%;right:var(--s7);width:56px;height:56px;margin-top:-28px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:22px}
+.ho.next:hover .hgo{background:var(--vi);transform:translateX(4px)}
+@media (max-width:600px){
+  .pg .ho.next{padding:var(--s6) var(--s5);padding-right:calc(var(--s5) + 60px);border-radius:22px}
+  .ho.next .hgo{right:var(--s5);width:44px;height:44px;margin-top:-22px;font-size:18px}
+  .pg .isbox{padding:var(--s5)}
+}
+
+/* front page: stakes as three plain statements, paths numbered */
+.fg3 .fc{background:none;border:0;border-top:1px solid var(--line2);border-radius:0;padding:var(--s5) 0 0;gap:var(--s3)}
+.fg3 .fc .fcap{color:var(--vi);font-size:15px}
+.fg3 .fc .ftx{font-size:clamp(20px,2.1vw,24px);line-height:1.35;font-weight:500}
+@media (min-width:700px){.fg3{gap:var(--s7)}}
+.fg2{counter-reset:path}
+.fg2 > li{counter-increment:path}
+.fp{padding:var(--s6);padding-right:calc(var(--s6) + 28px);gap:var(--s2)}
+.fp::before{content:counter(path);font:600 15px/1 var(--sans);color:var(--vi);margin-bottom:var(--s2)}
+.fp b{font-size:clamp(21px,2.2vw,25px)}
+.fp .ftx{font-size:17px}
+.fp .arr{right:var(--s6);top:var(--s6)}
+.fsm{margin-top:var(--s5)}
+@media (min-width:960px){.pg-index main > .fh{min-height:calc(100svh - var(--hh,60px))}}
+@media (max-width:600px){.rt-hero{aspect-ratio:3/2}.fp{padding:var(--s5);padding-right:calc(var(--s5) + 28px)}.fp .arr{right:var(--s5);top:var(--s5)}}
 </style>
 </head>
 <body class="pg pg-room">
@@ -1259,13 +1346,14 @@ body{font-family:var(--sans)}
   <a class="brand rt-wordmark" href="index.html" aria-label="Restore the Last, home"><span class="rt-full">RESTORE THE <span>LAST</span></span><span class="rt-short">RT<span>L</span></span></a>
   <nav class="chainnav" aria-label="Regulate First in El Salvador"><a href="story.html"><span class="num">1</span><span class="cl">The story</span></a><a href="regulate.html"><span class="num">2</span><span class="cl">Regulate first</span></a><a href="evidence.html"><span class="num">3</span><span class="cl">The evidence</span></a><a href="room.html" aria-current="page"><span class="num">4</span><span class="cl">In the room</span></a></nav>
   <button class="theme" type="button" data-theme-toggle aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" class="fill"/></svg></button>
-</div></header>
+</div><i class="rt-prog" aria-hidden="true"></i></header>
 <main id="main" class="wrap">
 <section class="phero" id="top" aria-labelledby="h-top">
   <p class="lbl">4 of 4 · In the room</p>
   <h1 id="h-top">What the numbers can’t show.</h1>
+  <svg class="rt-motif" viewBox="0 0 240 40" aria-hidden="true" focusable="false"><path class="m-jag" pathLength="1" d="M4 22 L14 8 L24 34 L34 6 L44 30 L54 14 L64 26 L74 18 L84 23 L94 21"/><path class="m-calm" pathLength="1" d="M94 21 C120 17 140 18 160 22 S 206 26 236 21"/></svg>
   <a class="cue" href="#story">Scroll down <span aria-hidden="true">↓</span></a>
-</section><section class="story" id="story" aria-label="What the numbers can’t show. One step at a time."><div class="rv" data-reveal><div class="rv-stage" aria-hidden="true" data-at="0" data-scene="alone"><div class="rv-vis"><div class="rv-scene sc-alone on" data-scene-id="alone"><div class="rt-room"><div class="rt-class"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="rt-him"></i></div><p class="rt-cap">A classroom · one boy kept at a distance</p></div><div class="rv-scene sc-joined" data-scene-id="joined"><div class="rt-room"><div class="rt-class"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rt-him in"></i></div></div><p class="rt-cap">The next day · teased, and he laughed</p></div><div class="rv-scene sc-teacher" data-scene-id="teacher"><p class="rt-big">2–3</p><p class="rt-cap">grand mal seizures a week, before her first session</p></div><div class="rv-scene sc-limits" data-scene-id="limits"><ul class="rt-list"><li>No control group</li><li>Symptoms were self-reported</li><li>29 people, 23 days</li><li>Sessions unevenly spaced</li><li>One person finished worse</li></ul></div><div class="rv-scene sc-tq" data-scene-id="tq"><blockquote class="sq">“People I used to spend twelve months with, I can help in two months.”</blockquote><p class="sqa">Tiffany Lewis, LMFT, on pairing DNF with therapy</p></div><div class="rv-scene sc-gov" data-scene-id="gov"><div class="rt-stack"><div class="rt-card vi"><b>Foster care</b><span>A system being built from the ground up</span></div><div class="rt-card vi"><b>Prisons</b><span>Where trauma and access to care collide</span></div></div></div><div class="rv-scene sc-close" data-scene-id="close"><p class="rt-close"><span>The need is real.</span><span>The tools exist.</span><span>The gap is resources.</span></p></div></div><p class="rv-num" hidden><span class="big num" data-rnum></span><span class="lbl" data-rlbl></span></p></div><ol class="rv-beats"><li class="rb on" data-scene="alone" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">1 / 7</p><h2>One boy at ONUVA was known for his anger.</h2><p class="rbt">Classmates avoided him. Then he had one session.</p></div></li><li class="rb" data-scene="joined" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">2 / 7</p><h2>The next day, he laughed instead.</h2><p class="rbt">When teased, he said he didn’t feel angry. The room was stunned.</p></div></li><li class="rb" data-scene="teacher" data-n="3 weeks" data-lbl="before she told anyone" data-k=""><div class="rbx"><p class="lbl num">3 / 7</p><h2>A teacher’s seizures stopped. She told no one.</h2><p class="rbt">She mentioned it three weeks later.</p></div></li><li class="rb" data-scene="limits" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">4 / 7</p><h2>What this study can’t tell you.</h2><p class="rbt">No control group. Self-reported. Small and short. A strong signal, not proof.</p></div></li><li class="rb" data-scene="tq" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">5 / 7</p><h2>Tiffany’s shortest summary.</h2><p class="rbt">Paired with therapy, regulation shortens the road.</p></div></li><li class="rb" data-scene="gov" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">6 / 7</p><h2>El Salvador is now looking at this.</h2><p class="rbt">For its foster care and prison systems.</p></div></li><li class="rb" data-scene="close" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">7 / 7</p><h2>The need is real. The gap is resources.</h2><p class="rbt">Restore the Last funds the equipment and training to reach more people.</p></div></li></ol></div></section><section class="xpl" id="explore" aria-labelledby="h-explore"><div class="xh"><p class="lbl">Optional · go deeper</p><h2 id="h-explore">Check it yourself</h2><p class="prose dim">The fair caveats behind each story.</p></div><div class="xps"><details class="xp" id="in-the-room"><summary><span class="xt"><b>Who took part</b><span>Children, house parents and teachers</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Twenty-nine people enrolled: children at La Casa de mi Padre (ages two to seventeen), their house parents, and teachers and staff at ONUVA School. Because direct neurofeedback asks nothing of the person, it reached toddlers and children who don’t speak, as well as adults who had run out of willingness to tell their story again.</p></div></div></details><details class="xp" id="r-teacher"><summary><span class="xt"><b>About the teacher’s story</b><span>Why we include it, and what we don’t claim</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>A single case proves nothing, and we make no claim that direct neurofeedback treats epilepsy. We include it because of what her silence implies: people under-report symptoms that carry stigma, so measured improvement is likely conservative.</p></div></div></details><details class="xp" id="r-p28"><summary><span class="xt"><b>The participant who finished worse</b><span>We kept him on the chart</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Participant 28 went from seventeen to four to zero, then to twenty at session four. We don’t know why. It could be a life event, or the same returning feeling seen in the twelve-year-old. We won’t guess, and we won’t remove him.</p></div></div></details><details class="xp" id="r-gov"><summary><span class="xt"><b>What’s next in El Salvador</b><span>Government interest and the gap</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>The government of El Salvador is examining direct neurofeedback for its developing foster care and prison systems. Staff at ONUVA and La Casa de mi Padre also reported fewer migraines, better sleep and steadier emotions, and teachers saw calmer classrooms.</p></div></div></details></div></section><p class="fsm" style="margin-top:var(--s6)">Want to check every number? <a href="record.html">See the full record →</a></p><nav class="handoff" aria-label="The other pages"><a class="ho next" href="/partners"><span class="lbl">Next</span><b>Partner with us</b><span class="dim">Talk to us about bringing this to the people you serve.</span><span class="hgo" aria-hidden="true">→</span></a><a class="hprev" href="evidence.html"><span aria-hidden="true">←</span> Back: The evidence</a></nav>
+</section><section class="story" id="story" aria-label="What the numbers can’t show. One step at a time."><div class="rv" data-reveal><div class="rv-stage" aria-hidden="true" data-at="0" data-scene="alone"><div class="rv-vis"><div class="rv-scene sc-alone on" data-scene-id="alone"><div class="rt-room"><div class="rt-class"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="rt-him"></i></div><p class="rt-cap">A classroom<br>one boy kept at a distance</p></div><div class="rv-scene sc-joined" data-scene-id="joined"><div class="rt-room"><div class="rt-class"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rt-him in"></i></div></div><p class="rt-cap">The next day<br>teased, and he laughed</p></div><div class="rv-scene sc-teacher" data-scene-id="teacher"><p class="rt-big">2–3</p><p class="rt-cap">grand mal seizures a week, before her first session</p></div><div class="rv-scene sc-limits" data-scene-id="limits"><ul class="rt-list"><li>No control group</li><li>Symptoms were self-reported</li><li>29 people, 23 days</li><li>Sessions unevenly spaced</li><li>One person finished worse</li></ul></div><div class="rv-scene sc-tq" data-scene-id="tq"><blockquote class="sq">“People I used to spend twelve months with, I can help in two months.”</blockquote><p class="sqa">Tiffany Lewis, LMFT, on pairing DNF with therapy</p></div><div class="rv-scene sc-gov" data-scene-id="gov"><div class="rt-stack"><div class="rt-card vi"><b>Foster care</b><span>A system being built from the ground up</span></div><div class="rt-card vi"><b>Prisons</b><span>Where trauma and access to care collide</span></div></div></div><div class="rv-scene sc-close" data-scene-id="close"><p class="rt-close"><span>The need is real.</span><span>The tools exist.</span><span>The gap is resources.</span></p></div></div><p class="rv-num" hidden><span class="big num" data-rnum></span><span class="lbl" data-rlbl></span></p></div><ol class="rv-beats"><li class="rb on" data-scene="alone" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">1 / 7</p><h2>One boy at ONUVA was known for his anger.</h2><p class="rbt">Classmates avoided him. Then he had one session.</p></div></li><li class="rb" data-scene="joined" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">2 / 7</p><h2>The next day, he laughed instead.</h2><p class="rbt">When teased, he said he didn’t feel angry. The room was stunned.</p></div></li><li class="rb" data-scene="teacher" data-n="3 weeks" data-lbl="before she told anyone" data-k=""><div class="rbx"><p class="lbl num">3 / 7</p><h2>A teacher’s seizures stopped. She told no one.</h2><p class="rbt">She mentioned it three weeks later.</p></div></li><li class="rb" data-scene="limits" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">4 / 7</p><h2>What this study can’t tell you.</h2><p class="rbt">No control group. Self-reported. Small and short. A strong signal, not proof.</p></div></li><li class="rb" data-scene="tq" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">5 / 7</p><h2>Tiffany’s shortest summary.</h2><p class="rbt">Paired with therapy, regulation shortens the road.</p></div></li><li class="rb" data-scene="gov" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">6 / 7</p><h2>El Salvador is now looking at this.</h2><p class="rbt">For its foster care and prison systems.</p></div></li><li class="rb" data-scene="close" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">7 / 7</p><h2>The need is real. The gap is resources.</h2><p class="rbt">Restore the Last funds the equipment and training to reach more people.</p></div></li></ol></div></section><section class="xpl" id="explore" aria-labelledby="h-explore"><div class="xh"><p class="lbl">Optional · go deeper</p><h2 id="h-explore">Check it yourself</h2><p class="prose dim">The fair caveats behind each story.</p></div><div class="xps"><details class="xp" id="in-the-room"><summary><span class="xt"><b>Who took part</b><span>Children, house parents and teachers</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Twenty-nine people enrolled: children at La Casa de mi Padre (ages two to seventeen), their house parents, and teachers and staff at ONUVA School. Because direct neurofeedback asks nothing of the person, it reached toddlers and children who don’t speak, as well as adults who had run out of willingness to tell their story again.</p></div></div></details><details class="xp" id="r-teacher"><summary><span class="xt"><b>About the teacher’s story</b><span>Why we include it, and what we don’t claim</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>A single case proves nothing, and we make no claim that direct neurofeedback treats epilepsy. We include it because of what her silence implies: people under-report symptoms that carry stigma, so measured improvement is likely conservative.</p></div></div></details><details class="xp" id="r-p28"><summary><span class="xt"><b>The participant who finished worse</b><span>We kept him on the chart</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Participant 28 went from seventeen to four to zero, then to twenty at session four. We don’t know why. It could be a life event, or the same returning feeling seen in the twelve-year-old. We won’t guess, and we won’t remove him.</p></div></div></details><details class="xp" id="r-gov"><summary><span class="xt"><b>What’s next in El Salvador</b><span>Government interest and the gap</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>The government of El Salvador is examining direct neurofeedback for its developing foster care and prison systems. Staff at ONUVA and La Casa de mi Padre also reported fewer migraines, better sleep and steadier emotions, and teachers saw calmer classrooms.</p></div></div></details></div></section><p class="fsm" style="margin-top:var(--s6)">Want to check every number? <a href="record.html">See the full record →</a></p><nav class="handoff" aria-label="The other pages"><a class="ho next" href="/partners"><span class="lbl">Next</span><b>Partner with us</b><span class="dim">Talk to us about bringing this to the people you serve.</span><span class="hgo" aria-hidden="true">→</span></a><a class="hprev" href="evidence.html"><span aria-hidden="true">←</span> Back: The evidence</a></nav>
 </main>
 <footer class="wrap foot">
   <p class="small dim">Restore the Last · Healing for the forgotten. · Study figures from the practitioner’s session records, 29 Sept–21 Oct 2022 · <a href="/">restorethelast.org</a> · Regulate First is the CalmWaves approach.</p>
@@ -1537,10 +1625,11 @@ body{font-family:var(--sans)}
     let ticking = false;
     const update = () => {
       ticking = false;
-      const wide = innerWidth >= 900;
-      const line = wide ? innerHeight * 0.55 : stage.getBoundingClientRect().bottom + innerHeight * 0.14;
+      // A beat takes over once its words are a fifth of the way up the screen, so the picture
+      // changes as the new words arrive rather than before them.
+      const line = innerHeight * 0.8;
       let n = 0;
-      beats.forEach((b, i) => { if (b.getBoundingClientRect().top <= line) n = i; });
+      beats.forEach((b, i) => { if ((b.firstElementChild || b).getBoundingClientRect().top <= line) n = i; });
       show(n);
     };
     const onScroll = () => { if (!ticking) { ticking = true; setTimeout(update, 30); } };

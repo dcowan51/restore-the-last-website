@@ -1251,6 +1251,93 @@ body{font-family:var(--sans)}
   .pg-index main > .fh > .fh-art{grid-column:2;grid-row:1 / span 4;align-self:center;width:100%;max-width:440px}
 }
 @media (max-width:600px){.fh-art{margin-top:var(--s4)}}
+
+/* ── Polish pass: calmer stage, one beat per screen, clearer way forward ── */
+.rb h2,.rt-cap,.phero h1,.fh h1,.ho b,.sq,.fp b{text-wrap:balance}
+.rbt,.fc .ftx{text-wrap:pretty}
+
+/* reading progress: a thin violet line under the header that fills as you scroll */
+.rt-prog{display:none}
+@supports (animation-timeline:scroll()){
+  .rt-prog{display:block;position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--vi);transform-origin:0 50%;transform:scaleX(0);animation:rt-prog linear both;animation-timeline:scroll(root)}
+  .pg-index .rt-prog{display:none}
+  @keyframes rt-prog{to{transform:scaleX(1)}}
+}
+
+/* page openers fill the first screen, so the story starts on a clean one */
+.pg main > .phero:has(.cue){min-height:calc(100svh - var(--hh,60px));padding-top:var(--s6);padding-bottom:var(--s8)}
+.phero h1{max-width:14ch}
+.rt-motif{display:block;width:clamp(150px,18vw,220px);height:auto;overflow:visible}
+.rt-motif path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+.rt-motif .m-jag{stroke:var(--dim);opacity:.6}
+.rt-motif .m-calm{stroke:var(--vi);stroke-width:4}
+.pg .cue{margin-top:0;color:var(--dim)}
+.story{margin-top:0}
+
+/* the pinned picture: a soft panel instead of an outlined box */
+.rv-scene{transform:translateY(12px);transition:opacity .5s ease,transform .6s ease,visibility .5s}
+.rv-scene.on{transform:none}
+@media (min-width:900px){
+  .rv{gap:var(--s8)}
+  .rv-stage{background:var(--sf1);border:0;border-radius:28px;padding:var(--s6)}
+  .rv-num{flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:var(--s5);border-top:1px solid var(--line)}
+  .rv-num .lbl{font:600 17px/1.4 var(--sans)!important}
+  .rv-num .big{font-size:clamp(64px,7vw,96px)}
+  .rv-stage .rt-card,.rv-stage .rt-seq li,.rv-stage .rt-steps li,.rv-stage .rt-list li,.rv-stage .rt-blocks span,.rv-stage .rt-cal i{background:var(--bg)}
+  .rv-stage .rt-card.vi,.rv-stage .rt-seq li.vi{background:var(--viSoft)}
+}
+/* phone: each beat is exactly the space under the picture, words centered in it */
+@media (max-width:899px){
+  .rv-beats .rb,.rv-beats .rb:last-child{min-height:calc(58svh - var(--hh,60px));align-items:center;padding-block:var(--s6)}
+  .rv-beats .rb:first-child{padding-top:var(--s7)}
+  .rv-stage{padding-block:var(--s5) var(--s4)}
+}
+.rb .lbl{opacity:.85}
+
+/* pictures that build: dots fill one by one, bars grow */
+@media (prefers-reduced-motion:no-preference){
+  .rv.js .rv-scene .rt-nights.dry i,.rv.js .rv-scene .rt-dots i[style]{background:var(--line2);transition:background .35s calc(var(--i) * 30ms + .2s)}
+  .rv.js .rv-scene.on .rt-nights.dry i,.rv.js .rv-scene.on .rt-dots i[style]{background:var(--vi)}
+  .rv.js .rv-scene .rt-bars i{transform:scaleX(.02);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1) .2s}
+  .rv.js .rv-scene.on .rt-bars i{transform:none}
+  .rt-motif path{stroke-dasharray:1;stroke-dashoffset:1;animation:a-draw 1s .2s ease-out forwards}
+  .rt-motif .m-calm{animation-delay:1s;animation-duration:.8s}
+  .fp .arr,.ho .hgo{transition:transform .2s ease,background .2s ease}
+  .fp:hover .arr{transform:translateX(4px)}
+}
+
+/* after the story: a narrower reading column and one clear next step */
+.xpl,.after{max-width:52rem}
+.xp > summary{min-height:80px}
+.pg .isbox{background:var(--sf1);border:0;padding:var(--s6)}
+.handoff{max-width:none;gap:var(--s4)}
+.pg .ho.next{background:var(--sfv);border:1px solid transparent;border-radius:28px;padding:var(--s7);padding-right:calc(var(--s7) + 72px);gap:var(--s2)}
+.pg .ho.next:hover{border-color:var(--vi)}
+.ho.next b{font-size:clamp(28px,4vw,44px);line-height:1.1}
+.ho.next .dim{font-size:clamp(17px,1.8vw,20px)}
+.ho.next .hgo{top:50%;right:var(--s7);width:56px;height:56px;margin-top:-28px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:22px}
+.ho.next:hover .hgo{background:var(--vi);transform:translateX(4px)}
+@media (max-width:600px){
+  .pg .ho.next{padding:var(--s6) var(--s5);padding-right:calc(var(--s5) + 60px);border-radius:22px}
+  .ho.next .hgo{right:var(--s5);width:44px;height:44px;margin-top:-22px;font-size:18px}
+  .pg .isbox{padding:var(--s5)}
+}
+
+/* front page: stakes as three plain statements, paths numbered */
+.fg3 .fc{background:none;border:0;border-top:1px solid var(--line2);border-radius:0;padding:var(--s5) 0 0;gap:var(--s3)}
+.fg3 .fc .fcap{color:var(--vi);font-size:15px}
+.fg3 .fc .ftx{font-size:clamp(20px,2.1vw,24px);line-height:1.35;font-weight:500}
+@media (min-width:700px){.fg3{gap:var(--s7)}}
+.fg2{counter-reset:path}
+.fg2 > li{counter-increment:path}
+.fp{padding:var(--s6);padding-right:calc(var(--s6) + 28px);gap:var(--s2)}
+.fp::before{content:counter(path);font:600 15px/1 var(--sans);color:var(--vi);margin-bottom:var(--s2)}
+.fp b{font-size:clamp(21px,2.2vw,25px)}
+.fp .ftx{font-size:17px}
+.fp .arr{right:var(--s6);top:var(--s6)}
+.fsm{margin-top:var(--s5)}
+@media (min-width:960px){.pg-index main > .fh{min-height:calc(100svh - var(--hh,60px))}}
+@media (max-width:600px){.rt-hero{aspect-ratio:3/2}.fp{padding:var(--s5);padding-right:calc(var(--s5) + 28px)}.fp .arr{right:var(--s5);top:var(--s5)}}
 </style>
 </head>
 <body class="pg pg-record">
@@ -1259,9 +1346,9 @@ body{font-family:var(--sans)}
   <a class="brand rt-wordmark" href="index.html" aria-label="Restore the Last, home"><span class="rt-full">RESTORE THE <span>LAST</span></span><span class="rt-short">RT<span>L</span></span></a>
   <nav class="chainnav" aria-label="Regulate First in El Salvador"><a href="story.html"><span class="num">1</span><span class="cl">The story</span></a><a href="regulate.html"><span class="num">2</span><span class="cl">Regulate first</span></a><a href="evidence.html"><span class="num">3</span><span class="cl">The evidence</span></a><a href="room.html"><span class="num">4</span><span class="cl">In the room</span></a></nav>
   <button class="theme" type="button" data-theme-toggle aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" class="fill"/></svg></button>
-</div></header>
+</div><i class="rt-prog" aria-hidden="true"></i></header>
 <main id="main" class="wrap">
-<section class="phero" id="top" aria-labelledby="h-top"><p class="lbl">The record</p><h1 id="h-top">Every number, the method, and the limits.</h1><p class="hook">In autumn 2022, a children’s home and school in El Salvador tracked 23 days of direct neurofeedback (DNF): a painless, talk-free way to help a nervous system stuck in survival mode settle.</p></section><section class="xpl" id="explore" aria-labelledby="h-explore"><div class="xh"><p class="lbl">Optional · go deeper</p><h2 id="h-explore">Check it yourself</h2><p class="prose dim">The method, the limits, and every figure on this site.</p></div><div class="xps"><details class="xp" id="m-method"><summary><span class="xt"><b>How it was measured</b><span>Method</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Twenty-nine participants (children, house parents and teachers at La Casa de mi Padre and ONUVA) received up to seven sessions of direct neurofeedback between 29 September and 21 October 2022, delivered by Tiffany Lewis, LMFT.</p><p>Before each session they rated anxiety, insomnia, anger, depression and migraine/other from 0 to 10. Absent sessions are excluded rather than scored as zero. Improvement is each person’s final attended session against their first. One participant reported zero symptoms at every session and can’t be expressed as a change, so 26 of 28 is out of 28.</p></div></div></details><details class="xp" id="m-limits"><summary><span class="xt"><b>Limitations</b><span>Read the numbers through these</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>No control group. Self-reported symptoms, some from children, asked by people they live with. A small sample and a short window; only 8 reached a seventh session. Unevenly spaced sessions. And a composite score that under-reads improvement in people whose baseline was suppressed by emotional numbing.</p></div></div></details><details class="xp" id="e-numbers"><summary><span class="xt"><b>The numbers, session by session</b><span>All attendees and the fixed group of 19</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="rt-scroll" tabindex="0" role="region" aria-label="Table"><table class="rt-tbl"><thead><tr><th>Session</th><th>People</th><th>Average, all</th><th>Average, fixed 19</th></tr></thead><tbody><tr><td>1</td><td>29</td><td>14.66</td><td>16.74</td></tr><tr><td>2</td><td>29</td><td>7.66</td><td>8.53</td></tr><tr><td>3</td><td>28</td><td>6.61</td><td>6.58</td></tr><tr><td>4</td><td>26</td><td>5.62</td><td>4.26</td></tr><tr><td>5</td><td>25</td><td>7.2</td><td>8.42</td></tr><tr><td>6</td><td>20</td><td>3.5</td><td>3.68</td></tr><tr><td>7</td><td>8</td><td>1.75</td><td>1.75</td></tr></tbody></table></div><p class="rt-fine">Composite score: five symptoms rated 0–10 and summed (0–50), before each session. Across all 29, the average fell 49% after one session and 74% by each person’s final session; the median drop was 87%.</p></div></details><details class="xp" id="e-sym"><summary><span class="xt"><b>By symptom</b><span>First session to final session</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="rt-scroll" tabindex="0" role="region" aria-label="Table"><table class="rt-tbl"><thead><tr><th>Symptom</th><th>People</th><th>First</th><th>Final</th><th>Change</th></tr></thead><tbody><tr><td>Insomnia</td><td>19</td><td>5.05</td><td>0.58</td><td>−88.5%</td></tr><tr><td>Anger</td><td>11</td><td>4.82</td><td>1.0</td><td>−79.2%</td></tr><tr><td>Depression</td><td>14</td><td>4.36</td><td>0.93</td><td>−78.7%</td></tr><tr><td>Migraine / other</td><td>8</td><td>4.38</td><td>1.0</td><td>−77.1%</td></tr><tr><td>Anxiety</td><td>24</td><td>5.71</td><td>1.58</td><td>−72.3%</td></tr></tbody></table></div><p class="rt-fine">Symptom-level ratings exist for 25 of the 29 participants. Only people who reported a symptom at intake are counted in its row.</p></div></details><details class="xp" id="e-gap"><summary><span class="xt"><b>Why the line rises at session five</b><span>The gap between visits</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Sessions were scheduled around a working school. Sessions two, four and seven were rated the day after the previous session; three, five and six about a week after. Scores rose at 44% of the week-gap measurements and only 14% of the next-day ones.</p><p>One participant wrote at session six: “had increased anxiety at night after NF wore off.” The protocol wasn’t failing. The benefit was wearing off between visits, until later sessions made it last.</p></div></div></details><details class="xp" id="e-lasts"><summary><span class="xt"><b>How long the effect held</b><span>And what that does and doesn’t prove</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Median days the effect held: 2 after session one (7 people), 4 after session two (11), 3.5 after session three (8), 6 after session four (8), 7 after session five (6).</p><p>One caution: you can’t observe an effect lasting longer than the gap before the next rating, and those gaps grew. The direction is real; it isn’t a clean dose-response curve. Proving durability needs a follow-up study with fixed intervals.</p></div></div></details><details class="xp" id="e-side"><summary><span class="xt"><b>Side effects</b><span>About one session in ten</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Roughly fifteen reports across 149 recorded sessions: tingling in the hands, a mild headache of ten to twenty minutes, next-day headache, tiredness, or pressure at the sensor sites. All resolved on their own.</p><p>One was more than mild: a participant had a migraine and vomited after her sixth session. It didn’t recur, and her symptoms fell from 34 to 2 over the protocol.</p></div></div></details></div></section><section class="after"><div class="isbox"><p class="lbl">Sources</p><ul class="rt-list" style="width:100%"><li>Restore the Last, <em>El Salvador case study</em> (practitioner’s session records, autumn 2022)</li><li>CalmWaves, <em>Regulate First</em> white paper and funder brief (April 2026)</li><li><a href="https://researchers.mq.edu.au/en/publications/child-trauma-exposure-and-subsequent-emotional-functioning-in-el-/">Johnco et al. (2020)</a>, child trauma exposure in El Salvador (57% figure)</li><li>Better Care Network, “Violence Against Children in El Salvador” (2019)</li></ul></div></section><nav class="handoff" aria-label="The other pages"><a class="ho next" href="/partners"><span class="lbl">Next</span><b>Talk to us</b><span class="dim">Partner with Restore the Last.</span><span class="hgo" aria-hidden="true">→</span></a><a class="hprev" href="room.html"><span aria-hidden="true">←</span> Back: In the room</a></nav>
+<section class="phero" id="top" aria-labelledby="h-top"><p class="lbl">The record</p><h1 id="h-top">Every number, the method, and the limits.</h1><svg class="rt-motif" viewBox="0 0 240 40" aria-hidden="true" focusable="false"><path class="m-jag" pathLength="1" d="M4 22 L14 8 L24 34 L34 6 L44 30 L54 14 L64 26 L74 18 L84 23 L94 21"/><path class="m-calm" pathLength="1" d="M94 21 C120 17 140 18 160 22 S 206 26 236 21"/></svg><p class="hook">In autumn 2022, a children’s home and school in El Salvador tracked 23 days of direct neurofeedback (DNF): a painless, talk-free way to help a nervous system stuck in survival mode settle.</p></section><section class="xpl" id="explore" aria-labelledby="h-explore"><div class="xh"><p class="lbl">Optional · go deeper</p><h2 id="h-explore">Check it yourself</h2><p class="prose dim">The method, the limits, and every figure on this site.</p></div><div class="xps"><details class="xp" id="m-method"><summary><span class="xt"><b>How it was measured</b><span>Method</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Twenty-nine participants (children, house parents and teachers at La Casa de mi Padre and ONUVA) received up to seven sessions of direct neurofeedback between 29 September and 21 October 2022, delivered by Tiffany Lewis, LMFT.</p><p>Before each session they rated anxiety, insomnia, anger, depression and migraine/other from 0 to 10. Absent sessions are excluded rather than scored as zero. Improvement is each person’s final attended session against their first. One participant reported zero symptoms at every session and can’t be expressed as a change, so 26 of 28 is out of 28.</p></div></div></details><details class="xp" id="m-limits"><summary><span class="xt"><b>Limitations</b><span>Read the numbers through these</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>No control group. Self-reported symptoms, some from children, asked by people they live with. A small sample and a short window; only 8 reached a seventh session. Unevenly spaced sessions. And a composite score that under-reads improvement in people whose baseline was suppressed by emotional numbing.</p></div></div></details><details class="xp" id="e-numbers"><summary><span class="xt"><b>The numbers, session by session</b><span>All attendees and the fixed group of 19</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="rt-scroll" tabindex="0" role="region" aria-label="Table"><table class="rt-tbl"><thead><tr><th>Session</th><th>People</th><th>Average, all</th><th>Average, fixed 19</th></tr></thead><tbody><tr><td>1</td><td>29</td><td>14.66</td><td>16.74</td></tr><tr><td>2</td><td>29</td><td>7.66</td><td>8.53</td></tr><tr><td>3</td><td>28</td><td>6.61</td><td>6.58</td></tr><tr><td>4</td><td>26</td><td>5.62</td><td>4.26</td></tr><tr><td>5</td><td>25</td><td>7.2</td><td>8.42</td></tr><tr><td>6</td><td>20</td><td>3.5</td><td>3.68</td></tr><tr><td>7</td><td>8</td><td>1.75</td><td>1.75</td></tr></tbody></table></div><p class="rt-fine">Composite score: five symptoms rated 0–10 and summed (0–50), before each session. Across all 29, the average fell 49% after one session and 74% by each person’s final session; the median drop was 87%.</p></div></details><details class="xp" id="e-sym"><summary><span class="xt"><b>By symptom</b><span>First session to final session</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="rt-scroll" tabindex="0" role="region" aria-label="Table"><table class="rt-tbl"><thead><tr><th>Symptom</th><th>People</th><th>First</th><th>Final</th><th>Change</th></tr></thead><tbody><tr><td>Insomnia</td><td>19</td><td>5.05</td><td>0.58</td><td>−88.5%</td></tr><tr><td>Anger</td><td>11</td><td>4.82</td><td>1.0</td><td>−79.2%</td></tr><tr><td>Depression</td><td>14</td><td>4.36</td><td>0.93</td><td>−78.7%</td></tr><tr><td>Migraine / other</td><td>8</td><td>4.38</td><td>1.0</td><td>−77.1%</td></tr><tr><td>Anxiety</td><td>24</td><td>5.71</td><td>1.58</td><td>−72.3%</td></tr></tbody></table></div><p class="rt-fine">Symptom-level ratings exist for 25 of the 29 participants. Only people who reported a symptom at intake are counted in its row.</p></div></details><details class="xp" id="e-gap"><summary><span class="xt"><b>Why the line rises at session five</b><span>The gap between visits</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Sessions were scheduled around a working school. Sessions two, four and seven were rated the day after the previous session; three, five and six about a week after. Scores rose at 44% of the week-gap measurements and only 14% of the next-day ones.</p><p>One participant wrote at session six: “had increased anxiety at night after NF wore off.” The protocol wasn’t failing. The benefit was wearing off between visits, until later sessions made it last.</p></div></div></details><details class="xp" id="e-lasts"><summary><span class="xt"><b>How long the effect held</b><span>And what that does and doesn’t prove</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Median days the effect held: 2 after session one (7 people), 4 after session two (11), 3.5 after session three (8), 6 after session four (8), 7 after session five (6).</p><p>One caution: you can’t observe an effect lasting longer than the gap before the next rating, and those gaps grew. The direction is real; it isn’t a clean dose-response curve. Proving durability needs a follow-up study with fixed intervals.</p></div></div></details><details class="xp" id="e-side"><summary><span class="xt"><b>Side effects</b><span>About one session in ten</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>Roughly fifteen reports across 149 recorded sessions: tingling in the hands, a mild headache of ten to twenty minutes, next-day headache, tiredness, or pressure at the sensor sites. All resolved on their own.</p><p>One was more than mild: a participant had a migraine and vomited after her sixth session. It didn’t recur, and her symptoms fell from 34 to 2 over the protocol.</p></div></div></details></div></section><section class="after"><div class="isbox"><p class="lbl">Sources</p><ul class="rt-list" style="width:100%"><li>Restore the Last, <em>El Salvador case study</em> (practitioner’s session records, autumn 2022)</li><li>CalmWaves, <em>Regulate First</em> white paper and funder brief (April 2026)</li><li><a href="https://researchers.mq.edu.au/en/publications/child-trauma-exposure-and-subsequent-emotional-functioning-in-el-/">Johnco et al. (2020)</a>, child trauma exposure in El Salvador (57% figure)</li><li>Better Care Network, “Violence Against Children in El Salvador” (2019)</li></ul></div></section><nav class="handoff" aria-label="The other pages"><a class="ho next" href="/partners"><span class="lbl">Next</span><b>Talk to us</b><span class="dim">Partner with Restore the Last.</span><span class="hgo" aria-hidden="true">→</span></a><a class="hprev" href="room.html"><span aria-hidden="true">←</span> Back: In the room</a></nav>
 </main>
 <footer class="wrap foot">
   <p class="small dim">Restore the Last · Healing for the forgotten. · Study figures from the practitioner’s session records, 29 Sept–21 Oct 2022 · <a href="/">restorethelast.org</a> · Regulate First is the CalmWaves approach.</p>
@@ -1533,10 +1620,11 @@ body{font-family:var(--sans)}
     let ticking = false;
     const update = () => {
       ticking = false;
-      const wide = innerWidth >= 900;
-      const line = wide ? innerHeight * 0.55 : stage.getBoundingClientRect().bottom + innerHeight * 0.14;
+      // A beat takes over once its words are a fifth of the way up the screen, so the picture
+      // changes as the new words arrive rather than before them.
+      const line = innerHeight * 0.8;
       let n = 0;
-      beats.forEach((b, i) => { if (b.getBoundingClientRect().top <= line) n = i; });
+      beats.forEach((b, i) => { if ((b.firstElementChild || b).getBoundingClientRect().top <= line) n = i; });
       show(n);
     };
     const onScroll = () => { if (!ticking) { ticking = true; setTimeout(update, 30); } };

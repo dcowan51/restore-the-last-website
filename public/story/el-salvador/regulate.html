@@ -1251,6 +1251,93 @@ body{font-family:var(--sans)}
   .pg-index main > .fh > .fh-art{grid-column:2;grid-row:1 / span 4;align-self:center;width:100%;max-width:440px}
 }
 @media (max-width:600px){.fh-art{margin-top:var(--s4)}}
+
+/* ── Polish pass: calmer stage, one beat per screen, clearer way forward ── */
+.rb h2,.rt-cap,.phero h1,.fh h1,.ho b,.sq,.fp b{text-wrap:balance}
+.rbt,.fc .ftx{text-wrap:pretty}
+
+/* reading progress: a thin violet line under the header that fills as you scroll */
+.rt-prog{display:none}
+@supports (animation-timeline:scroll()){
+  .rt-prog{display:block;position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--vi);transform-origin:0 50%;transform:scaleX(0);animation:rt-prog linear both;animation-timeline:scroll(root)}
+  .pg-index .rt-prog{display:none}
+  @keyframes rt-prog{to{transform:scaleX(1)}}
+}
+
+/* page openers fill the first screen, so the story starts on a clean one */
+.pg main > .phero:has(.cue){min-height:calc(100svh - var(--hh,60px));padding-top:var(--s6);padding-bottom:var(--s8)}
+.phero h1{max-width:14ch}
+.rt-motif{display:block;width:clamp(150px,18vw,220px);height:auto;overflow:visible}
+.rt-motif path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+.rt-motif .m-jag{stroke:var(--dim);opacity:.6}
+.rt-motif .m-calm{stroke:var(--vi);stroke-width:4}
+.pg .cue{margin-top:0;color:var(--dim)}
+.story{margin-top:0}
+
+/* the pinned picture: a soft panel instead of an outlined box */
+.rv-scene{transform:translateY(12px);transition:opacity .5s ease,transform .6s ease,visibility .5s}
+.rv-scene.on{transform:none}
+@media (min-width:900px){
+  .rv{gap:var(--s8)}
+  .rv-stage{background:var(--sf1);border:0;border-radius:28px;padding:var(--s6)}
+  .rv-num{flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:var(--s5);border-top:1px solid var(--line)}
+  .rv-num .lbl{font:600 17px/1.4 var(--sans)!important}
+  .rv-num .big{font-size:clamp(64px,7vw,96px)}
+  .rv-stage .rt-card,.rv-stage .rt-seq li,.rv-stage .rt-steps li,.rv-stage .rt-list li,.rv-stage .rt-blocks span,.rv-stage .rt-cal i{background:var(--bg)}
+  .rv-stage .rt-card.vi,.rv-stage .rt-seq li.vi{background:var(--viSoft)}
+}
+/* phone: each beat is exactly the space under the picture, words centered in it */
+@media (max-width:899px){
+  .rv-beats .rb,.rv-beats .rb:last-child{min-height:calc(58svh - var(--hh,60px));align-items:center;padding-block:var(--s6)}
+  .rv-beats .rb:first-child{padding-top:var(--s7)}
+  .rv-stage{padding-block:var(--s5) var(--s4)}
+}
+.rb .lbl{opacity:.85}
+
+/* pictures that build: dots fill one by one, bars grow */
+@media (prefers-reduced-motion:no-preference){
+  .rv.js .rv-scene .rt-nights.dry i,.rv.js .rv-scene .rt-dots i[style]{background:var(--line2);transition:background .35s calc(var(--i) * 30ms + .2s)}
+  .rv.js .rv-scene.on .rt-nights.dry i,.rv.js .rv-scene.on .rt-dots i[style]{background:var(--vi)}
+  .rv.js .rv-scene .rt-bars i{transform:scaleX(.02);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1) .2s}
+  .rv.js .rv-scene.on .rt-bars i{transform:none}
+  .rt-motif path{stroke-dasharray:1;stroke-dashoffset:1;animation:a-draw 1s .2s ease-out forwards}
+  .rt-motif .m-calm{animation-delay:1s;animation-duration:.8s}
+  .fp .arr,.ho .hgo{transition:transform .2s ease,background .2s ease}
+  .fp:hover .arr{transform:translateX(4px)}
+}
+
+/* after the story: a narrower reading column and one clear next step */
+.xpl,.after{max-width:52rem}
+.xp > summary{min-height:80px}
+.pg .isbox{background:var(--sf1);border:0;padding:var(--s6)}
+.handoff{max-width:none;gap:var(--s4)}
+.pg .ho.next{background:var(--sfv);border:1px solid transparent;border-radius:28px;padding:var(--s7);padding-right:calc(var(--s7) + 72px);gap:var(--s2)}
+.pg .ho.next:hover{border-color:var(--vi)}
+.ho.next b{font-size:clamp(28px,4vw,44px);line-height:1.1}
+.ho.next .dim{font-size:clamp(17px,1.8vw,20px)}
+.ho.next .hgo{top:50%;right:var(--s7);width:56px;height:56px;margin-top:-28px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:22px}
+.ho.next:hover .hgo{background:var(--vi);transform:translateX(4px)}
+@media (max-width:600px){
+  .pg .ho.next{padding:var(--s6) var(--s5);padding-right:calc(var(--s5) + 60px);border-radius:22px}
+  .ho.next .hgo{right:var(--s5);width:44px;height:44px;margin-top:-22px;font-size:18px}
+  .pg .isbox{padding:var(--s5)}
+}
+
+/* front page: stakes as three plain statements, paths numbered */
+.fg3 .fc{background:none;border:0;border-top:1px solid var(--line2);border-radius:0;padding:var(--s5) 0 0;gap:var(--s3)}
+.fg3 .fc .fcap{color:var(--vi);font-size:15px}
+.fg3 .fc .ftx{font-size:clamp(20px,2.1vw,24px);line-height:1.35;font-weight:500}
+@media (min-width:700px){.fg3{gap:var(--s7)}}
+.fg2{counter-reset:path}
+.fg2 > li{counter-increment:path}
+.fp{padding:var(--s6);padding-right:calc(var(--s6) + 28px);gap:var(--s2)}
+.fp::before{content:counter(path);font:600 15px/1 var(--sans);color:var(--vi);margin-bottom:var(--s2)}
+.fp b{font-size:clamp(21px,2.2vw,25px)}
+.fp .ftx{font-size:17px}
+.fp .arr{right:var(--s6);top:var(--s6)}
+.fsm{margin-top:var(--s5)}
+@media (min-width:960px){.pg-index main > .fh{min-height:calc(100svh - var(--hh,60px))}}
+@media (max-width:600px){.rt-hero{aspect-ratio:3/2}.fp{padding:var(--s5);padding-right:calc(var(--s5) + 28px)}.fp .arr{right:var(--s5);top:var(--s5)}}
 </style>
 </head>
 <body class="pg pg-regulate">
@@ -1259,11 +1346,12 @@ body{font-family:var(--sans)}
   <a class="brand rt-wordmark" href="index.html" aria-label="Restore the Last, home"><span class="rt-full">RESTORE THE <span>LAST</span></span><span class="rt-short">RT<span>L</span></span></a>
   <nav class="chainnav" aria-label="Regulate First in El Salvador"><a href="story.html"><span class="num">1</span><span class="cl">The story</span></a><a href="regulate.html" aria-current="page"><span class="num">2</span><span class="cl">Regulate first</span></a><a href="evidence.html"><span class="num">3</span><span class="cl">The evidence</span></a><a href="room.html"><span class="num">4</span><span class="cl">In the room</span></a></nav>
   <button class="theme" type="button" data-theme-toggle aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" class="fill"/></svg></button>
-</div></header>
+</div><i class="rt-prog" aria-hidden="true"></i></header>
 <main id="main" class="wrap">
 <section class="phero" id="top" aria-labelledby="h-top">
   <p class="lbl">2 of 4 · Regulate first</p>
   <h1 id="h-top">What does “regulate first” mean?</h1>
+  <svg class="rt-motif" viewBox="0 0 240 40" aria-hidden="true" focusable="false"><path class="m-jag" pathLength="1" d="M4 22 L14 8 L24 34 L34 6 L44 30 L54 14 L64 26 L74 18 L84 23 L94 21"/><path class="m-calm" pathLength="1" d="M94 21 C120 17 140 18 160 22 S 206 26 236 21"/></svg>
   <a class="cue" href="#story">Scroll down <span aria-hidden="true">↓</span></a>
 </section><section class="story" id="story" aria-label="What does “regulate first” mean? One step at a time."><div class="rv" data-reveal><div class="rv-stage" aria-hidden="true" data-at="0" data-scene="order"><div class="rv-vis"><div class="rv-scene sc-order on" data-scene-id="order"><ol class="rt-seq"><li><i>1</i><b>Talk therapy</b><span>retell what happened</span></li><li><i>2</i><b>Medication</b><span>if talking isn’t enough</span></li><li><i>3</i><b>Technology</b><span>last, if at all</span></li></ol></div><div class="rv-scene sc-flip" data-scene-id="flip"><ol class="rt-seq"><li class="vi"><i>1</i><b>Regulate</b><span>calm the nervous system first</span></li><li><i>2</i><b>Talk therapy</b><span>where it fits</span></li><li><i>3</i><b>Medication</b><span>where it fits</span></li></ol><p class="sqa">“Insight is a product of regulation, not a prerequisite for it.” CalmWaves, <em>Regulate First</em></p></div><div class="rv-scene sc-steps" data-scene-id="steps"><ol class="rt-steps"><li data-t="1"><b>1 · Regulate</b><span>Direct neurofeedback, nothing to say</span></li><li data-t="2"><b>2 · Add support where it fits</b><span>Counseling, school, relationships</span></li><li data-t="3"><b>3 · The person leads</b><span>Their story, or simply sleep</span></li></ol></div><div class="rv-scene sc-base" data-scene-id="base"><div class="rt-base"><div class="rt-blocks"><span>Counseling</span><span>School</span><span>Relationships</span></div><div class="rt-blocks"><span>Staff</span><span>Trust</span><span>Years of work</span></div><div class="rt-found">A regulated nervous system</div></div></div></div><p class="rv-num" hidden><span class="big num" data-rnum></span><span class="lbl" data-rlbl></span></p></div><ol class="rv-beats"><li class="rb on" data-scene="order" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">1 / 6</p><h2>Care runs in the order tools were invented.</h2><p class="rbt">Talk first, then medicine, then technology. Nobody chose that order.</p></div></li><li class="rb" data-scene="flip" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">2 / 6</p><h2>Regulate First puts the body first.</h2><p class="rbt">The CalmWaves approach: calm the nervous system, then add the rest.</p></div></li><li class="rb" data-scene="steps" data-n="" data-lbl="" data-k="1"><div class="rbx"><p class="lbl num">3 / 6</p><h2>1. Regulate. Nothing to say, nothing to relive.</h2><p class="rbt">Thirty minutes of direct neurofeedback. The brain settles on its own.</p></div></li><li class="rb" data-scene="steps" data-n="" data-lbl="" data-k="2"><div class="rbx"><p class="lbl num">4 / 6</p><h2>2. Add support where it fits.</h2><p class="rbt">Counseling and school get easier out of fight-or-flight.</p></div></li><li class="rb" data-scene="steps" data-n="" data-lbl="" data-k="3"><div class="rbx"><p class="lbl num">5 / 6</p><h2>3. The person chooses what’s next.</h2><p class="rbt">Some want to talk. Some just want to sleep. Both count.</p></div></li><li class="rb" data-scene="base" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">6 / 6</p><h2>Regulation doesn’t replace care. It makes care possible.</h2><p class="rbt">The home had the staff and the trust. Regulation gave that work somewhere to land.</p></div></li></ol></div></section><section class="after"><div class="isbox"><p class="lbl">The short version</p><h2 style="margin:0">Why regulate first?</h2><ol class="rt-list" style="width:100%"><li>1. It asks nothing of the person, so it reaches people talk therapy can’t. <a href="room.html#in-the-room">See who took part →</a></li><li>2. It works fast: average symptoms fell 49% after a single session. <a href="evidence.html#e-numbers">See the numbers →</a></li><li>3. It holds: the effect lasted longer as sessions added up. <a href="evidence.html#e-lasts">See how long it held →</a></li></ol></div></section><section class="xpl" id="explore" aria-labelledby="h-explore"><div class="xh"><p class="lbl">Optional · go deeper</p><h2 id="h-explore">Check it yourself</h2><p class="prose dim">The source of the idea, and what the technology does.</p></div><div class="xps"><details class="xp" id="r-src"><summary><span class="xt"><b>Where the idea comes from</b><span>The CalmWaves white paper, Regulate First (2026)</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p><em>Regulate First</em> is a CalmWaves white paper. It argues that for people whose nervous systems were disrupted by trauma, injury or chronic stress, care should lead with regulation, then add therapy where it fits, and let the person choose what comes next.</p><p>Its three moves: regulate first, add therapy where it fits, let the person choose. The El Salvador deployment is one of its proof points: on the order of 40 sessions a day, with talk therapy available but not required.</p></div></div></details><details class="xp" id="r-what"><summary><span class="xt"><b>What direct neurofeedback is</b><span>In plain words</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>A very small signal is delivered through sensors on the scalp. It’s painless and usually not even noticeable. The brain detects it and self-corrects, releasing patterns it has been stuck in. Sessions run about thirty minutes.</p><p>It has been used in research settings, professional sports and clinics for two decades. It isn’t in most therapists’ offices because it isn’t in the curriculum.</p></div></div></details></div></section><nav class="handoff" aria-label="The other pages"><a class="ho next" href="evidence.html"><span class="lbl">Next · 3 of 4</span><b>The evidence</b><span class="dim">29 people, 23 days, session by session.</span><span class="hgo" aria-hidden="true">→</span></a><a class="hprev" href="story.html"><span aria-hidden="true">←</span> Back: The story</a></nav>
 </main>
@@ -1537,10 +1625,11 @@ body{font-family:var(--sans)}
     let ticking = false;
     const update = () => {
       ticking = false;
-      const wide = innerWidth >= 900;
-      const line = wide ? innerHeight * 0.55 : stage.getBoundingClientRect().bottom + innerHeight * 0.14;
+      // A beat takes over once its words are a fifth of the way up the screen, so the picture
+      // changes as the new words arrive rather than before them.
+      const line = innerHeight * 0.8;
       let n = 0;
-      beats.forEach((b, i) => { if (b.getBoundingClientRect().top <= line) n = i; });
+      beats.forEach((b, i) => { if ((b.firstElementChild || b).getBoundingClientRect().top <= line) n = i; });
       show(n);
     };
     const onScroll = () => { if (!ticking) { ticking = true; setTimeout(update, 30); } };

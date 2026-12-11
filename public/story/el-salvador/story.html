@@ -1251,6 +1251,93 @@ body{font-family:var(--sans)}
   .pg-index main > .fh > .fh-art{grid-column:2;grid-row:1 / span 4;align-self:center;width:100%;max-width:440px}
 }
 @media (max-width:600px){.fh-art{margin-top:var(--s4)}}
+
+/* ── Polish pass: calmer stage, one beat per screen, clearer way forward ── */
+.rb h2,.rt-cap,.phero h1,.fh h1,.ho b,.sq,.fp b{text-wrap:balance}
+.rbt,.fc .ftx{text-wrap:pretty}
+
+/* reading progress: a thin violet line under the header that fills as you scroll */
+.rt-prog{display:none}
+@supports (animation-timeline:scroll()){
+  .rt-prog{display:block;position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--vi);transform-origin:0 50%;transform:scaleX(0);animation:rt-prog linear both;animation-timeline:scroll(root)}
+  .pg-index .rt-prog{display:none}
+  @keyframes rt-prog{to{transform:scaleX(1)}}
+}
+
+/* page openers fill the first screen, so the story starts on a clean one */
+.pg main > .phero:has(.cue){min-height:calc(100svh - var(--hh,60px));padding-top:var(--s6);padding-bottom:var(--s8)}
+.phero h1{max-width:14ch}
+.rt-motif{display:block;width:clamp(150px,18vw,220px);height:auto;overflow:visible}
+.rt-motif path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+.rt-motif .m-jag{stroke:var(--dim);opacity:.6}
+.rt-motif .m-calm{stroke:var(--vi);stroke-width:4}
+.pg .cue{margin-top:0;color:var(--dim)}
+.story{margin-top:0}
+
+/* the pinned picture: a soft panel instead of an outlined box */
+.rv-scene{transform:translateY(12px);transition:opacity .5s ease,transform .6s ease,visibility .5s}
+.rv-scene.on{transform:none}
+@media (min-width:900px){
+  .rv{gap:var(--s8)}
+  .rv-stage{background:var(--sf1);border:0;border-radius:28px;padding:var(--s6)}
+  .rv-num{flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:var(--s5);border-top:1px solid var(--line)}
+  .rv-num .lbl{font:600 17px/1.4 var(--sans)!important}
+  .rv-num .big{font-size:clamp(64px,7vw,96px)}
+  .rv-stage .rt-card,.rv-stage .rt-seq li,.rv-stage .rt-steps li,.rv-stage .rt-list li,.rv-stage .rt-blocks span,.rv-stage .rt-cal i{background:var(--bg)}
+  .rv-stage .rt-card.vi,.rv-stage .rt-seq li.vi{background:var(--viSoft)}
+}
+/* phone: each beat is exactly the space under the picture, words centered in it */
+@media (max-width:899px){
+  .rv-beats .rb,.rv-beats .rb:last-child{min-height:calc(58svh - var(--hh,60px));align-items:center;padding-block:var(--s6)}
+  .rv-beats .rb:first-child{padding-top:var(--s7)}
+  .rv-stage{padding-block:var(--s5) var(--s4)}
+}
+.rb .lbl{opacity:.85}
+
+/* pictures that build: dots fill one by one, bars grow */
+@media (prefers-reduced-motion:no-preference){
+  .rv.js .rv-scene .rt-nights.dry i,.rv.js .rv-scene .rt-dots i[style]{background:var(--line2);transition:background .35s calc(var(--i) * 30ms + .2s)}
+  .rv.js .rv-scene.on .rt-nights.dry i,.rv.js .rv-scene.on .rt-dots i[style]{background:var(--vi)}
+  .rv.js .rv-scene .rt-bars i{transform:scaleX(.02);transform-origin:0 50%;transition:transform .8s cubic-bezier(.2,.7,.2,1) .2s}
+  .rv.js .rv-scene.on .rt-bars i{transform:none}
+  .rt-motif path{stroke-dasharray:1;stroke-dashoffset:1;animation:a-draw 1s .2s ease-out forwards}
+  .rt-motif .m-calm{animation-delay:1s;animation-duration:.8s}
+  .fp .arr,.ho .hgo{transition:transform .2s ease,background .2s ease}
+  .fp:hover .arr{transform:translateX(4px)}
+}
+
+/* after the story: a narrower reading column and one clear next step */
+.xpl,.after{max-width:52rem}
+.xp > summary{min-height:80px}
+.pg .isbox{background:var(--sf1);border:0;padding:var(--s6)}
+.handoff{max-width:none;gap:var(--s4)}
+.pg .ho.next{background:var(--sfv);border:1px solid transparent;border-radius:28px;padding:var(--s7);padding-right:calc(var(--s7) + 72px);gap:var(--s2)}
+.pg .ho.next:hover{border-color:var(--vi)}
+.ho.next b{font-size:clamp(28px,4vw,44px);line-height:1.1}
+.ho.next .dim{font-size:clamp(17px,1.8vw,20px)}
+.ho.next .hgo{top:50%;right:var(--s7);width:56px;height:56px;margin-top:-28px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:22px}
+.ho.next:hover .hgo{background:var(--vi);transform:translateX(4px)}
+@media (max-width:600px){
+  .pg .ho.next{padding:var(--s6) var(--s5);padding-right:calc(var(--s5) + 60px);border-radius:22px}
+  .ho.next .hgo{right:var(--s5);width:44px;height:44px;margin-top:-22px;font-size:18px}
+  .pg .isbox{padding:var(--s5)}
+}
+
+/* front page: stakes as three plain statements, paths numbered */
+.fg3 .fc{background:none;border:0;border-top:1px solid var(--line2);border-radius:0;padding:var(--s5) 0 0;gap:var(--s3)}
+.fg3 .fc .fcap{color:var(--vi);font-size:15px}
+.fg3 .fc .ftx{font-size:clamp(20px,2.1vw,24px);line-height:1.35;font-weight:500}
+@media (min-width:700px){.fg3{gap:var(--s7)}}
+.fg2{counter-reset:path}
+.fg2 > li{counter-increment:path}
+.fp{padding:var(--s6);padding-right:calc(var(--s6) + 28px);gap:var(--s2)}
+.fp::before{content:counter(path);font:600 15px/1 var(--sans);color:var(--vi);margin-bottom:var(--s2)}
+.fp b{font-size:clamp(21px,2.2vw,25px)}
+.fp .ftx{font-size:17px}
+.fp .arr{right:var(--s6);top:var(--s6)}
+.fsm{margin-top:var(--s5)}
+@media (min-width:960px){.pg-index main > .fh{min-height:calc(100svh - var(--hh,60px))}}
+@media (max-width:600px){.rt-hero{aspect-ratio:3/2}.fp{padding:var(--s5);padding-right:calc(var(--s5) + 28px)}.fp .arr{right:var(--s5);top:var(--s5)}}
 </style>
 </head>
 <body class="pg pg-story">
@@ -1259,13 +1346,14 @@ body{font-family:var(--sans)}
   <a class="brand rt-wordmark" href="index.html" aria-label="Restore the Last, home"><span class="rt-full">RESTORE THE <span>LAST</span></span><span class="rt-short">RT<span>L</span></span></a>
   <nav class="chainnav" aria-label="Regulate First in El Salvador"><a href="story.html" aria-current="page"><span class="num">1</span><span class="cl">The story</span></a><a href="regulate.html"><span class="num">2</span><span class="cl">Regulate first</span></a><a href="evidence.html"><span class="num">3</span><span class="cl">The evidence</span></a><a href="room.html"><span class="num">4</span><span class="cl">In the room</span></a></nav>
   <button class="theme" type="button" data-theme-toggle aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" class="fill"/></svg></button>
-</div></header>
+</div><i class="rt-prog" aria-hidden="true"></i></header>
 <main id="main" class="wrap">
 <section class="phero" id="top" aria-labelledby="h-top">
   <p class="lbl">1 of 4 · The story</p>
   <h1 id="h-top">Where this story starts.</h1>
+  <svg class="rt-motif" viewBox="0 0 240 40" aria-hidden="true" focusable="false"><path class="m-jag" pathLength="1" d="M4 22 L14 8 L24 34 L34 6 L44 30 L54 14 L64 26 L74 18 L84 23 L94 21"/><path class="m-calm" pathLength="1" d="M94 21 C120 17 140 18 160 22 S 206 26 236 21"/></svg>
   <a class="cue" href="#story">Scroll down <span aria-hidden="true">↓</span></a>
-</section><section class="story" id="story" aria-label="Where this story starts. One step at a time."><div class="rv" data-reveal><div class="rv-stage" aria-hidden="true" data-at="0" data-scene="home"><div class="rv-vis"><div class="rv-scene sc-home on" data-scene-id="home"><div class="rt-stack"><div class="rt-card vi"><b>La Casa de mi Padre</b><span>A children’s home in El Salvador</span></div><div class="rt-row3"><div class="rt-card "><b>3</b><span>houses</span></div><div class="rt-card "><b>~8</b><span>children each</span></div><div class="rt-card "><b>2–17</b><span>years old</span></div></div></div></div><div class="rv-scene sc-need" data-scene-id="need"><p class="rt-big">57%</p><p class="rt-cap">of Salvadoran youth exposed to at least one traumatic event</p><p class="rt-cap" style="color:var(--fg)"><b>~60,000</b> children recently left without primary caregivers</p></div><div class="rv-scene sc-nights" data-scene-id="nights"><div><div class="rt-nights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="rt-cap">Each dot is one night · grey: a wet bed</p></div></div><div class="rv-scene sc-dry" data-scene-id="dry"><div><div class="rt-nights dry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="rt-cap">Each dot is one night · violet: dry, after one session</p></div></div><div class="rv-scene sc-tiffany" data-scene-id="tiffany"><div class="rt-stack"><div class="rt-card vi"><b>Tiffany Lewis, LMFT</b><span>Licensed marriage and family therapist</span></div><div class="rt-card "><b>La Casa de mi Padre</b><span>children and house parents</span></div><div class="rt-card "><b>ONUVA School</b><span>teachers and staff</span></div></div></div><div class="rv-scene sc-cal" data-scene-id="cal"><div><div class="rt-cal" aria-hidden="true"><i class="s">29</i><i class="">30</i><i class="">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="s">6</i><i class="s">7</i><i class="">8</i><i class="">9</i><i class="">10</i><i class="">11</i><i class="">12</i><i class="s">13</i><i class="s">14</i><i class="">15</i><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="s">20</i><i class="s">21</i></div><p class="rt-cap">29 Sept – 21 Oct 2022 · up to 7 sessions each</p></div></div></div><p class="rv-num" hidden><span class="big num" data-rnum></span><span class="lbl" data-rlbl></span></p></div><ol class="rv-beats"><li class="rb on" data-scene="home" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">1 / 6</p><h2>A children’s home in a country rebuilding.</h2><p class="rbt">Courts place children here after abuse or neglect. They are two to seventeen.</p></div></li><li class="rb" data-scene="need" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">2 / 6</p><h2>Over half of young Salvadorans carry trauma.</h2><p class="rbt">About 60,000 children recently lost the people who raised them.</p></div></li><li class="rb" data-scene="nights" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">3 / 6</p><h2>He was twelve, and still wet the bed.</h2><p class="rbt">The staff had tried everything they knew.</p></div></li><li class="rb" data-scene="dry" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">4 / 6</p><h2>After his first session, it stopped.</h2><p class="rbt">Thirty minutes. Sensors on the scalp. Nothing said.</p></div></li><li class="rb" data-scene="tiffany" data-n="18,000+" data-lbl="sessions delivered" data-k=""><div class="rbx"><p class="lbl num">5 / 6</p><h2>Tiffany Lewis had done this for years.</h2><p class="rbt">A licensed family therapist, leading these sessions long before 2022.</p></div></li><li class="rb" data-scene="cal" data-n="23" data-lbl="days, every session rated" data-k=""><div class="rbx"><p class="lbl num">6 / 6</p><h2>In 2022, every session was written down.</h2><p class="rbt">29 people rated their symptoms before each one.</p></div></li></ol></div></section><section class="after"><div class="isbox"><p class="lbl">What this is, and what it isn’t</p><p>This site covers one tracked stretch: 29 people, 29 September to 21 October 2022. It isn’t a controlled trial, and it doesn’t claim neurofeedback cures anything. It shows what a regulate-first approach looked like, and what was measured.</p></div></section><section class="xpl" id="explore" aria-labelledby="h-explore"><div class="xh"><p class="lbl">Optional · go deeper</p><h2 id="h-explore">Check it yourself</h2><p class="prose dim">The longer version of the story, and who the people are.</p></div><div class="xps"><details class="xp" id="s-full"><summary><span class="xt"><b>The story in full</b><span>The boy whose anger went up, and why that was good news</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>After his first session the bedwetting stopped. Three weeks later, at session four, the same boy rated his anger at eight out of ten, higher than when he started.</p><p>On a spreadsheet that looks like a treatment going backwards. The clinician read it differently. Numbness isn’t calm. It’s what a nervous system does when feeling anything is more than it can survive. His anger score didn’t go up because he got worse. It went up because he came back.</p></div></div></details><details class="xp" id="s-who"><summary><span class="xt"><b>Who’s who</b><span>The places and people in this story</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p><b>La Casa de mi Padre:</b> a children’s home in El Salvador. Courts place children there after abuse, neglect or abandonment. Executive director: Gary Powell.</p><p><b>ONUVA School:</b> the partner school, where teachers and staff also took part.</p><p><b>Tiffany Lewis, LMFT:</b> the licensed marriage and family therapist who delivers direct neurofeedback there.</p><p><b>Restore the Last:</b> the Arizona nonprofit that funds the equipment and training for organizations like these.</p></div></div></details><details class="xp" id="s-quote"><summary><span class="xt"><b>In their words</b><span>From the home’s executive director</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><blockquote class="sq" style="font-size:22px">“By incorporating Direct Neurofeedback into our toolkit, we effectively address the trauma these children carry, helping them heal and build futures free from the burdens of their past experiences.”</blockquote><p class="sqa">Gary Powell, Executive Director, La Casa de mi Padre</p></div></details></div></section><nav class="handoff" aria-label="The other pages"><a class="ho next" href="regulate.html"><span class="lbl">Next · 2 of 4</span><b>Regulate first</b><span class="dim">The idea, in three steps.</span><span class="hgo" aria-hidden="true">→</span></a><a class="hprev" href="index.html"><span aria-hidden="true">←</span> Back: The front page</a></nav>
+</section><section class="story" id="story" aria-label="Where this story starts. One step at a time."><div class="rv" data-reveal><div class="rv-stage" aria-hidden="true" data-at="0" data-scene="home"><div class="rv-vis"><div class="rv-scene sc-home on" data-scene-id="home"><div class="rt-stack"><div class="rt-card vi"><b>La Casa de mi Padre</b><span>A children’s home in El Salvador</span></div><div class="rt-row3"><div class="rt-card "><b>3</b><span>houses</span></div><div class="rt-card "><b>~8</b><span>children each</span></div><div class="rt-card "><b>2–17</b><span>years old</span></div></div></div></div><div class="rv-scene sc-need" data-scene-id="need"><p class="rt-big">57%</p><p class="rt-cap">of Salvadoran youth exposed to at least one traumatic event</p><p class="rt-cap" style="color:var(--fg)"><b>~60,000</b> children recently left without primary caregivers</p></div><div class="rv-scene sc-nights" data-scene-id="nights"><div><div class="rt-nights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="rt-cap">Each dot is one night<br>grey: a wet bed</p></div></div><div class="rv-scene sc-dry" data-scene-id="dry"><div><div class="rt-nights dry" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div><p class="rt-cap">Each dot is one night<br>violet: dry, after one session</p></div></div><div class="rv-scene sc-tiffany" data-scene-id="tiffany"><div class="rt-stack"><div class="rt-card vi"><b>Tiffany Lewis, LMFT</b><span>Licensed marriage and family therapist</span></div><div class="rt-card "><b>La Casa de mi Padre</b><span>children and house parents</span></div><div class="rt-card "><b>ONUVA School</b><span>teachers and staff</span></div></div></div><div class="rv-scene sc-cal" data-scene-id="cal"><div><div class="rt-cal" aria-hidden="true"><i class="s">29</i><i class="">30</i><i class="">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="s">6</i><i class="s">7</i><i class="">8</i><i class="">9</i><i class="">10</i><i class="">11</i><i class="">12</i><i class="s">13</i><i class="s">14</i><i class="">15</i><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="s">20</i><i class="s">21</i></div><p class="rt-cap">29 Sept – 21 Oct 2022<br>up to 7 sessions each</p></div></div></div><p class="rv-num" hidden><span class="big num" data-rnum></span><span class="lbl" data-rlbl></span></p></div><ol class="rv-beats"><li class="rb on" data-scene="home" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">1 / 6</p><h2>A children’s home in a country rebuilding.</h2><p class="rbt">Courts place children here after abuse or neglect. They are two to seventeen.</p></div></li><li class="rb" data-scene="need" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">2 / 6</p><h2>Over half of young Salvadorans carry trauma.</h2><p class="rbt">About 60,000 children recently lost the people who raised them.</p></div></li><li class="rb" data-scene="nights" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">3 / 6</p><h2>He was twelve, and still wet the bed.</h2><p class="rbt">The staff had tried everything they knew.</p></div></li><li class="rb" data-scene="dry" data-n="" data-lbl="" data-k=""><div class="rbx"><p class="lbl num">4 / 6</p><h2>After his first session, it stopped.</h2><p class="rbt">Thirty minutes. Sensors on the scalp. Nothing said.</p></div></li><li class="rb" data-scene="tiffany" data-n="18,000+" data-lbl="sessions delivered" data-k=""><div class="rbx"><p class="lbl num">5 / 6</p><h2>Tiffany Lewis had done this for years.</h2><p class="rbt">A licensed family therapist, leading these sessions long before 2022.</p></div></li><li class="rb" data-scene="cal" data-n="23" data-lbl="days, every session rated" data-k=""><div class="rbx"><p class="lbl num">6 / 6</p><h2>In 2022, every session was written down.</h2><p class="rbt">29 people rated their symptoms before each one.</p></div></li></ol></div></section><section class="after"><div class="isbox"><p class="lbl">What this is, and what it isn’t</p><p>This site covers one tracked stretch: 29 people, 29 September to 21 October 2022. It isn’t a controlled trial, and it doesn’t claim neurofeedback cures anything. It shows what a regulate-first approach looked like, and what was measured.</p></div></section><section class="xpl" id="explore" aria-labelledby="h-explore"><div class="xh"><p class="lbl">Optional · go deeper</p><h2 id="h-explore">Check it yourself</h2><p class="prose dim">The longer version of the story, and who the people are.</p></div><div class="xps"><details class="xp" id="s-full"><summary><span class="xt"><b>The story in full</b><span>The boy whose anger went up, and why that was good news</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p>After his first session the bedwetting stopped. Three weeks later, at session four, the same boy rated his anger at eight out of ten, higher than when he started.</p><p>On a spreadsheet that looks like a treatment going backwards. The clinician read it differently. Numbness isn’t calm. It’s what a nervous system does when feeling anything is more than it can survive. His anger score didn’t go up because he got worse. It went up because he came back.</p></div></div></details><details class="xp" id="s-who"><summary><span class="xt"><b>Who’s who</b><span>The places and people in this story</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><div class="prose flow"><p><b>La Casa de mi Padre:</b> a children’s home in El Salvador. Courts place children there after abuse, neglect or abandonment. Executive director: Gary Powell.</p><p><b>ONUVA School:</b> the partner school, where teachers and staff also took part.</p><p><b>Tiffany Lewis, LMFT:</b> the licensed marriage and family therapist who delivers direct neurofeedback there.</p><p><b>Restore the Last:</b> the Arizona nonprofit that funds the equipment and training for organizations like these.</p></div></div></details><details class="xp" id="s-quote"><summary><span class="xt"><b>In their words</b><span>From the home’s executive director</span></span><span class="sg-x" aria-hidden="true">+</span></summary><div class="xb"><blockquote class="sq" style="font-size:22px">“By incorporating Direct Neurofeedback into our toolkit, we effectively address the trauma these children carry, helping them heal and build futures free from the burdens of their past experiences.”</blockquote><p class="sqa">Gary Powell, Executive Director, La Casa de mi Padre</p></div></details></div></section><nav class="handoff" aria-label="The other pages"><a class="ho next" href="regulate.html"><span class="lbl">Next · 2 of 4</span><b>Regulate first</b><span class="dim">The idea, in three steps.</span><span class="hgo" aria-hidden="true">→</span></a><a class="hprev" href="index.html"><span aria-hidden="true">←</span> Back: The front page</a></nav>
 </main>
 <footer class="wrap foot">
   <p class="small dim">Restore the Last · Healing for the forgotten. · Study figures from the practitioner’s session records, 29 Sept–21 Oct 2022 · <a href="/">restorethelast.org</a> · Regulate First is the CalmWaves approach.</p>
@@ -1537,10 +1625,11 @@ body{font-family:var(--sans)}
     let ticking = false;
     const update = () => {
       ticking = false;
-      const wide = innerWidth >= 900;
-      const line = wide ? innerHeight * 0.55 : stage.getBoundingClientRect().bottom + innerHeight * 0.14;
+      // A beat takes over once its words are a fifth of the way up the screen, so the picture
+      // changes as the new words arrive rather than before them.
+      const line = innerHeight * 0.8;
       let n = 0;
-      beats.forEach((b, i) => { if (b.getBoundingClientRect().top <= line) n = i; });
+      beats.forEach((b, i) => { if ((b.firstElementChild || b).getBoundingClientRect().top <= line) n = i; });
       show(n);
     };
     const onScroll = () => { if (!ticking) { ticking = true; setTimeout(update, 30); } };

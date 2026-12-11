@@ -46,10 +46,11 @@
     let ticking = false;
     const update = () => {
       ticking = false;
-      const wide = innerWidth >= 900;
-      const line = wide ? innerHeight * 0.55 : stage.getBoundingClientRect().bottom + innerHeight * 0.14;
+      // A beat takes over once its words are a fifth of the way up the screen, so the picture
+      // changes as the new words arrive rather than before them.
+      const line = innerHeight * 0.8;
       let n = 0;
-      beats.forEach((b, i) => { if (b.getBoundingClientRect().top <= line) n = i; });
+      beats.forEach((b, i) => { if ((b.firstElementChild || b).getBoundingClientRect().top <= line) n = i; });
       show(n);
     };
     const onScroll = () => { if (!ticking) { ticking = true; setTimeout(update, 30); } };
