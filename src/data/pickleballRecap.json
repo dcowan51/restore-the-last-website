@@ -1,6 +1,6 @@
 {
-  "raised": 1200,
-  "raisedPlus": true,
+  "raised": 1500,
+  "raisedPlus": false,
   "calmBoxes": 5,
   "message": "",
   "video": "/video/slam-welcome.mp4",
