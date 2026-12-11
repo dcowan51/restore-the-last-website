@@ -185,7 +185,18 @@ def frame(fname, title, desc, main):
 # ── front page ────────────────────────────────────────────────────────────────
 moments = "".join(f'<li class="{"now" if x.get("now") else ""}"><span class="mw">{e(x["when"])}</span><span class="mx">{em(x["what"])}</span>' + (f'<span class="mtag">{e(x["tag"])}</span>' if x.get("tag") else "") + "</li>" for x in FR["moments"])
 stakes = "".join(f'<li class="fc"><p class="fcap">{e(x["k"])}</p><p class="ftx">{e(x["t"])}</p></li>' for x in FR["stakes"])
-paths = "".join(f'<li><a class="fc fp{" go" if x.get("go") else ""}" href="{x["href"]}"><b>{e(x["t"])}</b><span class="ftx">{e(x["s"])}</span><span class="arr" aria-hidden="true">→</span></a></li>' for x in FR["paths"] if not x.get("small"))
+# one small line drawing per path, in the hero's style: grey for what was, violet for what changed
+def _ico(inner):
+    return f'<svg class="fp-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false">{inner}</svg>'
+
+
+ICONS = {
+    "story.html": _ico('<path class="g" d="M10 30 L32 12 L54 30"/><path class="g" d="M16 26 V52 H48 V26"/><path class="v" d="M32 46 C24 40 25 33 29 33 C31 33 32 35 32 36 C32 35 33 33 35 33 C39 33 40 40 32 46 Z"/>'),
+    "regulate.html": _ico('<path class="g" d="M6 36 L11 22 L16 48 L21 18 L26 42 L31 28 L35 36"/><path class="v" d="M35 36 C42 32 48 33 52 36 S 57 38 59 36"/>'),
+    "evidence.html": _ico('<path class="g" d="M10 10 V54 H56"/><path class="v" d="M18 18 L28 34 L38 40 L47 36 L55 48"/><circle class="vd" cx="18" cy="18" r="3"/><circle class="vd" cx="55" cy="48" r="3"/>'),
+    "room.html": _ico('<path class="g" d="M10 14 H54 V42 H30 L20 52 V42 H10 Z"/><path class="v" d="M22 28 C26 23 30 33 34 28 S 40 24 44 28"/>'),
+}
+paths = "".join(f'<li><a class="fc fp{" go" if x.get("go") else ""}" href="{x["href"]}">{ICONS.get(x["href"], "")}<b>{e(x["t"])}</b><span class="ftx">{e(x["s"])}</span><span class="arr" aria-hidden="true">→</span></a></li>' for x in FR["paths"] if not x.get("small"))
 small = " · ".join(f'<a href="{x["href"]}">{e(x["t"])}</a>' for x in FR["paths"] if x.get("small"))
 front = f"""<section class="fh" id="top" aria-labelledby="h-top">
   <p class="by">{e(M['brand'])} · Impact story · El Salvador</p>

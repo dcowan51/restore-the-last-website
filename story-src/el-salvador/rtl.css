@@ -256,3 +256,12 @@ body{font-family:var(--sans)}
 .fsm{margin-top:var(--s5)}
 @media (min-width:960px){.pg-index main > .fh{min-height:calc(100svh - var(--hh,60px))}}
 @media (max-width:600px){.rt-hero{aspect-ratio:3/2}.fp{padding:var(--s5);padding-right:calc(var(--s5) + 28px)}.fp .arr{right:var(--s5);top:var(--s5)}}
+
+/* path icons: one small line drawing per card, in place of the number */
+.fp::before{content:none}
+.fp-ico{display:block;width:64px;height:64px;margin-bottom:var(--s3);overflow:visible}
+.fp-ico path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fp-ico .g{stroke:var(--dim);opacity:.75}
+.fp-ico .v{stroke:var(--vi);stroke-width:3.5}
+.fp-ico .vd{fill:var(--vi)}
+@media (max-width:600px){.fp-ico{width:48px;height:48px}}

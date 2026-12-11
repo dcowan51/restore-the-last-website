@@ -1338,6 +1338,15 @@ body{font-family:var(--sans)}
 .fsm{margin-top:var(--s5)}
 @media (min-width:960px){.pg-index main > .fh{min-height:calc(100svh - var(--hh,60px))}}
 @media (max-width:600px){.rt-hero{aspect-ratio:3/2}.fp{padding:var(--s5);padding-right:calc(var(--s5) + 28px)}.fp .arr{right:var(--s5);top:var(--s5)}}
+
+/* path icons: one small line drawing per card, in place of the number */
+.fp::before{content:none}
+.fp-ico{display:block;width:64px;height:64px;margin-bottom:var(--s3);overflow:visible}
+.fp-ico path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fp-ico .g{stroke:var(--dim);opacity:.75}
+.fp-ico .v{stroke:var(--vi);stroke-width:3.5}
+.fp-ico .vd{fill:var(--vi)}
+@media (max-width:600px){.fp-ico{width:48px;height:48px}}
 </style>
 </head>
 <body class="pg pg-index">
@@ -1364,7 +1373,7 @@ body{font-family:var(--sans)}
 </section>
 <img class="rt-hero" src="img/onuva-1.jpg" alt="Tiffany Lewis talks with a young woman during a session at ONUVA">
 <section class="fsec" aria-labelledby="h-stakes"><h2 id="h-stakes">Why it matters</h2><ol class="fg3"><li class="fc"><p class="fcap">The need</p><p class="ftx">Over half of young Salvadorans have lived through trauma.</p></li><li class="fc"><p class="fcap">The approach</p><p class="ftx">Calm the nervous system first. Then the rest can land.</p></li><li class="fc"><p class="fcap">What we saw</p><p class="ftx">74% fewer symptoms in 23 days.</p></li></ol></section>
-<section class="fsec" aria-labelledby="h-paths"><h2 id="h-paths">Pick where to start</h2><ol class="fg2"><li><a class="fc fp go" href="story.html"><b>Start with the story</b><span class="ftx">A boy, a home, and the people who care for him.</span><span class="arr" aria-hidden="true">→</span></a></li><li><a class="fc fp" href="regulate.html"><b>What “regulate first” means</b><span class="ftx">The idea, in three steps.</span><span class="arr" aria-hidden="true">→</span></a></li><li><a class="fc fp" href="evidence.html"><b>See the 23 days</b><span class="ftx">What changed, session by session.</span><span class="arr" aria-hidden="true">→</span></a></li><li><a class="fc fp" href="room.html"><b>What the numbers can’t show</b><span class="ftx">The stories, and the study’s limits.</span><span class="arr" aria-hidden="true">→</span></a></li></ol><p class="fsm">Also: <a href="record.html">See the full record</a> · <a href="/partners">Talk to us</a></p></section>
+<section class="fsec" aria-labelledby="h-paths"><h2 id="h-paths">Pick where to start</h2><ol class="fg2"><li><a class="fc fp go" href="story.html"><svg class="fp-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="g" d="M10 30 L32 12 L54 30"/><path class="g" d="M16 26 V52 H48 V26"/><path class="v" d="M32 46 C24 40 25 33 29 33 C31 33 32 35 32 36 C32 35 33 33 35 33 C39 33 40 40 32 46 Z"/></svg><b>Start with the story</b><span class="ftx">A boy, a home, and the people who care for him.</span><span class="arr" aria-hidden="true">→</span></a></li><li><a class="fc fp" href="regulate.html"><svg class="fp-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="g" d="M6 36 L11 22 L16 48 L21 18 L26 42 L31 28 L35 36"/><path class="v" d="M35 36 C42 32 48 33 52 36 S 57 38 59 36"/></svg><b>What “regulate first” means</b><span class="ftx">The idea, in three steps.</span><span class="arr" aria-hidden="true">→</span></a></li><li><a class="fc fp" href="evidence.html"><svg class="fp-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="g" d="M10 10 V54 H56"/><path class="v" d="M18 18 L28 34 L38 40 L47 36 L55 48"/><circle class="vd" cx="18" cy="18" r="3"/><circle class="vd" cx="55" cy="48" r="3"/></svg><b>See the 23 days</b><span class="ftx">What changed, session by session.</span><span class="arr" aria-hidden="true">→</span></a></li><li><a class="fc fp" href="room.html"><svg class="fp-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="g" d="M10 14 H54 V42 H30 L20 52 V42 H10 Z"/><path class="v" d="M22 28 C26 23 30 33 34 28 S 40 24 44 28"/></svg><b>What the numbers can’t show</b><span class="ftx">The stories, and the study’s limits.</span><span class="arr" aria-hidden="true">→</span></a></li></ol><p class="fsm">Also: <a href="record.html">See the full record</a> · <a href="/partners">Talk to us</a></p></section>
 </main>
 <footer class="wrap foot">
   <p class="small dim">Restore the Last · Healing for the forgotten. · Study figures from the practitioner’s session records, 29 Sept–21 Oct 2022 · <a href="/">restorethelast.org</a> · Regulate First is the CalmWaves approach.</p>
