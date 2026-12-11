@@ -123,8 +123,7 @@ def hero(p):
     return f"""<section class="phero" id="top" aria-labelledby="h-top">
   <p class="lbl">{e(p['label'])}</p>
   <h1 id="h-top">{e(p['h1'])}</h1>
-  <p class="hook">{e(p.get('frame', M['frame']))}</p>
-  <a class="cue" href="#story">Scroll down · {n} steps · 2 min <span aria-hidden="true">↓</span></a>
+  <a class="cue" href="#story">Scroll down <span aria-hidden="true">↓</span></a>
 </section>"""
 
 
@@ -179,16 +178,14 @@ def frame(fname, title, desc, main):
 # ── front page ────────────────────────────────────────────────────────────────
 moments = "".join(f'<li class="{"now" if x.get("now") else ""}"><span class="mw">{e(x["when"])}</span><span class="mx">{em(x["what"])}</span>' + (f'<span class="mtag">{e(x["tag"])}</span>' if x.get("tag") else "") + "</li>" for x in FR["moments"])
 stakes = "".join(f'<li class="fc"><p class="fcap">{e(x["k"])}</p><p class="ftx">{e(x["t"])}</p></li>' for x in FR["stakes"])
-paths = "".join(f'<li><a class="fc fp{" go" if x.get("go") else ""}" href="{x["href"]}"><span class="fcap">{e(x["who"])}</span><b>{e(x["t"])}</b><span class="ftx">{e(x["s"])}{" · " + e(x["time"]) if x.get("time") else ""}</span><span class="arr" aria-hidden="true">→</span></a></li>' for x in FR["paths"] if not x.get("small"))
+paths = "".join(f'<li><a class="fc fp{" go" if x.get("go") else ""}" href="{x["href"]}"><b>{e(x["t"])}</b><span class="ftx">{e(x["s"])}</span><span class="arr" aria-hidden="true">→</span></a></li>' for x in FR["paths"] if not x.get("small"))
 small = " · ".join(f'<a href="{x["href"]}">{e(x["t"])}</a>' for x in FR["paths"] if x.get("small"))
 front = f"""<section class="fh" id="top" aria-labelledby="h-top">
   <p class="by">{e(M['brand'])} · Impact story · El Salvador</p>
-  <h1 id="h-top"><span>{e(FR['h1'])}</span> <span class="h1b">{e(FR['h1b'])}</span></h1>
-  <div class="rt-ans"><p><b>26 of 28</b><span>people improved</span></p><p><b>−74%</b><span>average symptoms, 23 days</span></p></div>
+  <h1 id="h-top">{e(FR['h1'])}</h1>
+  <div class="rt-ans"><p><b>26 of 28</b><span>people improved</span></p><p><b>−74%</b><span>symptoms in 23 days</span></p></div>
   <div class="fcta"><a class="sbtn" href="story.html">{e(FR['cta'])} <span aria-hidden="true">→</span></a></div>
-  <ol class="mtl" aria-label="The moment in time">{moments}</ol>
 </section>
-<section class="fc sa2" aria-labelledby="h-sa"><h2 class="fcap" id="h-sa">Short answer</h2>{''.join(f'<p class="ftx">{e(x)}</p>' for x in FR['short'])}</section>
 <img class="rt-hero" src="img/onuva-1.jpg" alt="Tiffany Lewis talks with a young woman during a session at ONUVA">
 <section class="fsec" aria-labelledby="h-stakes"><h2 id="h-stakes">{e(FR['stakesHead'])}</h2><ol class="fg3">{stakes}</ol></section>
 <section class="fsec" aria-labelledby="h-paths"><h2 id="h-paths">{e(FR['pathsHead'])}</h2><ol class="fg2">{paths}</ol><p class="fsm">Also: {small}</p></section>"""

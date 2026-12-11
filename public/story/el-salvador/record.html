@@ -1199,6 +1199,30 @@ body{font-family:var(--sans)}
 .rt-bars div{grid-template-columns:6.2em minmax(0,1fr) 4.6em}
 .rt-bars em{white-space:nowrap}
 @media (min-width:900px){.rt-seq{width:min(100%,460px)}.rt-seq b{font-size:20px}.rt-seq span{font-size:16px}.rt-class{grid-template-columns:repeat(4,34px)}.rt-class i,.rt-him{width:34px;height:34px}.rt-water svg{max-width:220px}.rt-blocks span{font-size:17px}}
+
+/* ── Simplify pass: fewer things per screen, more air ── */
+.pg main > .fh{padding-top:var(--s8);padding-bottom:var(--s7);min-height:78svh;align-content:center;gap:var(--s6)}
+.fh h1{max-width:12ch}
+.rt-ans{gap:var(--s5) var(--s7);margin:0}
+.rt-ans span{font-size:16px;margin-top:var(--s2)}
+.rt-hero{margin-top:var(--s7)}
+.fsec{margin-top:calc(var(--s8) + var(--s6))}
+.fsec > h2{margin-bottom:var(--s6)}
+.fg3,.fg2{gap:var(--s5)}
+.fc .ftx{font-size:19px;line-height:1.5}
+.pg main > .phero{padding-top:var(--s8);padding-bottom:var(--s7);min-height:60svh;display:grid;align-content:center;gap:var(--s5)}
+.rv-beats .rb{min-height:80svh;padding-block:var(--s8)}
+.rb h2{margin-bottom:var(--s4)}
+.rb .rbt{font-size:clamp(19px,2vw,21px);line-height:1.55;max-width:32ch}
+.xpl,.handoff{margin-top:calc(var(--s8) + var(--s6))}
+@media (min-width:900px){.rv-beats .rb{min-height:100svh}}
+@media (max-width:600px){
+  .pg main > .fh{padding-top:var(--s7);min-height:70svh;gap:var(--s5)}
+  .fsec{margin-top:var(--s8)}
+  .pg main > .phero{padding-top:var(--s7);min-height:50svh}
+  .rv-beats .rb{padding-block:var(--s7)}
+}
+.fh .rt-ans{margin-top:var(--s5)}
 </style>
 </head>
 <body class="pg pg-record">
