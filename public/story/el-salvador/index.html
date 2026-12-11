@@ -1223,6 +1223,34 @@ body{font-family:var(--sans)}
   .rv-beats .rb{padding-block:var(--s7)}
 }
 .fh .rt-ans{margin-top:var(--s5)}
+
+/* ── Hero illustration: a frantic line settles, and something grows from the calm ── */
+.fh-art{margin:0;width:min(280px,72vw);justify-self:center}
+.fh-art svg{display:block;width:100%;height:auto;overflow:visible}
+.fh-art path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fh-art .a-bg{fill:var(--sf2)}
+.fh-art .a-jag{stroke:var(--dim);stroke-width:5;opacity:.7}
+.fh-art .a-calm{stroke:var(--vi);stroke-width:7}
+.fh-art .a-stem{stroke:var(--vi);stroke-width:6}
+.fh-art .a-leaf{fill:var(--vi);stroke:none;opacity:.9}
+.fh-art .a-leaf2{opacity:.65}
+@media (prefers-reduced-motion:no-preference){
+  .fh-art .a-jag,.fh-art .a-calm,.fh-art .a-stem{stroke-dasharray:1;stroke-dashoffset:1;animation:a-draw 1.4s ease-out forwards}
+  .fh-art .a-calm{animation-delay:1.1s;animation-duration:1s}
+  .fh-art .a-stem{animation-delay:1.9s;animation-duration:.8s}
+  .fh-art .a-leaf{opacity:0;transform-box:fill-box;transform-origin:100% 100%;transform:scale(.4);animation:a-grow .7s 2.5s ease-out forwards}
+  .fh-art .a-leaf2{transform-origin:0 100%;animation-delay:2.8s}
+  @keyframes a-draw{to{stroke-dashoffset:0}}
+  @keyframes a-grow{to{opacity:.9;transform:none}}
+}
+@media (min-width:960px){
+  .pg-index main{max-width:1120px}
+  .pg-index main > .fh{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:var(--s7)}
+  .pg-index main > .fh > *{grid-column:1}
+  .pg-index .fh h1{max-width:none;font-size:clamp(56px,5.6vw,76px)}
+  .pg-index main > .fh > .fh-art{grid-column:2;grid-row:1 / span 4;align-self:center;width:100%;max-width:440px}
+}
+@media (max-width:600px){.fh-art{margin-top:var(--s4)}}
 </style>
 </head>
 <body class="pg pg-index">
@@ -1238,6 +1266,14 @@ body{font-family:var(--sans)}
   <h1 id="h-top">What happens when you regulate first?</h1>
   <div class="rt-ans"><p><b>26 of 28</b><span>people improved</span></p><p><b>−74%</b><span>symptoms in 23 days</span></p></div>
   <div class="fcta"><a class="sbtn" href="story.html">Start with the story <span aria-hidden="true">→</span></a></div>
+  <figure class="fh-art" aria-hidden="true"><svg viewBox="0 0 400 400" role="presentation" focusable="false">
+    <circle class="a-bg" cx="200" cy="210" r="172"/>
+    <path class="a-jag" pathLength="1" d="M44 250 L60 196 L76 304 L93 186 L110 292 L127 214 L144 278 L161 232 L178 264 L196 246"/>
+    <path class="a-calm" pathLength="1" d="M196 246 C222 238 244 240 266 250 S 318 262 356 250"/>
+    <path class="a-stem" pathLength="1" d="M300 256 C299 228 301 200 300 168"/>
+    <path class="a-leaf" d="M300 214 C274 210 258 192 260 170 C284 174 298 192 300 214 Z"/>
+    <path class="a-leaf a-leaf2" d="M300 188 C324 180 340 160 338 138 C314 142 300 162 300 188 Z"/>
+  </svg></figure>
 </section>
 <img class="rt-hero" src="img/onuva-1.jpg" alt="Tiffany Lewis talks with a young woman during a session at ONUVA">
 <section class="fsec" aria-labelledby="h-stakes"><h2 id="h-stakes">Why it matters</h2><ol class="fg3"><li class="fc"><p class="fcap">The need</p><p class="ftx">Over half of young Salvadorans have lived through trauma.</p></li><li class="fc"><p class="fcap">The approach</p><p class="ftx">Calm the nervous system first. Then the rest can land.</p></li><li class="fc"><p class="fcap">What we saw</p><p class="ftx">74% fewer symptoms in 23 days.</p></li></ol></section>

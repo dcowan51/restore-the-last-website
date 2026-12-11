@@ -185,6 +185,14 @@ front = f"""<section class="fh" id="top" aria-labelledby="h-top">
   <h1 id="h-top">{e(FR['h1'])}</h1>
   <div class="rt-ans"><p><b>26 of 28</b><span>people improved</span></p><p><b>−74%</b><span>symptoms in 23 days</span></p></div>
   <div class="fcta"><a class="sbtn" href="story.html">{e(FR['cta'])} <span aria-hidden="true">→</span></a></div>
+  <figure class="fh-art" aria-hidden="true"><svg viewBox="0 0 400 400" role="presentation" focusable="false">
+    <circle class="a-bg" cx="200" cy="210" r="172"/>
+    <path class="a-jag" pathLength="1" d="M44 250 L60 196 L76 304 L93 186 L110 292 L127 214 L144 278 L161 232 L178 264 L196 246"/>
+    <path class="a-calm" pathLength="1" d="M196 246 C222 238 244 240 266 250 S 318 262 356 250"/>
+    <path class="a-stem" pathLength="1" d="M300 256 C299 228 301 200 300 168"/>
+    <path class="a-leaf" d="M300 214 C274 210 258 192 260 170 C284 174 298 192 300 214 Z"/>
+    <path class="a-leaf a-leaf2" d="M300 188 C324 180 340 160 338 138 C314 142 300 162 300 188 Z"/>
+  </svg></figure>
 </section>
 <img class="rt-hero" src="img/onuva-1.jpg" alt="Tiffany Lewis talks with a young woman during a session at ONUVA">
 <section class="fsec" aria-labelledby="h-stakes"><h2 id="h-stakes">{e(FR['stakesHead'])}</h2><ol class="fg3">{stakes}</ol></section>
