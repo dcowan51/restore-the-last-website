@@ -46,6 +46,18 @@ const photos = await Promise.all(
   })
 );
 
+const heroPhoto = photos[0]
+  ? {
+      ...photos[0],
+      hero: await getImage({
+        src: byName.get(photos[0].name)!,
+        width: Math.min(900, byName.get(photos[0].name)!.width),
+        format: 'webp',
+        quality: 78,
+      }),
+    }
+  : null;
+
 const teams = bracket.divisions.reduce((n, d) => n + d.teams.length, 0);
 const raised = typeof recap.raised === 'number' && recap.raised > 0 ? recap.raised : null;
 // "$1,200+" when the total is still coming in or was rounded down.
@@ -96,13 +108,13 @@ const description = raised
 <BaseLayout
   title="Ugly Sweater Slam — Recap"
   description={description}
-  image="/og/ugly-sweater-slam.png"
+  image="/og/ugly-sweater-slam-recap.jpg"
   socialTitle="Ugly Sweater Slam recap — Restore the Last"
 >
 
   <!-- Hero -->
   <section class="bg-white pt-10 pb-10 md:pt-16 md:pb-14 border-b border-primary/10">
-    <div class="container-narrow grid xl:grid-cols-[1fr_minmax(0,420px)] gap-10 items-center">
+    <div class="container-narrow grid md:grid-cols-[1fr_minmax(0,340px)] lg:grid-cols-[1fr_minmax(0,420px)] gap-8 md:gap-10 items-center">
       <div>
         <p class="label text-primary mb-4">{event.name} · {event.date}</p>
         <div class="gold-line mb-8"></div>
@@ -119,7 +131,31 @@ const description = raised
           <a href="/give" class="btn-gold text-lg text-center">Keep it going</a>
         </div>
       </div>
-      <PickleballArt name="trophy" class="hidden xl:block text-dark w-full max-w-[260px] mx-auto" />
+      {/* The first photo in the list leads the page, so the hero shows the day
+          itself. With no photos yet, the trophy drawing holds the spot. */}
+      {heroPhoto ? (
+        <figure>
+          <a
+            href={heroPhoto.full.src}
+            data-photo-hero
+            class="block rounded-2xl overflow-hidden shadow-xl bg-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            aria-label={`Open photo: ${heroPhoto.alt}`}
+          >
+            <img
+              src={heroPhoto.hero.src}
+              width={heroPhoto.hero.attributes.width}
+              height={heroPhoto.hero.attributes.height}
+              alt={heroPhoto.alt}
+              fetchpriority="high"
+              decoding="async"
+              class="w-full aspect-[4/3] md:aspect-[4/5] object-cover"
+            />
+          </a>
+          {heroPhoto.caption && <figcaption class="text-body/80 text-sm mt-2">{heroPhoto.caption}</figcaption>}
+        </figure>
+      ) : (
+        <PickleballArt name="trophy" class="hidden xl:block text-dark w-full max-w-[260px] mx-auto" />
+      )}
     </div>
   </section>
 
@@ -238,13 +274,16 @@ const description = raised
           >
             <p class="label text-gold-deep mb-2">{p.location}</p>
             <h3 class="text-xl font-serif font-bold mb-2">{who[p.slug]}</h3>
-            <p class="text-body text-sm leading-relaxed mb-5">{p.title}</p>
-            <span class="mt-auto text-primary font-bold text-sm group-hover:text-medium transition-colors">See the project →</span>
+            <p class="text-body text-sm leading-relaxed mb-2">{p.title}</p>
+            {p.goal && (
+              <p class="text-dark text-sm font-bold mb-5">Project goal: ${p.goal.toLocaleString('en-US')}</p>
+            )}
+            <span class="mt-auto text-primary font-bold text-sm group-hover:text-medium transition-colors">Help finish it →</span>
           </a>
         ))}
       </div>
       <p class="text-body text-sm mt-8 max-w-2xl">
-        We'll post an update here and in Field Notes when the CalmBoxes are in each home.
+        Every project is still open. Missed the Slam? A gift of $300 puts one more CalmBox in a home. We'll post an update here and in Field Notes when the CalmBoxes arrive.
       </p>
     </div>
   </section>
@@ -302,6 +341,14 @@ const description = raised
         viewer.showModal();
       })
     );
+
+    // The hero photo is the first photo in the gallery, so it opens the viewer there.
+    document.querySelector<HTMLAnchorElement>('[data-photo-hero]')?.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      show(0);
+      viewer.showModal();
+    });
 
     viewer.addEventListener('click', (e) => {
       const action = (e.target as HTMLElement).closest<HTMLElement>('[data-viewer]')?.dataset.viewer;

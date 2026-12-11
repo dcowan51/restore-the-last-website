@@ -17,6 +17,11 @@ const featuredProjects = featured.length ? featured : projects;
 // Event banner: dropped from builds after the event ends, and hidden in the browser
 // then too, since the site only rebuilds when something changes.
 const showEventBanner = Date.now() < new Date(event.end).getTime();
+
+// After the event, the same spot points to the recap for a few weeks. Like the
+// event banner, it's also removed in the browser once its end date passes.
+const recapEnds = '2027-01-15T00:00:00-07:00';
+const showRecapBanner = !showEventBanner && Date.now() < new Date(recapEnds).getTime();
 ---
 
 <BaseLayout title="Home" description="Restore the Last funds nervous system regulation technology into facilities serving trafficking survivors, foster youth, and children in post-war nations. 18,000+ sessions. 93% improved.">
@@ -35,9 +40,25 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
       </div>
     </a>
   )}
+  {showRecapBanner && (
+    <a
+      href="/pickleball/recap"
+      id="recap-banner"
+      data-ends={recapEnds}
+      class="block bg-primary text-white hover:bg-medium transition-colors"
+    >
+      <div class="container-narrow py-3 text-sm text-center">
+        <strong>{event.name}</strong>
+        <span class="text-white/80"> · 52 players, 5 CalmBoxes for kids in Phoenix</span>
+        <span class="font-bold whitespace-nowrap"> · See the photos →</span>
+      </div>
+    </a>
+  )}
   <script>
-    const banner = document.getElementById('event-banner');
-    if (banner && Date.now() > new Date(banner.dataset.ends ?? '').getTime()) banner.remove();
+    for (const id of ['event-banner', 'recap-banner']) {
+      const banner = document.getElementById(id);
+      if (banner && Date.now() > new Date(banner.dataset.ends ?? '').getTime()) banner.remove();
+    }
   </script>
 
   <!-- Hero -->
