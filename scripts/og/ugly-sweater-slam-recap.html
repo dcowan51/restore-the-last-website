@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Link-preview card for /pickleball/recap. Rendered to
+     public/og/ugly-sweater-slam-recap.jpg (screenshot with render.cjs, then convert to JPG: a photo card is 5x smaller that way).
+     The photo is adults only (released by Dallas for the site). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body { background: #FFFFFF; font-family: Lato, 'Helvetica Neue', sans-serif; color: #3D3D4F;
+         display: grid; grid-template-columns: 1.3fr 1fr; overflow: hidden; }
+  .left { padding: 60px 40px 54px 72px; display: flex; flex-direction: column; }
+  .brand { font-weight: 900; letter-spacing: 5px; font-size: 18px; color: #712BBE; text-transform: uppercase; }
+  .rule { width: 72px; height: 5px; background: #E07A5F; margin: 18px 0 30px; }
+  h1 { font-family: Lora, Georgia, serif; font-weight: 700; font-size: 64px; line-height: 1.08; color: #1C1C2E; margin: 0; }
+  h1 span { color: #712BBE; }
+  .sub { margin-top: auto; font-size: 26px; line-height: 1.3; }
+  .sub b { color: #1C1C2E; font-weight: 900; }
+  .url { margin-top: 12px; font-weight: 700; font-size: 22px; color: #A84018; }
+  .right { background: url('../../src/assets/pickleball/01-matching-tree-shirts.jpg') center 30% / cover; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand">Ugly Sweater Slam</div>
+    <div class="rule"></div>
+    <h1>52 players.<br><span>$1,500 raised.</span><br>5 CalmBoxes.</h1>
+    <div class="sub">For <b>kids and young adults in Phoenix</b> who've been through foster care.</div>
+    <div class="url">restorethelast.org/pickleball/recap</div>
+  </div>
+  <div class="right"></div>
+</body>
+</html>

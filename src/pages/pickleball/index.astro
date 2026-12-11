@@ -100,6 +100,8 @@ const prizes = [
 // sponsor forms are replaced. Checked at build time (the deadline has passed for any
 // build from Dec 2 on).
 const regClosed = Date.now() > new Date(event.deadlineAt).getTime();
+// After the last game, a band at the top sends visitors to the recap page.
+const eventOver = Date.now() > new Date(event.end).getTime();
 
 // Spots copy. Below a few left it turns urgent; at the cap the form becomes a waiting list.
 const spotsLine = spots.full
@@ -126,6 +128,17 @@ const optionClass =
   image="/og/ugly-sweater-slam.png"
   socialTitle="Ugly Sweater Slam — Christmas pickleball for Restore the Last"
 >
+
+  {eventOver && (
+    <section class="bg-deep text-white" aria-label="Event recap">
+      <a href="/pickleball/recap" class="block hover:bg-primary transition-colors">
+        <span class="container-narrow flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4">
+          <span class="font-serif font-bold text-lg">The Slam is in the books. Thank you for playing.</span>
+          <span class="text-gold font-bold">See the recap and photos →</span>
+        </span>
+      </a>
+    </section>
+  )}
 
   <!-- Hero -->
   <section class="relative overflow-hidden bg-white pt-10 pb-8 md:pt-16 md:pb-10 border-b border-primary/10">

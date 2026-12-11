@@ -42,6 +42,42 @@ collections:
           - { name: teamsRegistered, label: Teams signed up, widget: number, value_type: int, min: 0, hint: 'Count 2 solo players as 1 team, and include sponsored teams (each sponsored team takes a spot).' }
           - { name: forceWaitlist, label: Switch to waiting list now, widget: boolean, default: false, hint: 'Turn on to close registration early, even if the count is under the cap.' }
 
+      - name: pickleballRecap
+        label: Ugly Sweater Slam — Recap
+        file: src/data/pickleballRecap.json
+        description: >-
+          Fills in the recap page at /pickleball/recap: the amount raised, the
+          photos, and the winners. Anything left blank simply doesn't show.
+          Changes appear after the site rebuilds (a couple of minutes).
+        fields:
+          - { name: raised, label: Amount raised ($), widget: number, value_type: int, min: 0, required: false, hint: 'Whole dollars, no $ sign or commas — e.g. 5100. Leave blank to hide the amount.' }
+          - { name: raisedPlus, label: 'Show a "+" after the amount', widget: boolean, default: false, required: false, hint: 'Turn on while money is still coming in. Shows "$1,200+".' }
+          - { name: calmBoxes, label: CalmBoxes funded, widget: number, value_type: int, min: 0, required: false, hint: 'How many CalmBoxes the event paid for. Leave blank to hide.' }
+          - { name: message, label: Thank-you message, widget: text, required: false, hint: 'Optional. Replaces the paragraph under the headline. 2–3 sentences.' }
+          - { name: video, label: Video, widget: file, required: false, hint: 'Optional. An .mp4 under ~10 MB. A vertical phone video works best.' }
+          - { name: videoPoster, label: Video cover image, widget: image, required: false, hint: 'Shown before the video plays.' }
+          - { name: videoCaption, label: Video caption, widget: string, required: false }
+          - name: photos
+            label: Photos
+            label_singular: Photo
+            widget: list
+            required: false
+            summary: '{{fields.caption}}'
+            hint: 'Only people who agreed to be shown. Get a parent''s OK for anyone under 18. Drag to reorder.'
+            fields:
+              - { name: image, label: Photo, widget: image, media_folder: /src/assets/pickleball, public_folder: /src/assets/pickleball, hint: 'Full-size phone photos are fine. The site resizes them.' }
+              - { name: caption, label: Caption, widget: string, required: false, hint: 'Optional. Also read aloud by screen readers, so say what the photo shows.' }
+          - name: winners
+            label: Winners
+            label_singular: Winner
+            widget: list
+            required: false
+            summary: '{{fields.award}} — {{fields.team}}'
+            fields:
+              - { name: award, label: Award, widget: string, hint: 'e.g. "Advanced — Gold" or "Best-dressed team".' }
+              - { name: team, label: Team name, widget: string }
+              - { name: players, label: Players, widget: string, required: false, hint: 'e.g. "Maggie H. & Tamara A."' }
+
       - name: populations
         label: Serving Categories
         file: src/data/populations.json

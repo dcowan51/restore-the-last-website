@@ -25,10 +25,10 @@ const links = [
         <p class="text-white/70 text-sm leading-relaxed mb-4">
           Funding nervous system restoration for survivors of trafficking, foster care, and violence.
         </p>
-        <a href="mailto:dallas@restorethelast.org" class="text-white/70 hover:text-white text-sm underline transition-colors inline-block py-1">
+        <a href="mailto:dallas@restorethelast.org" class="text-white/70 hover:text-white text-sm underline transition-colors inline-block py-3 md:py-1">
           dallas@restorethelast.org
         </a>
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors py-1 mt-1">
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors py-3 md:py-1 md:mt-1">
           <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
           Instagram · @{INSTAGRAM_HANDLE}
         </a>
@@ -39,13 +39,13 @@ const links = [
         <p class="label text-gold mb-3">Navigate</p>
         <div class="grid grid-cols-2 gap-x-6">
           {links.map(link => (
-            <a href={link.href} class="text-white/70 hover:text-white text-sm transition-colors py-1.5">{link.label}</a>
+            <a href={link.href} class="text-white/70 hover:text-white text-sm transition-colors py-3 md:py-1.5">{link.label}</a>
           ))}
           <a
             href={DONATE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-gold hover:brightness-110 text-sm font-bold transition-all py-1.5"
+            class="text-gold hover:brightness-110 text-sm font-bold transition-all py-3 md:py-1.5"
           >
             Donate now →
           </a>
@@ -66,7 +66,7 @@ const links = [
       <p class="text-white/70 text-xs">
         &copy; {year} Restore the Last. All rights reserved.
         <span class="mx-2 text-white/40" aria-hidden="true">·</span>
-        <a href="/privacy" class="hover:text-white transition-colors underline inline-block py-1">Privacy</a>
+        <a href="/privacy" class="hover:text-white transition-colors underline inline-block py-3 md:py-1">Privacy</a>
       </p>
     </div>
   </div>
