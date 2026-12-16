@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjects } from '../../data/projects.js';
 import DonateButton from '../../components/DonateButton.astro';
-import { typeMeta, statusMeta, populationLabel, fundedLine } from '../../data/projectMeta.js';
+import { typeMeta, statusMeta, populationLabel } from '../../data/projectMeta.js';
 import { EIN } from '../../config';
 
 export async function getStaticPaths() {
@@ -19,7 +19,6 @@ const type = typeMeta(project);
 const status = statusMeta(project);
 const isDocumentary = project.type === 'documentary';
 const isClosed = project.status === 'funded';
-const closedLine = isClosed ? fundedLine(project) : null;
 // No dollar goal means there's no finish line to fund toward — the sidebar
 // switches from a cost figure to an ongoing-need framing.
 const isOngoing = !project.goal;
@@ -103,7 +102,7 @@ const fundingHeading = isDocumentary ? 'What Your Funding Covers' : 'What Your F
                 </div>
               )}
               {isClosed && (
-                <p class="text-green-800 text-sm font-bold mb-4">✓ Fully funded — thank you.{closedLine && <span class="block font-semibold text-body/80 text-xs mt-1">{closedLine}</span>}</p>
+                <p class="text-green-800 text-sm font-bold mb-4">✓ Fully funded — thank you.</p>
               )}
             </>
           )}
@@ -202,7 +201,7 @@ const fundingHeading = isDocumentary ? 'What Your Funding Covers' : 'What Your F
                   </div>
                 )}
                 {isClosed && (
-                  <p class="text-green-800 text-sm font-bold mb-4">✓ Fully funded — thank you.{closedLine && <span class="block font-semibold text-body/80 text-xs mt-1">{closedLine}</span>}</p>
+                  <p class="text-green-800 text-sm font-bold mb-4">✓ Fully funded — thank you.</p>
                 )}
               </>
             )}
