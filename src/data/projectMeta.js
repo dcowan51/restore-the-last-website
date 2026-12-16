@@ -101,6 +101,17 @@ export function unitMath(p) {
   return { name: p.unitName, cost: p.unitCost, needed, funded };
 }
 
+// The thank-you line on a closed project names what the giving bought, when
+// the figure is in: "$1,200 raised · 4 CalmBoxes funded". Plain thanks otherwise.
+export function fundedLine(p) {
+  if (p.raised == null) return null;
+  const unit = unitMath(p);
+  const dollars = `$${p.raised.toLocaleString()} raised`;
+  return unit
+    ? `${dollars} · ${unit.funded} ${pluralize(unit.name, unit.funded)} funded`
+    : dollars;
+}
+
 export const typeMeta = (p) =>
   TYPES[p.type] || { label: prettify(p.type), plural: prettify(p.type), badge: NEUTRAL_BADGE };
 export const statusMeta = (p) =>

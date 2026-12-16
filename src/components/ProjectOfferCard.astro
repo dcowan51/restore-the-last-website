@@ -1,6 +1,6 @@
 ---
 import DonateButton from './DonateButton.astro';
-import { typeMeta, statusMeta, unitMath, pluralize } from '../data/projectMeta.js';
+import { typeMeta, statusMeta, unitMath, pluralize, fundedLine } from '../data/projectMeta.js';
 
 // The /projects card. ProjectCard (homepage and Give carousels) is a single
 // link that sends people to the detail page; this one is the ask itself — it
@@ -12,6 +12,7 @@ const type = typeMeta(project);
 const status = statusMeta(project);
 const isDocumentary = project.type === 'documentary';
 const isClosed = project.status === 'funded';
+const closedLine = isClosed ? fundedLine(project) : null;
 const unit = unitMath(project);
 const detailHref = `/projects/${project.slug}`;
 
@@ -74,7 +75,10 @@ const progressLine = unit && unit.funded != null
     <!-- The price, in the donor's units -->
     <div class="mt-auto bg-light rounded-xl p-4 mb-5">
       {isClosed ? (
-        <p class="text-green-800 font-bold text-sm">✓ Fully funded. Thank you.</p>
+        <>
+          <p class="text-green-800 font-bold text-sm">✓ Fully funded. Thank you.</p>
+          {closedLine && <p class="text-body/80 text-xs font-semibold mt-1">{closedLine}</p>}
+        </>
       ) : unit ? (
         <>
           <p class="font-serif text-dark leading-none">
