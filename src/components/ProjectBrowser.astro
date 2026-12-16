@@ -1,5 +1,6 @@
 ---
 import ProjectCard from './ProjectCard.astro';
+import ProjectOfferCard from './ProjectOfferCard.astro';
 import ProjectTeaserCard from './ProjectTeaserCard.astro';
 import { activeFacets } from '../data/projectMeta.js';
 
@@ -11,7 +12,12 @@ const {
   compact = false,
   // Offer the "Next Deployment" recruitment card in the spotlight layout.
   teaser = false,
+  // Render each project as an offer card with its own Give button (the Give
+  // page) instead of a whole-card link to the detail page (the homepage).
+  offer = false,
 } = Astro.props;
+
+const Card = offer ? ProjectOfferCard : ProjectCard;
 
 // A short list gets the spotlight: a static grid sized to exactly fill the
 // row, full-size cards, no carousel chrome. Two launch projects read as two
@@ -92,7 +98,7 @@ const hasFilters = showTypeFilter || showPopulationFilter || showStatusFilter;
   {isSpotlight ? (
     <div data-rail class={`grid gap-5 md:gap-6 items-stretch ${spotlightCols}`}>
       {projects.map(project => (
-        <ProjectCard project={project} compact={false} />
+        <Card project={project} compact={false} />
       ))}
       {teaser && <ProjectTeaserCard />}
     </div>
@@ -107,7 +113,7 @@ const hasFilters = showTypeFilter || showPopulationFilter || showStatusFilter;
       >
         {projects.map(project => (
           <div class="snap-start shrink-0 w-[85%] sm:w-[60%] md:w-[46%] lg:w-[31.5%]">
-            <ProjectCard project={project} compact={compact} />
+            <Card project={project} compact={compact} />
           </div>
         ))}
       </div>
@@ -124,7 +130,7 @@ const hasFilters = showTypeFilter || showPopulationFilter || showStatusFilter;
   ) : (
     <div data-rail class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 items-stretch">
       {projects.map(project => (
-        <ProjectCard project={project} compact={compact} />
+        <Card project={project} compact={compact} />
       ))}
     </div>
   )}

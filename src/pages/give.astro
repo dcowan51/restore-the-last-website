@@ -34,14 +34,19 @@ const projects = await getProjects();
       <p class="label text-primary mb-4 md:mb-6">Projects</p>
       <h2 class="mb-4">Where the fund goes.</h2>
       <p class="text-body text-base md:text-lg max-w-2xl mb-6 md:mb-8 leading-relaxed">
-        This is the work your giving is paying for right now. Open any project to give to it directly — or give to the fund and we'll send your gift wherever it's needed most.
+        This is the work your giving is paying for right now. Give to any project directly, or give to the fund and we'll send your gift wherever it's needed most.
       </p>
+      <div class="mb-6 md:mb-8 inline-flex items-baseline gap-3 bg-white rounded-2xl border border-primary/20 px-5 py-3">
+        <span class="font-serif text-2xl font-bold text-primary leading-none">$300</span>
+        <span class="text-dark font-semibold">funds one CalmBox.</span>
+      </div>
       <ProjectBrowser
         projects={projects}
         layout="carousel"
         filters="type"
         label="Projects the fund pays for"
         teaser={true}
+        offer={true}
       />
 
       {/* The general-fund ask, sitting directly under the projects it pays for.

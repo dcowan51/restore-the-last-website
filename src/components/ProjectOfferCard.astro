@@ -2,7 +2,7 @@
 import DonateButton from './DonateButton.astro';
 import { typeMeta, statusMeta, unitMath, pluralize } from '../data/projectMeta.js';
 
-// The /projects card. ProjectCard (homepage and Give carousels) is a single
+// The /projects and Give page card. ProjectCard (homepage and Give carousels) is a single
 // link that sends people to the detail page; this one is the ask itself — it
 // prices the project in units a donor can picture and carries its own Give
 // button, so someone who arrived from a shared link can act without a detour.
@@ -43,7 +43,13 @@ const progressLine = unit && unit.funded != null
   : pct != null ? `$${project.raised.toLocaleString()} raised · ${pct}%` : null;
 ---
 
-<article class="bg-white rounded-2xl overflow-hidden border border-primary/10 flex flex-col h-full shadow-sm">
+<article
+  data-project
+  data-type={project.type}
+  data-status={project.status}
+  data-populations={(project.populations || []).join(' ')}
+  class="bg-white rounded-2xl overflow-hidden border border-primary/10 flex flex-col h-full shadow-sm"
+>
   <a href={detailHref} class="relative block overflow-hidden group" tabindex="-1" aria-hidden="true">
     <img
       src={project.coverImage}
