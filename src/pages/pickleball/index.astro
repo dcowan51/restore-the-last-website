@@ -101,6 +101,27 @@ const prizes = [
 // build from Dec 2 on).
 const regClosed = Date.now() > new Date(event.deadlineAt).getTime();
 
+// After the last game, the page becomes a thank-you: the hero says what the day raised,
+// a photo gallery follows, and the how-to-play sections drop out.
+const eventOver = Date.now() > new Date(event.end).getTime();
+
+// Photos from the day (Dec 5, 2026). Every player signed the photo release at sign-up.
+// Each has a full-size file and an -800 version for phones.
+const photos = [
+  { src: 'slam-02', alt: 'A player in a Snoopy ugly Christmas sweater and blue sunglasses, paddle in hand' },
+  { src: 'slam-01', alt: 'A player in a green shirt returns a shot at the kitchen line' },
+  { src: 'slam-06', alt: 'Two players in matching purple shirts smile with their paddles' },
+  { src: 'slam-05', alt: 'A player in a Christmas sweater ready at the net as the ball comes over' },
+  { src: 'slam-04', alt: 'A couple in Christmas sweaters pose with their paddles and ornament-topped balls' },
+  { src: 'slam-08', alt: 'Players shake hands across the net after a game' },
+  { src: 'slam-03', alt: 'Four players line up on court, one in an ugly Christmas sweater' },
+  { src: 'slam-12', alt: 'A player swings through a forehand on the blue court' },
+  { src: 'slam-09', alt: 'Two players in red shirts hold Christmas mugs on the courts' },
+  { src: 'slam-07', alt: 'A player in a Christmas sweater swings behind the tinsel-wrapped court fence' },
+  { src: 'slam-10', alt: 'Two players hold up their treats under the shade sails' },
+  { src: 'slam-11', alt: 'Two players pose while a friend photobombs behind them' },
+];
+
 // Spots copy. Below a few left it turns urgent; at the cap the form becomes a waiting list.
 const spotsLine = spots.full
   ? 'Full · join the waiting list'
@@ -122,7 +143,9 @@ const optionClass =
 
 <BaseLayout
   title="Ugly Sweater Slam — Christmas Pickleball"
-  description={`Ugly Sweater Slam: a Restore the Last Christmas pickleball classic — ${event.date}, ${event.time} (warm-up from noon), at the ${event.venue}. $20 a player, $40 a team. Sign up by December 1. Every entry fee goes to the field.`}
+  description={eventOver
+    ? `Ugly Sweater Slam: Christmas pickleball for Restore the Last, ${event.date} in Anthem. Together we raised $1,200, enough for 4 CalmBoxes for kids and young adults in Phoenix. See photos from the courts.`
+    : `Ugly Sweater Slam: a Restore the Last Christmas pickleball classic — ${event.date}, ${event.time} (warm-up from noon), at the ${event.venue}. $20 a player, $40 a team. Sign up by December 1. Every entry fee goes to the field.`}
   image="/og/ugly-sweater-slam.png"
   socialTitle="Ugly Sweater Slam — Christmas pickleball for Restore the Last"
 >
@@ -137,6 +160,23 @@ const optionClass =
       <h1 class="text-dark text-4xl md:text-5xl font-serif font-bold leading-tight max-w-3xl">
         Ugly Sweater Slam.
       </h1>
+      {eventOver ? (
+        <>
+          <p class="text-dark text-2xl font-serif mt-4">Thank you for playing.</p>
+          <p class="text-body text-lg max-w-2xl mt-6 leading-relaxed">
+            On December 5, you showed up in your ugliest sweaters and played for kids and young adults across Phoenix.
+          </p>
+          <div class="bg-light rounded-xl px-5 py-4 mt-8 max-w-2xl">
+            <p class="font-serif font-bold text-dark text-2xl">$1,200 raised · 4 CalmBoxes</p>
+            <p class="text-body text-sm mt-1">For Rite Path, Thrive, and a Phoenix group home.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 mt-8">
+            <a href="#photos" class="btn-gold text-lg text-center">See the photos</a>
+            <a href="#projects" class="btn-primary text-lg text-center">Keep giving to the kids</a>
+          </div>
+        </>
+      ) : (
+      <>
       <p class="text-dark text-2xl font-serif mt-4">Play pickleball. Help Restore the Last.</p>
       <p class="text-body text-lg max-w-2xl mt-6 leading-relaxed">
         A December afternoon on the courts to help people who have never been safe enough to rest. Ugly Christmas sweaters encouraged (or an ugly Christmas tee if it's warm out). Every entry fee goes to kids and young adults across Phoenix who've been through foster care and residential care, so they can finally rest, heal, and start again.
@@ -172,11 +212,42 @@ const optionClass =
       </div>
       </>
       )}
+      </>
+      )}
      </div>
       <PickleballArt name="net" class="text-dark w-full max-w-md mx-auto xl:max-w-none" />
     </div>
   </section>
 
+  <!-- Photos from the day (after the event) -->
+  {eventOver && (
+  <section id="photos" class="bg-white section-padding scroll-mt-20">
+    <div class="container-narrow">
+      <p class="label text-primary mb-6">From the Courts</p>
+      <h2 class="mb-10">What a day.</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {photos.map((photo) => (
+          <a href={`/pickleball/photos/${photo.src}.jpg`} target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl bg-light">
+            <img
+              src={`/pickleball/photos/${photo.src}-800.jpg`}
+              srcset={`/pickleball/photos/${photo.src}-800.jpg 800w, /pickleball/photos/${photo.src}.jpg 1600w`}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              alt={photo.alt}
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-[4/3] object-cover hover:scale-[1.02] transition-transform duration-300"
+            />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  )}
+
+  {!eventOver && (
+  <>
   <!-- The details -->
   <section class="bg-white pt-12 pb-16">
     <div class="container-narrow">
@@ -241,6 +312,9 @@ const optionClass =
     </div>
   </section>
 
+  </>
+  )}
+
   <!-- Who the event serves -->
   <section id="projects" class="bg-deep text-white section-padding scroll-mt-20">
     <div class="container-narrow">
@@ -248,7 +322,9 @@ const optionClass =
         <p class="label text-gold mb-6">Who You're Playing For</p>
         <h2 class="text-white mb-6">Every serve is for a young person right here in Phoenix.</h2>
         <p class="text-white/80 text-lg leading-relaxed">
-          Foster care, group homes, residential care: these are kids and young adults who learned early that the world wasn't safe. This event raises <strong class="text-white">${fundedTotal.toLocaleString('en-US')}</strong> for three places in the Phoenix area that are helping them heal.
+          Foster care, group homes, residential care: these are kids and young adults who learned early that the world wasn't safe. {eventOver
+            ? <>Your <strong class="text-white">$1,200</strong> funded 4 CalmBoxes for three places in the Phoenix area that are helping them heal.</>
+            : <>This event raises <strong class="text-white">${fundedTotal.toLocaleString('en-US')}</strong> for three places in the Phoenix area that are helping them heal.</>}
         </p>
       </div>
       <div class="grid lg:grid-cols-3 gap-6">
@@ -269,7 +345,9 @@ const optionClass =
         ))}
       </div>
       <p class="text-white/80 mt-10">
-        {regClosed
+        {eventOver
+          ? <>Every story above is still open. Give to any of them directly.</>
+          : regClosed
           ? <>Can't make it on December 5? Open any story above to give to it directly.</>
           : <>Can't make it on December 5? <a href="#sponsor" class="text-white font-bold underline hover:text-white/80">Sponsor a team</a>, or open any story above to give to it directly.</>}
       </p>
@@ -345,6 +423,8 @@ const optionClass =
   </section>
   )}
 
+  {!eventOver && (
+  <>
   <!-- The courts -->
   <section class="bg-white section-padding">
     <div class="container-narrow grid md:grid-cols-[1fr_minmax(0,360px)] gap-10 md:gap-16 items-center">
@@ -711,6 +791,8 @@ const optionClass =
       </div>
     </div>
   </section>
+  )}
+  </>
   )}
 
   <!-- Stay connected -->
