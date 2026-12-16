@@ -8,6 +8,7 @@ import StayConnected from '../../components/StayConnected.astro';
 import { CONTACT_EMAIL } from '../../config';
 import { getProjects } from '../../data/projects.js';
 import { event, googleCalendarUrl, spots } from '../../data/pickleballEvent.js';
+import { photos as allPhotos } from '../../data/pickleballPhotos.js';
 
 // The projects this event raises money for: the Phoenix-area ones, since the event is
 // in Anthem. The page leads with the people each one serves, not the equipment, so each
@@ -105,22 +106,15 @@ const regClosed = Date.now() > new Date(event.deadlineAt).getTime();
 // a photo gallery follows, and the how-to-play sections drop out.
 const eventOver = Date.now() > new Date(event.end).getTime();
 
-// Photos from the day (Dec 5, 2026). Every player signed the photo release at sign-up.
-// Each has a full-size file and an -800 version for phones.
-const photos = [
-  { src: 'slam-02', alt: 'A player in a Snoopy ugly Christmas sweater and blue sunglasses, paddle in hand' },
-  { src: 'slam-01', alt: 'A player in a green shirt returns a shot at the kitchen line' },
-  { src: 'slam-06', alt: 'Two players in matching purple shirts smile with their paddles' },
-  { src: 'slam-05', alt: 'A player in a Christmas sweater ready at the net as the ball comes over' },
-  { src: 'slam-04', alt: 'A couple in Christmas sweaters pose with their paddles and ornament-topped balls' },
-  { src: 'slam-08', alt: 'Players shake hands across the net after a game' },
-  { src: 'slam-03', alt: 'Four players line up on court, one in an ugly Christmas sweater' },
-  { src: 'slam-12', alt: 'A player swings through a forehand on the blue court' },
-  { src: 'slam-09', alt: 'Two players in red shirts hold Christmas mugs on the courts' },
-  { src: 'slam-07', alt: 'A player in a Christmas sweater swings behind the tinsel-wrapped court fence' },
-  { src: 'slam-10', alt: 'Two players hold up their treats under the shade sails' },
-  { src: 'slam-11', alt: 'Two players pose while a friend photobombs behind them' },
+// Where the $1,200 went: 4 CalmBoxes at $300 each (matches each project's `raised`).
+const calmBoxSplit = [
+  { boxes: 2, to: 'Rite Path', slug: 'rite-path-calm-boxes' },
+  { boxes: 1, to: 'Thrive', slug: 'aged-out-foster-care-facility-thrive' },
+  { boxes: 1, to: 'A Phoenix group home', slug: 'phoenix-group-home-calm-boxes' },
 ];
+
+// The first 12 photos from the day; the rest are on /pickleball/photos.
+const photos = allPhotos.slice(0, 12);
 
 // Spots copy. Below a few left it turns urgent; at the cap the form becomes a waiting list.
 const spotsLine = spots.full
@@ -155,20 +149,26 @@ const optionClass =
     <Snowfall />
     <div class="relative container-narrow grid xl:grid-cols-[1fr_minmax(0,480px)] gap-10 items-center">
      <div>
-      <p class="label text-primary mb-4">A Restore the Last Christmas Pickleball Classic</p>
+      <p class="label text-primary mb-4">{eventOver ? `${event.name} · December 5, 2026` : 'A Restore the Last Christmas Pickleball Classic'}</p>
       <div class="gold-line mb-8"></div>
       <h1 class="text-dark text-4xl md:text-5xl font-serif font-bold leading-tight max-w-3xl">
-        Ugly Sweater Slam.
+        {eventOver ? 'Thank you so much.' : 'Ugly Sweater Slam.'}
       </h1>
       {eventOver ? (
         <>
-          <p class="text-dark text-2xl font-serif mt-4">Thank you for playing.</p>
-          <p class="text-body text-lg max-w-2xl mt-6 leading-relaxed">
-            On December 5, you showed up in your ugliest sweaters and played for kids and young adults across Phoenix.
+          <p class="text-body text-lg max-w-2xl mt-4 leading-relaxed">
+            You showed up in your ugliest sweaters and played for kids and young adults across Phoenix. Together, you raised:
           </p>
-          <div class="bg-light rounded-xl px-5 py-4 mt-8 max-w-2xl">
-            <p class="font-serif font-bold text-dark text-2xl">$1,200 raised · 4 CalmBoxes</p>
-            <p class="text-body text-sm mt-1">For Rite Path, Thrive, and a Phoenix group home.</p>
+          <p class="font-serif font-bold text-primary text-6xl md:text-8xl leading-none mt-8">$1,200</p>
+          <p class="font-serif font-bold text-dark text-2xl md:text-3xl mt-3">4 CalmBoxes for kids who need calm.</p>
+          <div class="grid sm:grid-cols-3 gap-3 mt-8 max-w-2xl">
+            {calmBoxSplit.map((item) => (
+              <a href={`/projects/${item.slug}`} class="bg-light rounded-xl px-5 py-4 hover:bg-primary/10 transition-colors">
+                <span class="block font-serif font-bold text-primary text-3xl leading-none">{item.boxes}</span>
+                <span class="block label text-dark mt-2">{item.boxes === 1 ? 'CalmBox' : 'CalmBoxes'}</span>
+                <span class="block text-body text-sm mt-1">{item.to}</span>
+              </a>
+            ))}
           </div>
           <div class="flex flex-col sm:flex-row gap-3 mt-8">
             <a href="#photos" class="btn-gold text-lg text-center">See the photos</a>
@@ -227,10 +227,10 @@ const optionClass =
       <h2 class="mb-10">What a day.</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {photos.map((photo) => (
-          <a href={`/pickleball/photos/${photo.src}.jpg`} target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl bg-light">
+          <a href={`/pickleball/slam/${photo.src}.jpg`} target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl bg-light">
             <img
-              src={`/pickleball/photos/${photo.src}-800.jpg`}
-              srcset={`/pickleball/photos/${photo.src}-800.jpg 800w, /pickleball/photos/${photo.src}.jpg 1600w`}
+              src={`/pickleball/slam/${photo.src}-800.jpg`}
+              srcset={`/pickleball/slam/${photo.src}-800.jpg 800w, /pickleball/slam/${photo.src}.jpg 1600w`}
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               alt={photo.alt}
               width="800"
@@ -242,6 +242,9 @@ const optionClass =
           </a>
         ))}
       </div>
+      <p class="mt-10 text-center">
+        <a href="/pickleball/photos" class="btn-primary text-lg">See all {allPhotos.length} photos</a>
+      </p>
     </div>
   </section>
   )}
