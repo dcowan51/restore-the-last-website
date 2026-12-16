@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PickleballArt from '../../components/PickleballArt.astro';
 import Countdown from '../../components/Countdown.astro';
 import ShareButton from '../../components/ShareButton.astro';
+import DonateButton from '../../components/DonateButton.astro';
 import Snowfall from '../../components/Snowfall.astro';
 import StayConnected from '../../components/StayConnected.astro';
 import { CONTACT_EMAIL } from '../../config';
@@ -242,9 +243,9 @@ const optionClass =
           </a>
         ))}
       </div>
-      <p class="mt-10 text-center">
-        <a href="/pickleball/photos" class="btn-primary text-lg">See all {allPhotos.length} photos</a>
-      </p>
+      <div class="flex justify-center mt-10">
+        <a href="/pickleball/photos" class="btn-primary text-lg text-center">See all {allPhotos.length} photos</a>
+      </div>
     </div>
   </section>
   )}
@@ -331,25 +332,46 @@ const optionClass =
         </p>
       </div>
       <div class="grid lg:grid-cols-3 gap-6">
-        {fundedProjects.map(({ who, story, project }) => (
-          <a
-            href={`/projects/${project.slug}`}
-            class="bg-white text-dark rounded-2xl p-8 flex flex-col group hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-shadow"
-          >
+        {fundedProjects.map(({ who, story, project }) => {
+          // Progress toward each goal. After the event, count at least the CalmBoxes the
+          // Slam funded, so the bar is right even before `raised` is updated in the CMS.
+          const unitCost = project.unitCost ?? 300;
+          const slamBoxes = eventOver ? (calmBoxSplit.find((c) => c.slug === project.slug)?.boxes ?? 0) : 0;
+          const raised = Math.max(project.raised ?? 0, slamBoxes * unitCost);
+          const goal = project.goal ?? 0;
+          const totalBoxes = goal ? Math.round(goal / unitCost) : 0;
+          const fundedBoxes = Math.floor(raised / unitCost);
+          const pct = goal ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
+          return (
+          <div class="bg-white text-dark rounded-2xl p-8 flex flex-col">
             <p class="label text-primary mb-3">{project.location}</p>
             <h3 class="font-serif font-bold text-2xl md:text-3xl leading-tight mb-4">{who}</h3>
             <p class="text-body leading-relaxed mb-6">{story}</p>
             <div class="mt-auto pt-5 border-t border-primary/10">
               <p class="text-body text-sm">{project.partner?.name ? `With ${project.partner.name}` : 'Home kept private to protect the kids'}</p>
-              {project.goal && <p class="text-dark font-bold mt-1">${project.goal.toLocaleString('en-US')} goal</p>}
-              <p class="text-primary font-bold text-sm mt-4 group-hover:text-medium transition-colors">Read their story →</p>
+              {goal > 0 && (
+                <>
+                  <p class="font-serif font-bold text-dark text-2xl mt-3">
+                    {fundedBoxes} of {totalBoxes} {project.unitName ?? 'CalmBox'}{totalBoxes === 1 ? '' : 'es'} funded
+                  </p>
+                  <div class="h-3 bg-light rounded-full overflow-hidden mt-3" role="progressbar" aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100" aria-label={`${pct}% funded`}>
+                    <div class="h-full bg-gold rounded-full" style={`width: ${Math.max(pct, 2)}%`}></div>
+                  </div>
+                  <p class="text-body text-sm mt-2">${raised.toLocaleString('en-US')} of ${goal.toLocaleString('en-US')} · <strong class="text-dark">{totalBoxes - fundedBoxes} still needed</strong></p>
+                </>
+              )}
+              <div class="flex flex-col gap-3 mt-6">
+                <DonateButton label="Support them" href={project.giveUrl} class="btn-gold text-lg text-center w-full" />
+                <a href={`/projects/${project.slug}`} class="btn-primary text-lg text-center w-full">Read their story</a>
+              </div>
             </div>
-          </a>
-        ))}
+          </div>
+          );
+        })}
       </div>
-      <p class="text-white/80 mt-10">
+      <p class={eventOver ? 'text-white font-serif font-bold text-2xl mt-12' : 'text-white/80 mt-10'}>
         {eventOver
-          ? <>Every story above is still open. Give to any of them directly.</>
+          ? <>Four CalmBoxes down, {fundedProjects.reduce((n, s) => n + Math.round((s.project.goal ?? 0) / (s.project.unitCost ?? 300)), 0) - 4} to go. Every gift gets a young person closer to calm.</>
           : regClosed
           ? <>Can't make it on December 5? Open any story above to give to it directly.</>
           : <>Can't make it on December 5? <a href="#sponsor" class="text-white font-bold underline hover:text-white/80">Sponsor a team</a>, or open any story above to give to it directly.</>}
