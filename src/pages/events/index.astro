@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import StayConnected from '../../components/StayConnected.astro';
+import { getEvents } from '../../data/events.js';
+
+const events = await getEvents();
+---
+
+<BaseLayout title="Events" description="Fundraisers and gatherings from Restore the Last, and how each one went.">
+  <section class="bg-white pt-12 pb-8 md:pt-16 md:pb-10">
+    <div class="container-narrow">
+      <p class="label text-primary mb-4">Events</p>
+      <div class="gold-line mb-6"></div>
+      <h1 class="text-dark text-3xl md:text-5xl font-serif font-bold leading-tight">What we've been up to.</h1>
+    </div>
+  </section>
+
+  <section class="bg-white pb-16 md:pb-24">
+    <div class="container-narrow flex flex-col gap-8">
+      {events.map((e) => <EventCard event={e} />)}
+    </div>
+  </section>
+
+  <section class="bg-deep text-white py-12 md:py-16 px-6">
+    <StayConnected formId="events-stay-connected" />
+  </section>
+</BaseLayout>

@@ -95,4 +95,36 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+/**
+ * One event = one JSON file in src/content/events/, filename = URL slug
+ * (/events/<slug>). Past events stay up as a record that the work is happening;
+ * the newest one also shows on the homepage. Optional fields hide their block
+ * when empty, so an event can go up the day after with just a summary and get
+ * photos and the total raised later from /admin.
+ */
+const events = defineCollection({
+  type: 'data',
+  schema: z.object({
+    title: z.string(),
+    draft: z.boolean().default(false),
+    // YYYY-MM-DD. Drives the newest-first order and the date shown.
+    date: z.coerce.date(),
+    location: z.string(),
+    summary: z.string(),
+    // Longer recap for the event page. Blank line between paragraphs.
+    recap: blankAsUndefined(z.string().optional()),
+    coverImage: blankAsUndefined(z.string().optional()),
+    raised: blankAsUndefined(z.number().min(0).optional()),
+    stats: blankAsUndefined(
+      z.array(z.object({ value: z.string(), label: z.string() })).default([])
+    ),
+    photos: blankAsUndefined(
+      z.array(z.object({ src: z.string(), alt: z.string().default('') })).default([])
+    ),
+    link: blankAsUndefined(
+      z.object({ label: z.string().default(''), url: z.string().default('') }).optional()
+    ),
+  }),
+});
+
+export const collections = { projects, events };

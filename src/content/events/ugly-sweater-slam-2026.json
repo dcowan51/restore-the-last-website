@@ -1,0 +1,16 @@
+{
+  "title": "Ugly Sweater Slam",
+  "draft": false,
+  "date": "2026-12-05",
+  "location": "Anthem, Arizona",
+  "summary": "Our first Christmas pickleball fundraiser. Teams showed up in ugly sweaters and played an afternoon of round robin at the Anthem courts, and every entry fee went to kids and young adults across Phoenix who've been through foster care and residential care.",
+  "recap": "Thank you to every player, sponsor, and volunteer who came out. It was a full afternoon on the courts, with three divisions, a championship match on center court, and prizes for the best-dressed team and the best team name.\n\nWe're planning the next one for spring 2027. Stay connected to hear first.",
+  "coverImage": "/video/anthem-courts-poster.jpg",
+  "stats": [
+    { "value": "26", "label": "teams" },
+    { "value": "52", "label": "players" },
+    { "value": "3", "label": "divisions" }
+  ],
+  "photos": [],
+  "link": { "label": "See the bracket", "url": "/pickleball/bracket" }
+}
