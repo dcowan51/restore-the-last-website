@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "title": "What happens when you regulate first?",
+    "brand": "Restore the Last",
+    "asOf": "2026-12-11",
+    "home": "/",
+    "partners": "/partners",
+    "frame": "In autumn 2022, a children’s home and school in El Salvador tracked 23 days of direct neurofeedback (DNF): a painless, talk-free way to help a nervous system stuck in survival mode settle."
+  },
+  "front": {
+    "h1": "What happens when you regulate first?",
+    "h1b": "And where does neurofeedback fit in trauma care?",
+    "moments": [
+      {
+        "when": "For years",
+        "what": "Tiffany Lewis, LMFT, delivers direct neurofeedback at La Casa de mi Padre and ONUVA School. More than 18,000 sessions."
+      },
+      {
+        "when": "Sept 29 – Oct 21, 2022",
+        "what": "29 children and adults rate their symptoms before every session, for 23 days.",
+        "now": true,
+        "tag": "The moment this site answers"
+      },
+      {
+        "when": "Now",
+        "what": "El Salvador’s government is examining the approach. This site shows what happened."
+      }
+    ],
+    "cta": "Start with the story",
+    "short": [
+      "The home and school started each visit with direct neurofeedback, before any talking. That’s the CalmWaves approach called Regulate First.",
+      "In 23 tracked days, 26 of 28 people improved, and average symptoms fell 74%."
+    ],
+    "stakesHead": "Why it matters",
+    "stakes": [
+      {
+        "k": "The need",
+        "t": "Over half of young Salvadorans have lived through trauma."
+      },
+      {
+        "k": "The approach",
+        "t": "Calm the nervous system first. Then the rest can land."
+      },
+      {
+        "k": "What we saw",
+        "t": "74% fewer symptoms in 23 days."
+      }
+    ],
+    "pathsHead": "Pick where to start",
+    "paths": [
+      {
+        "href": "story.html",
+        "who": "New to this?",
+        "t": "Start with the story",
+        "s": "A boy, a home, and the people who care for him.",
+        "time": "2 min",
+        "go": true
+      },
+      {
+        "href": "regulate.html",
+        "who": "Want the short version?",
+        "t": "What “regulate first” means",
+        "s": "The idea, in three steps.",
+        "time": "2 min"
+      },
+      {
+        "href": "evidence.html",
+        "who": "Want the proof?",
+        "t": "See the 23 days",
+        "s": "What changed, session by session.",
+        "time": "2 min"
+      },
+      {
+        "href": "room.html",
+        "who": "Work with trauma?",
+        "t": "What the numbers can’t show",
+        "s": "The stories, and the study’s limits.",
+        "time": "2 min"
+      },
+      {
+        "href": "record.html",
+        "who": "Check it",
+        "t": "See the full record",
+        "s": "",
+        "small": true
+      },
+      {
+        "href": "/partners",
+        "who": "Partner",
+        "t": "Talk to us",
+        "s": "",
+        "small": true
+      }
+    ]
+  },
+  "chain": [
+    {
+      "href": "story.html",
+      "n": "1",
+      "t": "The story",
+      "q": "A boy, a home, and the people who care for him."
+    },
+    {
+      "href": "regulate.html",
+      "n": "2",
+      "t": "Regulate first",
+      "q": "The idea, in three steps."
+    },
+    {
+      "href": "evidence.html",
+      "n": "3",
+      "t": "The evidence",
+      "q": "29 people, 23 days, session by session."
+    },
+    {
+      "href": "room.html",
+      "n": "4",
+      "t": "In the room",
+      "q": "What the numbers can’t show."
+    }
+  ],
+  "story": {
+    "label": "1 of 4 · The story",
+    "h1": "Where this story starts.",
+    "beats": [
+      {
+        "scene": "home",
+        "h": "A children’s home in a country rebuilding.",
+        "t": "Courts place children here after abuse or neglect. They are two to seventeen."
+      },
+      {
+        "scene": "need",
+        "h": "Over half of young Salvadorans carry trauma.",
+        "t": "About 60,000 children recently lost the people who raised them."
+      },
+      {
+        "scene": "nights",
+        "h": "He was twelve, and still wet the bed.",
+        "t": "The staff had tried everything they knew."
+      },
+      {
+        "scene": "dry",
+        "h": "After his first session, it stopped.",
+        "t": "Thirty minutes. Sensors on the scalp. Nothing said."
+      },
+      {
+        "scene": "tiffany",
+        "n": "18,000+",
+        "lbl": "sessions delivered",
+        "h": "Tiffany Lewis had done this for years.",
+        "t": "A licensed family therapist, leading these sessions long before 2022."
+      },
+      {
+        "scene": "cal",
+        "n": "23",
+        "lbl": "days, every session rated",
+        "h": "In 2022, every session was written down.",
+        "t": "29 people rated their symptoms before each one."
+      }
+    ],
+    "scope": "This site covers one tracked stretch: 29 people, 29 September to 21 October 2022. It isn’t a controlled trial, and it doesn’t claim neurofeedback cures anything. It shows what a regulate-first approach looked like, and what was measured.",
+    "frame": "La Casa de mi Padre is a children’s home in El Salvador. Its partner school is ONUVA. This is where the story happens, and who it happens to."
+  },
+  "regulate": {
+    "label": "2 of 4 · Regulate first",
+    "h1": "What does “regulate first” mean?",
+    "beats": [
+      {
+        "scene": "order",
+        "h": "Care runs in the order tools were invented.",
+        "t": "Talk first, then medicine, then technology. Nobody chose that order."
+      },
+      {
+        "scene": "flip",
+        "h": "Regulate First puts the body first.",
+        "t": "The CalmWaves approach: calm the nervous system, then add the rest."
+      },
+      {
+        "scene": "steps",
+        "k": "1",
+        "h": "1. Regulate. Nothing to say, nothing to relive.",
+        "t": "Thirty minutes of direct neurofeedback. The brain settles on its own."
+      },
+      {
+        "scene": "steps",
+        "k": "2",
+        "h": "2. Add support where it fits.",
+        "t": "Counseling and school get easier out of fight-or-flight."
+      },
+      {
+        "scene": "steps",
+        "k": "3",
+        "h": "3. The person chooses what’s next.",
+        "t": "Some want to talk. Some just want to sleep. Both count."
+      },
+      {
+        "scene": "base",
+        "h": "Regulation doesn’t replace care. It makes care possible.",
+        "t": "The home had the staff and the trust. Regulation gave that work somewhere to land."
+      }
+    ],
+    "short": [
+      {
+        "t": "It asks nothing of the person, so it reaches people talk therapy can’t.",
+        "href": "room.html#in-the-room",
+        "go": "See who took part"
+      },
+      {
+        "t": "It works fast: average symptoms fell 49% after a single session.",
+        "href": "evidence.html#e-numbers",
+        "go": "See the numbers"
+      },
+      {
+        "t": "It holds: the effect lasted longer as sessions added up.",
+        "href": "evidence.html#e-lasts",
+        "go": "See how long it held"
+      }
+    ],
+    "frame": "Regulate First is the CalmWaves approach to trauma care: calm the nervous system with direct neurofeedback (DNF) first, then add everything else."
+  },
+  "evidence": {
+    "label": "3 of 4 · The evidence",
+    "h1": "29 people. 23 days. What changed?",
+    "beats": [
+      {
+        "scene": "chart",
+        "k": "1",
+        "n": "16.7",
+        "lbl": "average score, of 50",
+        "h": "Before the first session: 16.7 out of 50.",
+        "t": "Five symptoms, each rated zero to ten."
+      },
+      {
+        "scene": "chart",
+        "k": "2",
+        "n": "−49%",
+        "lbl": "after one session (a week later)",
+        "h": "A week later, it had nearly halved.",
+        "t": "Rated before session two, so this is what held."
+      },
+      {
+        "scene": "chart",
+        "k": "5",
+        "n": "8.4",
+        "lbl": "after a week’s gap",
+        "h": "Then it rose. Here’s why.",
+        "t": "A week-long gap. The benefit wore off between visits."
+      },
+      {
+        "scene": "chart",
+        "k": "7",
+        "n": "−74%",
+        "lbl": "average drop, all 29 people",
+        "h": "By the last session: 1.75.",
+        "t": "Across all 29 people, symptoms fell 74%. Twelve reached zero."
+      },
+      {
+        "scene": "bars",
+        "h": "Sleep improved most.",
+        "t": "Insomnia fell 88%. Every symptom fell more than 70%."
+      },
+      {
+        "scene": "hold",
+        "h": "The effect lasted longer each time.",
+        "t": "Two days after session one. Seven after session five."
+      },
+      {
+        "scene": "dots",
+        "n": "26 of 28",
+        "lbl": "improved",
+        "h": "Twenty-six of 28 people improved.",
+        "t": "One stayed the same. One got worse, and he stays on the chart."
+      }
+    ],
+    "frame": "For 23 days in autumn 2022, 29 children and adults rated five symptoms before every session. Here is what changed."
+  },
+  "room": {
+    "label": "4 of 4 · In the room",
+    "h1": "What the numbers can’t show.",
+    "beats": [
+      {
+        "scene": "alone",
+        "h": "One boy at ONUVA was known for his anger.",
+        "t": "Classmates avoided him. Then he had one session."
+      },
+      {
+        "scene": "joined",
+        "h": "The next day, he laughed instead.",
+        "t": "When teased, he said he didn’t feel angry. The room was stunned."
+      },
+      {
+        "scene": "teacher",
+        "n": "3 weeks",
+        "lbl": "before she told anyone",
+        "h": "A teacher’s seizures stopped. She told no one.",
+        "t": "She mentioned it three weeks later."
+      },
+      {
+        "scene": "limits",
+        "h": "What this study can’t tell you.",
+        "t": "No control group. Self-reported. Small and short. A strong signal, not proof."
+      },
+      {
+        "scene": "tq",
+        "h": "Tiffany’s shortest summary.",
+        "t": "Paired with therapy, regulation shortens the road."
+      },
+      {
+        "scene": "gov",
+        "h": "El Salvador is now looking at this.",
+        "t": "For its foster care and prison systems."
+      },
+      {
+        "scene": "close",
+        "h": "The need is real. The gap is resources.",
+        "t": "Restore the Last funds the equipment and training to reach more people."
+      }
+    ],
+    "frame": "Numbers flatten people. These are the moments behind them, and the honest limits of what was measured."
+  }
+}
