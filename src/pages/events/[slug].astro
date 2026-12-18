@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StayConnected from '../../components/StayConnected.astro';
+import { getEvents, formatEventDate } from '../../data/events.js';
+
+export async function getStaticPaths() {
+  const events = await getEvents();
+  return events.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+
+const { event } = Astro.props;
+const paragraphs = (event.recap ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const stats = [
+  ...(event.raised ? [{ value: `$${event.raised.toLocaleString('en-US')}`, label: 'raised' }] : []),
+  ...event.stats,
+];
+---
+
+<BaseLayout
+  title={event.title}
+  description={event.summary}
+  image={event.coverImage ?? event.photos[0]?.src}
+>
+  <section class="bg-white pt-12 pb-10 md:pt-16 md:pb-14">
+    <div class="container-narrow max-w-3xl">
+      <a href="/events" class="text-primary font-bold font-sans text-sm hover:text-medium inline-block py-3 mb-4">← All events</a>
+      <p class="label text-primary mb-4">{formatEventDate(event.date)} · {event.location}</p>
+      <div class="gold-line mb-6"></div>
+      <h1 class="text-dark text-3xl md:text-5xl font-serif font-bold leading-tight mb-6">{event.title}</h1>
+      <p class="text-body text-lg leading-relaxed">{event.summary}</p>
+    </div>
+  </section>
+
+  {event.coverImage && (
+    <section class="bg-white pb-10 md:pb-14">
+      <div class="container-narrow">
+        <img src={event.coverImage} alt="" class="w-full h-64 md:h-[400px] rounded-2xl object-cover" />
+      </div>
+    </section>
+  )}
+
+  {stats.length > 0 && (
+    <section class="bg-light border-y border-primary/10 py-10 md:py-12 px-6">
+      <div class="max-w-3xl mx-auto flex flex-wrap justify-center gap-x-14 gap-y-6 text-center">
+        {stats.map((s) => (
+          <div>
+            <p class="font-serif text-3xl md:text-5xl font-bold text-primary mb-1">{s.value}</p>
+            <p class="text-dark font-semibold text-sm">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {paragraphs.length > 0 && (
+    <section class="bg-white section-padding">
+      <div class="container-narrow max-w-3xl">
+        {paragraphs.map((p) => <p class="text-body text-lg leading-relaxed mb-6">{p}</p>)}
+        {event.link?.url && (
+          <a href={event.link.url} class="btn-primary mt-2">{event.link.label || 'Learn more'}</a>
+        )}
+      </div>
+    </section>
+  )}
+
+  {event.photos.length > 0 && (
+    <section class="bg-offwhite section-padding">
+      <div class="container-narrow grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+        {event.photos.map((ph) => (
+          <img src={ph.src} alt={ph.alt} class="w-full aspect-square object-cover rounded-xl" loading="lazy" />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="bg-deep text-white py-12 md:py-16 px-6">
+    <StayConnected formId="event-stay-connected" />
+  </section>
+</BaseLayout>

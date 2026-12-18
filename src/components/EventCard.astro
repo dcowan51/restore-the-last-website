@@ -1,0 +1,28 @@
+---
+import { formatEventDate } from '../data/events.js';
+
+interface Props {
+  event: any;
+}
+const { event } = Astro.props;
+const cover = event.coverImage ?? event.photos?.[0]?.src;
+---
+
+<a
+  href={`/events/${event.slug}`}
+  class="bg-white rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/30 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-all duration-200 grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] group"
+>
+  {cover ? (
+    <img src={cover} alt="" class="w-full h-56 md:h-72 object-cover" loading="lazy" />
+  ) : (
+    <div class="h-56 md:h-72 bg-deep" aria-hidden="true"></div>
+  )}
+  <div class="p-7 md:p-9 flex flex-col">
+    <p class="label text-gold-deep mb-2">{formatEventDate(event.date)} · {event.location}</p>
+    <h3 class="font-serif font-bold text-dark text-2xl mb-3 leading-snug">{event.title}</h3>
+    <p class="text-body leading-relaxed mb-6">{event.summary}</p>
+    <span class="mt-auto text-primary font-bold font-sans text-sm group-hover:text-medium transition-colors">
+      See how it went →
+    </span>
+  </div>
+</a>
