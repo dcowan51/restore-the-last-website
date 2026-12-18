@@ -3,14 +3,64 @@
   "draft": false,
   "date": "2026-12-05",
   "location": "Anthem, Arizona",
-  "summary": "Our first Christmas pickleball fundraiser. Teams showed up in ugly sweaters and played an afternoon of round robin at the Anthem courts, and every entry fee went to kids and young adults across Phoenix who've been through foster care and residential care.",
-  "recap": "Thank you to every player, sponsor, and volunteer who came out. It was a full afternoon on the courts, with three divisions, a championship match on center court, and prizes for the best-dressed team and the best team name.\n\nWe're planning the next one for spring 2027. Stay connected to hear first.",
-  "coverImage": "/video/anthem-courts-poster.jpg",
+  "summary": "Our first Christmas pickleball fundraiser. Players showed up in their ugliest sweaters and raised $1,200, enough for 4 CalmBoxes for kids and young adults across Phoenix.",
+  "recap": "Thank you to every player, sponsor, and volunteer who came out, and congratulations to our best-dressed team. Your entry fees are becoming 4 CalmBoxes: 2 for Rite Path, 1 for Thrive, and 1 for a Phoenix group home.\n\nWe're planning the next one for spring 2027. Stay connected to hear first.",
+  "coverImage": "/pickleball/slam/slam-03.jpg",
+  "raised": 1200,
   "stats": [
-    { "value": "26", "label": "teams" },
-    { "value": "52", "label": "players" },
-    { "value": "3", "label": "divisions" }
+    {
+      "value": "4",
+      "label": "CalmBoxes funded"
+    },
+    {
+      "value": "26",
+      "label": "teams"
+    },
+    {
+      "value": "60+",
+      "label": "people on the courts"
+    }
   ],
-  "photos": [],
-  "link": { "label": "See the bracket", "url": "/pickleball/bracket" }
+  "photos": [
+    {
+      "src": "/pickleball/slam/slam-02-800.jpg",
+      "alt": "A player in a Snoopy ugly Christmas sweater and blue sunglasses, paddle in hand"
+    },
+    {
+      "src": "/pickleball/slam/slam-04-800.jpg",
+      "alt": "A couple in Christmas sweaters pose with their paddles and ornament-topped balls"
+    },
+    {
+      "src": "/pickleball/slam/slam-06-800.jpg",
+      "alt": "Two players in matching purple shirts smile with their paddles"
+    },
+    {
+      "src": "/pickleball/slam/slam-08-800.jpg",
+      "alt": "Players shake hands across the net after a game"
+    },
+    {
+      "src": "/pickleball/slam/slam-09-800.jpg",
+      "alt": "Two players in red shirts hold Christmas mugs on the courts"
+    },
+    {
+      "src": "/pickleball/slam/slam-01-800.jpg",
+      "alt": "A player in a green shirt returns a shot at the kitchen line"
+    },
+    {
+      "src": "/pickleball/slam/slam-05-800.jpg",
+      "alt": "A player in a Christmas sweater ready at the net as the ball comes over"
+    },
+    {
+      "src": "/pickleball/slam/slam-11-800.jpg",
+      "alt": "Two players pose while a friend photobombs behind them"
+    },
+    {
+      "src": "/pickleball/slam/slam-14-800.jpg",
+      "alt": "Players meet at the net, paddles up, in a fast exchange"
+    }
+  ],
+  "link": {
+    "label": "See all 24 photos",
+    "url": "/pickleball/photos"
+  }
 }
