@@ -33,8 +33,10 @@ const stats = [
 
   {event.coverImage && (
     <section class="bg-white pb-10 md:pb-14">
-      <div class="container-narrow">
-        <img src={event.coverImage} alt="" class="w-full h-64 md:h-[400px] rounded-2xl object-cover" />
+      {/* Shown whole at its own shape, never cropped, so faces at the top of a group
+          photo can't be cut off. */}
+      <div class="container-narrow max-w-4xl">
+        <img src={event.coverImage} alt="" class="w-full h-auto rounded-2xl" />
       </div>
     </section>
   )}
