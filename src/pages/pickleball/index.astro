@@ -3,11 +3,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PickleballArt from '../../components/PickleballArt.astro';
 import Countdown from '../../components/Countdown.astro';
 import ShareButton from '../../components/ShareButton.astro';
+import DonateButton from '../../components/DonateButton.astro';
 import Snowfall from '../../components/Snowfall.astro';
 import StayConnected from '../../components/StayConnected.astro';
 import { CONTACT_EMAIL } from '../../config';
 import { getProjects } from '../../data/projects.js';
 import { event, googleCalendarUrl, spots } from '../../data/pickleballEvent.js';
+import { photos as allPhotos } from '../../data/pickleballPhotos.js';
 
 // The projects this event raises money for: the Phoenix-area ones, since the event is
 // in Anthem. The page leads with the people each one serves, not the equipment, so each
@@ -101,6 +103,20 @@ const prizes = [
 // build from Dec 2 on).
 const regClosed = Date.now() > new Date(event.deadlineAt).getTime();
 
+// After the last game, the page becomes a thank-you: the hero says what the day raised,
+// a photo gallery follows, and the how-to-play sections drop out.
+const eventOver = Date.now() > new Date(event.end).getTime();
+
+// Where the $1,200 went: 4 CalmBoxes at $300 each (matches each project's `raised`).
+const calmBoxSplit = [
+  { boxes: 2, to: 'Rite Path', slug: 'rite-path-calm-boxes' },
+  { boxes: 1, to: 'Thrive', slug: 'aged-out-foster-care-facility-thrive' },
+  { boxes: 1, to: 'A Phoenix group home', slug: 'phoenix-group-home-calm-boxes' },
+];
+
+// The first 12 photos from the day; the rest are on /pickleball/photos.
+const photos = allPhotos.slice(0, 12);
+
 // Spots copy. Below a few left it turns urgent; at the cap the form becomes a waiting list.
 const spotsLine = spots.full
   ? 'Full · join the waiting list'
@@ -122,7 +138,9 @@ const optionClass =
 
 <BaseLayout
   title="Ugly Sweater Slam — Christmas Pickleball"
-  description={`Ugly Sweater Slam: a Restore the Last Christmas pickleball classic — ${event.date}, ${event.time} (warm-up from noon), at the ${event.venue}. $20 a player, $40 a team. Sign up by December 1. Every entry fee goes to the field.`}
+  description={eventOver
+    ? `Ugly Sweater Slam: Christmas pickleball for Restore the Last, ${event.date} in Anthem. Together we raised $1,200, enough for 4 CalmBoxes for kids and young adults in Phoenix. See photos from the courts.`
+    : `Ugly Sweater Slam: a Restore the Last Christmas pickleball classic — ${event.date}, ${event.time} (warm-up from noon), at the ${event.venue}. $20 a player, $40 a team. Sign up by December 1. Every entry fee goes to the field.`}
   image="/og/ugly-sweater-slam.png"
   socialTitle="Ugly Sweater Slam — Christmas pickleball for Restore the Last"
 >
@@ -132,11 +150,35 @@ const optionClass =
     <Snowfall />
     <div class="relative container-narrow grid xl:grid-cols-[1fr_minmax(0,480px)] gap-10 items-center">
      <div>
-      <p class="label text-primary mb-4">A Restore the Last Christmas Pickleball Classic</p>
+      <p class="label text-primary mb-4">{eventOver ? `${event.name} · December 5, 2026` : 'A Restore the Last Christmas Pickleball Classic'}</p>
       <div class="gold-line mb-8"></div>
       <h1 class="text-dark text-4xl md:text-5xl font-serif font-bold leading-tight max-w-3xl">
-        Ugly Sweater Slam.
+        {eventOver ? 'Thank you so much.' : 'Ugly Sweater Slam.'}
       </h1>
+      {eventOver ? (
+        <>
+          <p class="text-body text-lg max-w-2xl mt-4 leading-relaxed">
+            You showed up in your ugliest sweaters and played for kids and young adults across Phoenix. Together, you raised:
+          </p>
+          <p class="font-serif font-bold text-primary text-6xl md:text-8xl leading-none mt-8">$1,200</p>
+          <p class="font-serif font-bold text-dark text-2xl md:text-3xl mt-3">4 CalmBoxes for kids who need calm.</p>
+          <div class="grid sm:grid-cols-3 gap-3 mt-8 max-w-2xl">
+            {calmBoxSplit.map((item) => (
+              <a href={`/projects/${item.slug}`} class="bg-light rounded-xl px-5 py-4 hover:bg-primary/10 transition-colors">
+                <span class="block font-serif font-bold text-primary text-3xl leading-none">{item.boxes}</span>
+                <span class="block label text-dark mt-2">{item.boxes === 1 ? 'CalmBox' : 'CalmBoxes'}</span>
+                <span class="block text-body text-sm mt-1">{item.to}</span>
+              </a>
+            ))}
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 mt-8">
+            <a href="#photos" class="btn-gold text-lg text-center">See the photos</a>
+            <a href="#projects" class="btn-primary text-lg text-center">Keep giving to the kids</a>
+          </div>
+          <a href="#spring" class="inline-block text-primary font-bold text-lg underline hover:text-medium transition-colors mt-6">Get notified about our spring event →</a>
+        </>
+      ) : (
+      <>
       <p class="text-dark text-2xl font-serif mt-4">Play pickleball. Help Restore the Last.</p>
       <p class="text-body text-lg max-w-2xl mt-6 leading-relaxed">
         A December afternoon on the courts to help people who have never been safe enough to rest. Ugly Christmas sweaters encouraged (or an ugly Christmas tee if it's warm out). Every entry fee goes to kids and young adults across Phoenix who've been through foster care and residential care, so they can finally rest, heal, and start again.
@@ -172,11 +214,45 @@ const optionClass =
       </div>
       </>
       )}
+      </>
+      )}
      </div>
       <PickleballArt name="net" class="text-dark w-full max-w-md mx-auto xl:max-w-none" />
     </div>
   </section>
 
+  <!-- Photos from the day (after the event) -->
+  {eventOver && (
+  <section id="photos" class="bg-white section-padding scroll-mt-20">
+    <div class="container-narrow">
+      <p class="label text-primary mb-6">From the Courts</p>
+      <h2 class="mb-10">What a day.</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {photos.map((photo) => (
+          <a href={`/pickleball/slam/${photo.src}.jpg`} target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl bg-light">
+            <img
+              src={`/pickleball/slam/${photo.src}-800.jpg`}
+              srcset={`/pickleball/slam/${photo.src}-800.jpg 800w, /pickleball/slam/${photo.src}.jpg 1600w`}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              alt={photo.alt}
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-[4/3] object-cover hover:scale-[1.02] transition-transform duration-300"
+            />
+          </a>
+        ))}
+      </div>
+      <div class="flex justify-center mt-10">
+        <a href="/pickleball/photos" class="btn-primary text-lg text-center">See all {allPhotos.length} photos</a>
+      </div>
+    </div>
+  </section>
+  )}
+
+  {!eventOver && (
+  <>
   <!-- The details -->
   <section class="bg-white pt-12 pb-16">
     <div class="container-narrow">
@@ -241,6 +317,9 @@ const optionClass =
     </div>
   </section>
 
+  </>
+  )}
+
   <!-- Who the event serves -->
   <section id="projects" class="bg-deep text-white section-padding scroll-mt-20">
     <div class="container-narrow">
@@ -248,28 +327,53 @@ const optionClass =
         <p class="label text-gold mb-6">Who You're Playing For</p>
         <h2 class="text-white mb-6">Every serve is for a young person right here in Phoenix.</h2>
         <p class="text-white/80 text-lg leading-relaxed">
-          Foster care, group homes, residential care: these are kids and young adults who learned early that the world wasn't safe. This event raises <strong class="text-white">${fundedTotal.toLocaleString('en-US')}</strong> for three places in the Phoenix area that are helping them heal.
+          Foster care, group homes, residential care: these are kids and young adults who learned early that the world wasn't safe. {eventOver
+            ? <>Your <strong class="text-white">$1,200</strong> funded 4 CalmBoxes for three places in the Phoenix area that are helping them heal.</>
+            : <>This event raises <strong class="text-white">${fundedTotal.toLocaleString('en-US')}</strong> for three places in the Phoenix area that are helping them heal.</>}
         </p>
       </div>
       <div class="grid lg:grid-cols-3 gap-6">
-        {fundedProjects.map(({ who, story, project }) => (
-          <a
-            href={`/projects/${project.slug}`}
-            class="bg-white text-dark rounded-2xl p-8 flex flex-col group hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-shadow"
-          >
+        {fundedProjects.map(({ who, story, project }) => {
+          // Progress toward each goal. After the event, count at least the CalmBoxes the
+          // Slam funded, so the bar is right even before `raised` is updated in the CMS.
+          const unitCost = project.unitCost ?? 300;
+          const slamBoxes = eventOver ? (calmBoxSplit.find((c) => c.slug === project.slug)?.boxes ?? 0) : 0;
+          const raised = Math.max(project.raised ?? 0, slamBoxes * unitCost);
+          const goal = project.goal ?? 0;
+          const totalBoxes = goal ? Math.round(goal / unitCost) : 0;
+          const fundedBoxes = Math.floor(raised / unitCost);
+          const pct = goal ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
+          return (
+          <div class="bg-white text-dark rounded-2xl p-8 flex flex-col">
             <p class="label text-primary mb-3">{project.location}</p>
             <h3 class="font-serif font-bold text-2xl md:text-3xl leading-tight mb-4">{who}</h3>
             <p class="text-body leading-relaxed mb-6">{story}</p>
             <div class="mt-auto pt-5 border-t border-primary/10">
               <p class="text-body text-sm">{project.partner?.name ? `With ${project.partner.name}` : 'Home kept private to protect the kids'}</p>
-              {project.goal && <p class="text-dark font-bold mt-1">${project.goal.toLocaleString('en-US')} goal</p>}
-              <p class="text-primary font-bold text-sm mt-4 group-hover:text-medium transition-colors">Read their story →</p>
+              {goal > 0 && (
+                <>
+                  <p class="font-serif font-bold text-dark text-2xl mt-3">
+                    {fundedBoxes} of {totalBoxes} {project.unitName ?? 'CalmBox'}{totalBoxes === 1 ? '' : 'es'} funded
+                  </p>
+                  <div class="h-3 bg-light rounded-full overflow-hidden mt-3" role="progressbar" aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100" aria-label={`${pct}% funded`}>
+                    <div class="h-full bg-gold rounded-full" style={`width: ${Math.max(pct, 2)}%`}></div>
+                  </div>
+                  <p class="text-body text-sm mt-2">${raised.toLocaleString('en-US')} of ${goal.toLocaleString('en-US')} · <strong class="text-dark">{totalBoxes - fundedBoxes} still needed</strong></p>
+                </>
+              )}
+              <div class="flex flex-col gap-3 mt-6">
+                <DonateButton label="Support them" href={project.giveUrl} class="btn-gold text-lg text-center w-full" />
+                <a href={`/projects/${project.slug}`} class="btn-primary text-lg text-center w-full">Read their story</a>
+              </div>
             </div>
-          </a>
-        ))}
+          </div>
+          );
+        })}
       </div>
-      <p class="text-white/80 mt-10">
-        {regClosed
+      <p class={eventOver ? 'text-white font-serif font-bold text-2xl mt-12' : 'text-white/80 mt-10'}>
+        {eventOver
+          ? <>Four CalmBoxes down, {fundedProjects.reduce((n, s) => n + Math.round((s.project.goal ?? 0) / (s.project.unitCost ?? 300)), 0) - 4} to go. Every gift gets a young person closer to calm.</>
+          : regClosed
           ? <>Can't make it on December 5? Open any story above to give to it directly.</>
           : <>Can't make it on December 5? <a href="#sponsor" class="text-white font-bold underline hover:text-white/80">Sponsor a team</a>, or open any story above to give to it directly.</>}
       </p>
@@ -345,6 +449,8 @@ const optionClass =
   </section>
   )}
 
+  {!eventOver && (
+  <>
   <!-- The courts -->
   <section class="bg-white section-padding">
     <div class="container-narrow grid md:grid-cols-[1fr_minmax(0,360px)] gap-10 md:gap-16 items-center">
@@ -708,6 +814,40 @@ const optionClass =
             </p>
           </div>
         </form>
+      </div>
+    </div>
+  </section>
+  )}
+  </>
+  )}
+
+  <!-- Next event: spring interest list (after the event) -->
+  {eventOver && (
+  <section id="spring" class="bg-white section-padding scroll-mt-20">
+    <div class="container-narrow">
+      <div class="max-w-xl mx-auto text-center">
+        <p class="label text-primary mb-6">Coming This Spring</p>
+        <h2 class="mb-4">Be first on the court next time.</h2>
+        <p class="text-body text-lg leading-relaxed">
+          We're already planning a spring event. No date yet. Leave your email and you'll hear about it first.
+        </p>
+        <form
+          name="pickleball-spring-interest"
+          method="POST"
+          action="/pickleball/spring-thanks"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="mt-8 flex flex-col sm:flex-row gap-3 text-left"
+        >
+          <input type="hidden" name="form-name" value="pickleball-spring-interest" />
+          <p class="hidden"><label>Leave this empty: <input name="bot-field" /></label></p>
+          <label class="sr-only" for="spring-name">First name</label>
+          <input id="spring-name" name="name" type="text" autocomplete="given-name" placeholder="First name" class={`${inputClass} sm:max-w-[180px]`} />
+          <label class="sr-only" for="spring-email">Email</label>
+          <input id="spring-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class={inputClass} />
+          <button type="submit" class="btn-gold text-lg whitespace-nowrap">Count me in</button>
+        </form>
+        <p class="text-body text-xs mt-3">Just event news. No spam.</p>
       </div>
     </div>
   </section>

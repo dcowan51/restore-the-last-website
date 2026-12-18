@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { event } from '../../data/pickleballEvent.js';
+import { photos } from '../../data/pickleballPhotos.js';
+---
+
+<BaseLayout
+  title="Ugly Sweater Slam — Photos"
+  description={`Photos from the ${event.name}, Christmas pickleball for Restore the Last on December 5, 2026 in Anthem. Together we raised $1,200 for 4 CalmBoxes.`}
+  image="/pickleball/slam/slam-02-800.jpg"
+  socialTitle="Photos from the Ugly Sweater Slam"
+>
+  <section class="bg-white section-padding">
+    <div class="container-narrow">
+      <p class="label text-primary mb-4">{event.name} · December 5, 2026</p>
+      <div class="gold-line mb-8"></div>
+      <h1 class="text-dark text-4xl md:text-5xl font-serif font-bold leading-tight">From the courts.</h1>
+      <p class="text-body text-lg mt-4">$1,200 raised. 4 CalmBoxes. A lot of ugly sweaters.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
+        {photos.map((photo, i) => (
+          <a href={`/pickleball/slam/${photo.src}.jpg`} target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl bg-light">
+            <img
+              src={`/pickleball/slam/${photo.src}-800.jpg`}
+              srcset={`/pickleball/slam/${photo.src}-800.jpg 800w, /pickleball/slam/${photo.src}.jpg 1600w`}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              alt={photo.alt}
+              width="800"
+              height="600"
+              loading={i < 6 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="w-full aspect-[4/3] object-cover hover:scale-[1.02] transition-transform duration-300"
+            />
+          </a>
+        ))}
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center mt-12">
+        <a href="/pickleball" class="btn-primary text-lg text-center">Back to the Slam</a>
+        <a href="/pickleball#projects" class="btn-gold text-lg text-center">Keep giving to the kids</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
