@@ -2,6 +2,7 @@
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import { CONTACT_EMAIL, EIN, INSTAGRAM_URL } from '../config';
 
 interface Props {
   title: string;
@@ -25,6 +26,24 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
 const ogImage = new URL(image, siteUrl);
 const fullTitle = `${title} | Restore the Last`;
 const shareTitle = socialTitle ?? fullTitle;
+
+// Tells search engines who we are: name, logo, tax status, and where to give.
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': `${siteUrl.origin}/#organization`,
+  name: 'Restore the Last',
+  url: siteUrl.origin,
+  logo: new URL('/RTLlogo.png', siteUrl).href,
+  description:
+    'Restore the Last funds nervous system regulation technology into facilities serving trafficking survivors, foster youth, and children in post-war nations.',
+  email: CONTACT_EMAIL,
+  nonprofitStatus: 'Nonprofit501c3',
+  ...(EIN && { taxID: EIN }),
+  foundingDate: '2026',
+  sameAs: [INSTAGRAM_URL],
+  potentialAction: { '@type': 'DonateAction', target: new URL('/give/', siteUrl).href },
+};
 ---
 
 <!DOCTYPE html>
@@ -37,6 +56,16 @@ const shareTitle = socialTitle ?? fullTitle;
     <link rel="icon" type="image/png" href="/RTLlogo.png" />
     <link rel="canonical" href={canonicalUrl} />
     <title>{fullTitle}</title>
+
+    <!-- Fonts: a <link> with preconnect, not a CSS @import, so the browser can
+         start fetching them while it is still downloading the stylesheet. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Lato:wght@300;400;700;900&display=swap"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={shareTitle} />
@@ -53,8 +82,14 @@ const shareTitle = socialTitle ?? fullTitle;
     <meta name="twitter:image" content={ogImage} />
   </head>
   <body class="bg-offwhite">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-primary focus:font-bold focus:px-4 focus:py-3 focus:rounded-md focus:shadow-lg"
+    >
+      Skip to content
+    </a>
     <Nav />
-    <main class="pt-16">
+    <main id="main" class="pt-16">
       <slot />
     </main>
     <Footer />

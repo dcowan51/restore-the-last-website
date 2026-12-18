@@ -17,6 +17,11 @@ const featuredProjects = featured.length ? featured : projects;
 // Event banner: dropped from builds after the event ends, and hidden in the browser
 // then too, since the site only rebuilds when something changes.
 const showEventBanner = Date.now() < new Date(event.end).getTime();
+
+// After the event, the same spot points to the recap for a few weeks. Like the
+// event banner, it's also removed in the browser once its end date passes.
+const recapEnds = '2027-01-15T00:00:00-07:00';
+const showRecapBanner = !showEventBanner && Date.now() < new Date(recapEnds).getTime();
 ---
 
 <BaseLayout title="Home" description="Restore the Last funds nervous system regulation technology into facilities serving trafficking survivors, foster youth, and children in post-war nations. 18,000+ sessions. 93% improved.">
@@ -35,9 +40,25 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
       </div>
     </a>
   )}
+  {showRecapBanner && (
+    <a
+      href="/pickleball/recap"
+      id="recap-banner"
+      data-ends={recapEnds}
+      class="block bg-primary text-white hover:bg-medium transition-colors"
+    >
+      <div class="container-narrow py-3 text-sm text-center">
+        <strong>{event.name}</strong>
+        <span class="text-white/80"> · 52 players, 5 CalmBoxes for kids in Phoenix</span>
+        <span class="font-bold whitespace-nowrap"> · See the photos →</span>
+      </div>
+    </a>
+  )}
   <script>
-    const banner = document.getElementById('event-banner');
-    if (banner && Date.now() > new Date(banner.dataset.ends ?? '').getTime()) banner.remove();
+    for (const id of ['event-banner', 'recap-banner']) {
+      const banner = document.getElementById(id);
+      if (banner && Date.now() > new Date(banner.dataset.ends ?? '').getTime()) banner.remove();
+    }
   </script>
 
   <!-- Hero -->
@@ -67,7 +88,7 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
 
           <!-- Proof card -->
           <div class="flex items-center gap-4 bg-light rounded-xl p-4 max-w-sm">
-            <img src="/placeholder-young-adults.jpg" alt="Direct neurofeedback in action" class="w-12 h-12 md:w-14 md:h-14 rounded-lg object-cover flex-shrink-0" />
+            <img src="/placeholder-young-adults-thumb.jpg" width="112" height="112" decoding="async" alt="Direct neurofeedback in action" class="w-12 h-12 md:w-14 md:h-14 rounded-lg object-cover flex-shrink-0" />
             <div>
               <p class="text-primary font-bold font-sans text-sm">18,000+ sessions delivered</p>
               <p class="text-body text-xs mt-1">Across partner facilities in El Salvador and Arizona</p>
@@ -79,6 +100,7 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
         <div class="hidden md:block">
           <img
             src="/placeholder-children-playful.jpg"
+            width="1280" height="853" fetchpriority="high"
             alt="Children — illustrative photo representing the populations we serve"
             class="w-full rounded-2xl shadow-xl object-cover object-top"
             style="height: 420px;"
@@ -87,12 +109,6 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
 
       </div>
     </div>
-  </section>
-
-  <!-- Stay connected: newsletter + Instagram, high on the page so event guests
-       and first-time visitors see it without scrolling to the footer. -->
-  <section class="bg-deep text-white py-12 md:py-16 px-6">
-    <StayConnected formId="home-stay-connected" />
   </section>
 
   <!-- The Problem -->
@@ -119,7 +135,7 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
         <div>
           <p class="font-serif text-3xl md:text-5xl font-bold text-primary mb-1 md:mb-2">93%</p>
           <p class="text-dark font-semibold text-sm">showed improvement</p>
-          <p class="text-body/80 text-xs mt-0.5">26 of 28 participants</p>
+          <p class="text-body/80 text-xs mt-0.5">26 of 28 with symptoms to measure</p>
         </div>
         <div>
           <p class="font-serif text-3xl md:text-5xl font-bold text-primary mb-1 md:mb-2">49%</p>
@@ -166,7 +182,7 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
                 style="font-variant-numeric:tabular-nums">1.8</text>
           <text x="30" y="165" font-size="9" fill="#3D3D4F" opacity="0.6">Mean of 5 symptoms, 0&ndash;50 &middot; same 19 people at every session</text>
         </svg>
-        <a href="/impact/el-salvador" class="inline-block mt-4 text-primary font-sans font-bold text-sm hover:text-medium">
+        <a href="/impact/el-salvador" class="inline-block mt-1 py-3 text-primary font-sans font-bold text-sm hover:text-medium">
           See the full case study &rarr;
         </a>
       </div>
@@ -197,6 +213,12 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
         teaser={true}
       />
     </div>
+  </section>
+
+  <!-- Stay connected: newsletter + Instagram. Sits after the problem, the proof
+       and the projects, so a first-time visitor knows what they're signing up for. -->
+  <section class="bg-deep text-white py-12 md:py-16 px-6">
+    <StayConnected formId="home-stay-connected" />
   </section>
 
   <!-- Who We Serve -->
@@ -300,7 +322,7 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
           <p class="text-sm text-body/80 mb-4">El Salvador — children's home</p>
           <p class="font-serif text-2xl md:text-3xl font-bold text-primary mb-4">93% showed improvement</p>
           <p class="text-body mb-6">
-            29 participants over a 23-day protocol in autumn 2022. Symptoms fell 49% after a single session and 74% by each participant's final session. Children, house parents, and on-site staff — all carrying trauma, all showing measurable recovery. That study sits inside a deployment that has since delivered more than 18,000 sessions.
+            29 people took part over a 23-day protocol in autumn 2022. One reported no symptoms at any session, so there was nothing to measure. Of the other 28, 26 improved. Symptoms fell 49% after a single session and 74% by each participant's final session. Children, house parents, and on-site staff — all carrying trauma, all showing measurable recovery. That study sits inside a deployment that has since delivered more than 18,000 sessions.
           </p>
           <div class="mt-auto bg-offwhite rounded-2xl overflow-hidden border border-primary/10 shadow-sm">
             <div class="aspect-video">
