@@ -24,7 +24,7 @@ const latestEvent = (await getEvents())[0];
 const showEventBanner = Date.now() < new Date(event.end).getTime();
 ---
 
-<BaseLayout title="Home" description="Restore the Last funds nervous system regulation technology into facilities serving trafficking survivors, foster youth, and children in post-war nations. 18,000+ sessions. 93% improved.">
+<BaseLayout title="Home" description="Restore the Last funds nervous system regulation technology into facilities serving trafficking survivors, foster youth, and children in post-war nations. 18,000+ sessions. 26 of 28 improved.">
 
   {showEventBanner && (
     <a
@@ -122,17 +122,17 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
 
       <div class="grid grid-cols-3 md:grid-cols-1 gap-6 md:gap-7 text-center md:text-left">
         <div>
-          <p class="font-serif text-3xl md:text-5xl font-bold text-primary mb-1 md:mb-2">93%</p>
-          <p class="text-dark font-semibold text-sm">showed improvement</p>
-          <p class="text-body/80 text-xs mt-0.5">26 of 28 participants</p>
+          <p class="font-serif text-2xl sm:text-3xl md:text-5xl font-bold text-primary mb-1 md:mb-2 whitespace-nowrap">{es.headline.improved} of {es.headline.scored_denominator}</p>
+          <p class="text-dark font-semibold text-sm">improved</p>
+          <p class="text-body/80 text-xs mt-0.5">in the El Salvador study</p>
         </div>
         <div>
-          <p class="font-serif text-3xl md:text-5xl font-bold text-primary mb-1 md:mb-2">49%</p>
+          <p class="font-serif text-2xl sm:text-3xl md:text-5xl font-bold text-primary mb-1 md:mb-2 whitespace-nowrap">49%</p>
           <p class="text-dark font-semibold text-sm">symptom reduction</p>
           <p class="text-body/80 text-xs mt-0.5">after a single session</p>
         </div>
         <div>
-          <p class="font-serif text-3xl md:text-5xl font-bold text-primary mb-1 md:mb-2">18,000+</p>
+          <p class="font-serif text-2xl sm:text-3xl md:text-5xl font-bold text-primary mb-1 md:mb-2 whitespace-nowrap">18,000+</p>
           <p class="text-dark font-semibold text-sm">sessions delivered</p>
           <p class="text-body/80 text-xs mt-0.5">across the El Salvador deployment</p>
         </div>
@@ -192,6 +192,11 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
         <a href="/projects" class="text-primary font-bold font-sans hover:text-medium transition-colors whitespace-nowrap py-3 md:py-2">
           See all projects →
         </a>
+      </div>
+
+      <div class="mb-6 md:mb-8 inline-flex items-baseline gap-3 bg-light rounded-2xl border border-primary/20 px-5 py-3">
+        <span class="font-serif text-2xl font-bold text-primary leading-none">$300</span>
+        <span class="text-dark font-semibold">funds one CalmBox.</span>
       </div>
 
       <ProjectBrowser
@@ -321,7 +326,7 @@ const showEventBanner = Date.now() < new Date(event.end).getTime();
         <div class="flex flex-col">
           <p class="label text-gold-deep mb-2">La Casa de mi Padre</p>
           <p class="text-sm text-body/80 mb-4">El Salvador — children's home</p>
-          <p class="font-serif text-2xl md:text-3xl font-bold text-primary mb-4">93% showed improvement</p>
+          <p class="font-serif text-2xl md:text-3xl font-bold text-primary mb-4">{es.headline.improved} of {es.headline.scored_denominator} improved</p>
           <p class="text-body mb-6">
             29 participants over a 23-day protocol in autumn 2022. Symptoms fell 49% after a single session and 74% by each participant's final session. Children, house parents, and on-site staff — all carrying trauma, all showing measurable recovery. That study sits inside a deployment that has since delivered more than 18,000 sessions.
           </p>
